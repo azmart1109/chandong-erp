@@ -1410,7 +1410,7 @@ function renderSettlementSection(s) {
   '</div>';
   var bs = bg.stores || [];
   if (bs.length) {
-    h += '<div class="table-wrap"><table class="tbl" style="min-width:380px"><thead><tr><th>바로고 상점</th><th class="r">완료 건수</th><th class="r">배달료</th></tr></thead><tbody>';
+    h += '<div class="table-wrap"><table class="tbl" style="min-width:300px"><thead><tr><th>바로고 상점</th><th class="r">완료 건수</th><th class="r">배달료</th></tr></thead><tbody>';
     for (var b = 0; b < bs.length; b++) {
       h += '<tr><td>' + esc(bs[b].name) + '</td><td class="r num">' + fmtNum(bs[b].count) + '건</td><td class="r num t-amt">' + fmtWon(bs[b].fee) + '</td></tr>';
     }
