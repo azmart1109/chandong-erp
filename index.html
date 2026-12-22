@@ -3162,13 +3162,23 @@ function loadBomOrders(keepEdits) {
         var up = res.bom.unitPrices || {};
         for (var k in up) if (up.hasOwnProperty(k)) BOM_UNIT_PRICES[k] = up[k];
         BOM_SAFE_DAYS = Number(res.bom.safeDays) || 1;
-        if (!BOM_SEL && BOM_RECIPES.length) BOM_SEL = BOM_RECIPES[0].id;
+        if (!BOM_SEL && BOM_RECIPES.length) { BOM_SEL = 'r_bibimbap'; var hasSel = false; for (var ri = 0; ri < BOM_RECIPES.length; ri++) if (BOM_RECIPES[ri].id === 'r_bibimbap') hasSel = true; if (!hasSel) BOM_SEL = BOM_RECIPES[0].id; }
         BOM_DIRTY = false;
         BOM_SAVED_AT = res.bom.updatedAt || '';
       }
       if (ACTIVE === 'bom') renderBom();
     })
     .catch(function (e) { BOM_BUSY = false; toast('서버 오류: ' + (e && e.message ? e.message : e), true); });
+}
+
+function bomSavedLabel_(v) {
+  if (!v) return '';
+  var d = new Date(v);
+  if (!isNaN(d.getTime())) {
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2), hh = ('0' + d.getHours()).slice(-2), mi = ('0' + d.getMinutes()).slice(-2);
+    return mm + '-' + dd + ' ' + hh + ':' + mi;
+  }
+  return String(v).slice(0, 16);
 }
 
 function bomRule_(id) {
@@ -3269,7 +3279,7 @@ function renderBom() {
   // ① recipe editor
   h += '<div class="card ana-card" id="bomEditorCard">';
   h += '<div class="ana-head"><div><h3>① 메뉴별 레시피(BOM) <span class="sub">검증된 고기 그램(사용자 확정) · 구성 개수 · 수치가 없는 품목은 초안(수정 필요)</span></h3></div>' +
-    '<div class="bom-actions"><span class="bom-save-state' + (BOM_DIRTY ? '' : ' saved') + '" id="bomSaveState">' + (BOM_DIRTY ? '수정됨 — 저장하세요' : (BOM_SAVED_AT ? '저장됨 ' + esc(String(BOM_SAVED_AT).slice(5, 16)) : '기본값')) + '</span>' +
+    '<div class="bom-actions"><span class="bom-save-state' + (BOM_DIRTY ? '' : ' saved') + '" id="bomSaveState">' + (BOM_DIRTY ? '수정됨 — 저장하세요' : (BOM_SAVED_AT ? '저장됨 ' + esc(bomSavedLabel_(BOM_SAVED_AT)) : '기본값')) + '</span>' +
     '<button type="button" class="btn sm" id="bomSaveBtn"' + (BOM_DIRTY ? '' : ' disabled') + '>저장 (시트 BOM설정)</button>' +
     '<button type="button" class="btn sec sm" id="bomResetBtn">되돌리기</button></div></div>';
   h += '<div class="bom-note" style="margin-bottom:8px">안전재고 일수 <input type="number" id="bomSafeDays" class="bom-input num" min="0" max="30" step="0.5" value="' + BOM_SAFE_DAYS + '"> · 수정한 레시피는 이 브라우저에 즉시 반영되고, <b>저장</b>하면 새 탭 <b>BOM설정</b>에 보관됩니다(기존 10개 탭·매입비용 무변경).</div>';
@@ -3374,7 +3384,7 @@ function renderBomRecipeList_() {
     if (q && r.name.toLowerCase().indexOf(q) < 0 && (r.kw || []).join(' ').toLowerCase().indexOf(q) < 0) continue;
     html += '<button type="button" class="recipe-item' + (r.id === BOM_SEL ? ' active' : '') + '" data-rid="' + esc(r.id) + '">' +
       '<span class="ri-name">' + esc(r.name) + '</span>' +
-      '<span class="badge ' + (r.verified ? 'ok2' : 'draft') + '">' + (r.verified ? '검증' : '초안') + '</span></button>';
+      (r.kind === 'excluded' ? '<span class="badge off">제외</span>' : '<span class="badge ' + (r.verified ? 'ok2' : 'draft') + '">' + (r.verified ? '검증' : '초안') + '</span>') + '</button>';
   }
   if (!html) html = '<div class="empty small">검색 결과가 없습니다.</div>';
   box.innerHTML = html;
@@ -3473,7 +3483,7 @@ function renderBomOrders_(cons) {
     var ids = Object.keys(c).filter(function (id) { return c[id] > 0; }).sort(function (a, b) { return c[b] - c[a]; });
     var cTotal = 0, missingPrice = 0;
     html += '<div class="card ana-card" style="margin-bottom:10px" data-bom-order-pc="' + esc(pc) + '">';
-    html += '<div class="ana-head"><div><h3>' + esc(companyName_(pc, pc + ' 회사')) + ' 발주서 초안 <span class="sub">' + esc(BOM.from) + (BOM.from !== BOM.to ? '~' + esc(BOM.to) : '') + ' · 소진 ' + ids.length + '품목</span></h3></div>' + allocToggleHtml_().replace('data-alloc', 'data-alloc-noop') + '</div>';
+    html += '<div class="ana-head"><div><h3>' + esc(companyName_(pc, pc + ' 회사')) + ' 발주서 초안 <span class="sub">' + esc(BOM.from) + (BOM.from !== BOM.to ? '~' + esc(BOM.to) : '') + ' · 소진 ' + ids.length + '품목</span></h3></div>' + '</div>';
     if (!ids.length) {
       html += '<div class="empty small">이 기간 주문 소진이 없습니다.</div></div>';
       continue;
