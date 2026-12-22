@@ -455,10 +455,129 @@ button,input,select{font-family:inherit; font-size:14px}
   html,body{background:#fff !important}
   body *{visibility:hidden !important}
   #psExport, #psExport *{visibility:visible !important}
-  #psExport{position:absolute; left:0; top:0; width:100% !important; padding:0 !important; margin:0 !important; background:#fff}
+  #psExport{position:static !important; left:auto !important; top:auto !important; width:100% !important; height:auto !important; transform:none !important; padding:0 !important; margin:0 !important; background:#fff}
+  .ps-sheet-wrap{height:auto !important; overflow:visible !important}
   #psExport .ps-box{width:100% !important}
   #psExport .ps-outside{width:100% !important}
   .ps-sheet-wrap{overflow:visible !important; border:0 !important; padding:0 !important}
+}
+
+
+/* ===== v8: 경영 브리핑 · 4사 독립회사 · 분석·전략 · 레시피(BOM) ===== */
+.brief-bar{background:linear-gradient(135deg,#0F172A 0%,#1E293B 60%,#0B3B36 100%); color:#fff; border-radius:16px; padding:12px 14px; margin-bottom:12px; box-shadow:0 10px 26px rgba(15,23,42,.18)}
+.brief-title{display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap}
+.brief-title .sub{color:#CBD5E1; font-size:11.5px}
+.brief-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px}
+.brief-item{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:9px 10px; min-width:0; position:relative; overflow:hidden}
+.brief-item::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:#38BDF8}
+.brief-item.tone-ok::before{background:#34D399}
+.brief-item.tone-warn::before{background:#FBBF24}
+.brief-item.tone-danger::before{background:#F87171}
+.brief-item.tone-info::before{background:#60A5FA}
+.b-l{font-size:11px; color:#CBD5E1; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.b-v{font-size:clamp(15px,1.9vw,20px); font-weight:800; letter-spacing:-.03em; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brief-item.tone-ok .b-v{color:#6EE7B7} .brief-item.tone-warn .b-v{color:#FDE68A} .brief-item.tone-danger .b-v{color:#FCA5A5}
+.b-s{font-size:10.5px; color:#94A3B8; margin-top:3px; line-height:1.35; word-break:keep-all}
+.alloc-toggle{display:inline-flex; background:#F1F5F9; border:1px solid var(--line); border-radius:999px; padding:3px; gap:2px}
+.alloc-toggle button{border:0; background:transparent; border-radius:999px; padding:6px 11px; font-size:11.5px; font-weight:800; color:#64748B; cursor:pointer; white-space:nowrap}
+.alloc-toggle button.on{background:var(--navy); color:#fff}
+.ana-head-row{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:2px 2px 8px}
+.ana-head-row h3{margin:0; font-size:14.5px}
+.alloc-note{font-size:11.5px; color:var(--muted); margin:6px 2px 12px; line-height:1.5}
+.grid-4c{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.co-card{min-width:0}
+.co-card .cc-rows > div{padding:2px 0}
+.co-card .cc-rows dd{white-space:nowrap}
+.co-card .cc-rows dd.lbl{font-weight:600; color:var(--muted); font-size:11.5px}
+.co-card.unalloc .cc-rows dd.muted{color:#94A3B8; font-weight:600}
+.co-card .cc-foot{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ana-card{margin-bottom:12px}
+.ana-head{display:flex; align-items:flex-end; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.ana-head h3{margin:0; font-size:15px}
+.ana-kpi{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:10px}
+.ana-kpi.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ana-kpi.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ana-kpi > div{background:#F8FAFC; border:1px solid var(--line2); border-radius:10px; padding:9px 10px; min-width:0}
+.ana-kpi .k-l{font-size:11px; margin-bottom:2px}
+.ana-kpi .v{font-size:clamp(14px,1.6vw,17px); font-weight:800; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ana-kpi .v.ok{color:var(--green)} .ana-kpi .v.warn{color:var(--amber)} .ana-kpi .v.neg{color:var(--red)}
+.ana-kpi .k-s{font-size:10.5px; color:var(--muted); margin-top:3px; line-height:1.35}
+.ana-block{margin-top:12px}
+.ana-block h4{font-size:12.5px; margin:0 0 6px; color:#334155; letter-spacing:-.01em}
+.hbar-row{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto; align-items:center; gap:8px; font-size:12px; padding:5px 0; border-bottom:1px solid var(--line2)}
+.hbar-row:last-child{border-bottom:0}
+.hbar-name{font-weight:700; color:#334155; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.hbar-track{height:8px; background:#EEF2F7; border-radius:99px; overflow:hidden}
+.hbar-track span{display:block; height:100%; border-radius:99px; background:#2563EB}
+.hbar-row.meet .hbar-track span{background:#10B981}
+.hbar-amt{text-align:right; font-weight:800; white-space:nowrap}
+.hbar-amt .sub{font-weight:600; margin-left:4px}
+.badge.warn{background:#FFFBEB; border-color:#FDE68A; color:#92400E}
+.badge.info{background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8}
+.badge.plan{background:#F5F3FF; border-color:#DDD6FE; color:#5B21B6}
+.badge.draft{background:#FFF7ED; border-color:#FDBA74; color:#9A3412}
+.badge.ok2{background:#ECFDF5; border-color:#A7F3D0; color:#047857}
+.tbl.sticky1 td:first-child,.tbl.sticky1 th:first-child{position:sticky; left:0; background:#fff; z-index:2; box-shadow:1px 0 0 var(--line2)}
+.tbl.sticky1 th:first-child{background:#F8FAFC}
+.tbl.sticky1 tfoot td:first-child{background:#F8FAFC}
+.scroll-hint{display:none; font-size:10.5px; color:var(--muted); text-align:right; margin:0 2px 4px}
+.table-wrap{position:relative}
+.tbl.compact td,.tbl.compact th{padding:6px 7px; font-size:12px}
+.pill-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.pill{font-size:11.5px; font-weight:700; border:1px solid var(--line); background:#F8FAFC; border-radius:999px; padding:3px 9px; color:#334155}
+.pill.good{background:#ECFDF5; border-color:#A7F3D0; color:#047857}
+.pill.warn{background:#FFF7ED; border-color:#FDBA74; color:#9A3412}
+.cfo-item{border:1px solid var(--line); border-radius:11px; padding:9px 11px; margin-bottom:8px; background:#FCFDFE}
+.cfo-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.cfo-title{font-weight:800; font-size:13px; color:#1E293B}
+.cfo-detail{font-size:12px; color:#475569; margin-top:3px; line-height:1.5}
+.cfo-exp{font-size:12px; font-weight:800; color:#047857; margin-top:3px}
+.back-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
+.back-btn{display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 13px; font-size:12.5px; font-weight:800; color:var(--navy); cursor:pointer; white-space:nowrap}
+.back-btn:hover{border-color:#CBD5E1}
+.co-hero{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.co-hero h3{margin:0; font-size:15px}
+.recipe-layout{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:10px}
+.recipe-list{max-height:420px; overflow-y:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:12px; background:#fff; padding:6px}
+.recipe-item{display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; text-align:left; border:1px solid transparent; background:transparent; border-radius:9px; padding:8px 9px; font-size:12.5px; font-weight:700; color:#334155; cursor:pointer}
+.recipe-item:hover{background:#F8FAFC}
+.recipe-item.active{background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8}
+.recipe-item .ri-name{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bom-input{width:88px; border:1px solid #CBD5E1; border-radius:8px; padding:6px 7px; font-size:12.5px; text-align:right; background:#fff; color:var(--text); min-width:0}
+.bom-input.num{font-variant-numeric:tabular-nums}
+.bom-input:focus{border-color:var(--blue); outline:none; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.bom-sel{border:1px solid #CBD5E1; border-radius:8px; padding:6px 7px; font-size:12.5px; background:#fff; max-width:170px; min-width:0}
+.bom-editor-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.bom-editor-head h3{margin:0; font-size:14.5px}
+.bom-note{font-size:11.5px; color:var(--muted); line-height:1.5; margin-top:4px}
+.bom-actions{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.bom-save-state{font-size:11.5px; font-weight:700; color:var(--amber)}
+.bom-save-state.saved{color:var(--green)}
+.bom-datebar{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
+.bom-datebar .date-btn{padding:6px 11px; font-size:12.5px}
+.bom-datebar .date-btn.active{background:var(--navy); color:#fff; border-color:var(--navy)}
+.qty-line{font-size:11.5px; color:var(--muted); font-weight:600}
+.idea-list{margin:6px 0 0; padding-left:16px; font-size:12px; color:#334155; line-height:1.55}
+.idea-list li{margin-bottom:2px}
+@media (max-width: 980px){
+  .brief-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-4c{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ana-kpi,.ana-kpi.k5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ana-kpi.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .recipe-layout{grid-template-columns:1fr}
+  .recipe-list{max-height:230px}
+}
+@media (max-width: 640px){
+  .brief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brief-item:last-child{grid-column:1 / -1}
+  .grid-4c{grid-template-columns:1fr}
+  .ana-kpi,.ana-kpi.k3,.ana-kpi.k5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scroll-hint{display:block}
+  .alloc-toggle{width:100%}
+  .alloc-toggle button{flex:1 1 0}
+  .b-v{font-size:15px}
+  .bom-input{width:70px}
+  .recipe-layout{gap:8px}
 }
 
 /* responsive */
@@ -526,6 +645,8 @@ button,input,select{font-family:inherit; font-size:14px}
   <nav class="tabs" id="tabNav">
     <button type="button" data-tab="dashboard" class="active">통합 대시보드</button>
     <button type="button" data-tab="detail">회사별 상세</button>
+    <button type="button" data-tab="analysis">분석·전략</button>
+    <button type="button" data-tab="bom">레시피·자동발주</button>
     <button type="button" data-tab="live">실시간 주문</button>
     <button type="button" data-tab="team">소통방</button>
     <button type="button" data-tab="purchase">매입 비용</button>
@@ -537,6 +658,8 @@ button,input,select{font-family:inherit; font-size:14px}
 
     <section id="tab-dashboard" class="tab-view"></section>
     <section id="tab-detail" class="tab-view" hidden></section>
+    <section id="tab-analysis" class="tab-view" hidden></section>
+    <section id="tab-bom" class="tab-view" hidden></section>
 
     <!-- 실시간 주문 (v5, 읽기 전용) -->
     <section id="tab-live" class="tab-view" hidden>
@@ -644,7 +767,9 @@ button,input,select{font-family:inherit; font-size:14px}
           <label class="fld fld-inline"><span>월</span><input type="month" id="fMonth"></label>
           <label class="fld fld-inline"><span>회사</span><select id="fPc"></select></label>
           <label class="fld fld-inline"><span>항목</span><select id="fItem"></select></label>
+          <label class="fld fld-inline live-search"><span>검색</span><input type="search" id="fSearch" placeholder="항목·거래처·메모" maxlength="30"></label>
         </div>
+        <div class="pill-list" id="purchaseSubtotals" style="margin-bottom:8px"></div>
         <div class="summary" id="purchaseSummary"></div>
         <div class="table-wrap" id="purchaseTableWrap"></div>
       </div>
@@ -669,7 +794,7 @@ button,input,select{font-family:inherit; font-size:14px}
         </div>
         <div class="card ps-preview-card">
           <div class="ps-preview-head"><h3 id="psPreviewTitle">지급명세서 미리보기</h3><span class="sub">A4 인쇄 / PDF용 · 원본 HWP 양식</span></div>
-          <div class="ps-sheet-wrap">
+          <div class="ps-sheet-wrap" id="psSheetWrap">
             <div id="psExport"></div>
           </div>
         </div>
@@ -827,7 +952,7 @@ var MONTH = '';
 var ACTIVE = 'dashboard';
 var DETAIL_PC = '1번';
 var EDIT_ID = null;
-var FILTER = { month: '', pc: '', item: '' };
+var FILTER = { month: '', pc: '', item: '', q: '' };
 var charts = { daily: null, platform: null };
 var toastTimer = null;
 var lockTimer = null;
@@ -1088,6 +1213,9 @@ function handleData(res) {
   var sd = document.getElementById('syncDate');
   if (sd && !sd.value) sd.value = DATA.meta.today;
   renderAll();
+  loadAnalysis(false);
+  if (ACTIVE === 'analysis') renderAnalysis();
+  if (ACTIVE === 'bom' && BOM) renderBom();
   if (document.getElementById('appMain').hidden) {
     showApp();
   } else if (ACTIVE === 'dashboard') {
@@ -1125,15 +1253,23 @@ function renderDashboard() {
   var m = DATA.meta;
   var t = DATA.metrics.total;
   var comps = DATA.companies || [];
+  var A = ANALYSIS;
 
   var html = '';
   html += '<div class="section-head">';
-  html += '<div><h2>통합 대시보드</h2><div class="sub">4개 PC 독립회사 월간 손익 · 목표 달성 현황</div></div>';
+  html += '<div><h2>통합 대시보드</h2><div class="sub">4개 PC 독립회사 월간 손익 · 12월 재무·전략 리포트</div></div>';
   html += '<div class="head-tools"><label class="mini">조회 월 <input type="month" id="monthPick" value="' + esc(m.month) + '"></label></div>';
   html += '</div>';
 
-  // KPI
-  html += '<div class="kpi-grid">';
+  // v8: 경영 브리핑 바 (신호등 배지)
+  if (A && A.briefing) html += renderBriefBar_(A.briefing);
+  else html += '<div class="card" style="margin-bottom:12px"><div class="empty small">12월 경영 브리핑을 불러오는 중…</div></div>';
+
+  // v8: 4사 독립 회사 카드 + 공통비 배분 토글
+  html += renderCompanyCardsV8_(A);
+
+  // v7 KPI (ERP 월간 집계)
+  html += '<div class="kpi-grid" style="margin-top:12px">';
   html += '<div class="kpi"><div class="k-l">전사 매출</div><div class="k-v num">' + fmtWon(t.sales) + '</div>' +
     '<div class="k-s">' + fmtNum(t.count) + '건 · 오늘 실시간 ' + fmtWon(t.todaySales) + ' (' + fmtNum(t.todayCount) + '건)</div></div>';
   html += '<div class="kpi"><div class="k-l">전사 매입비용</div><div class="k-v num">' + fmtWon(t.purchase) + '</div>' +
@@ -1144,30 +1280,7 @@ function renderDashboard() {
     '<div class="k-s">목표 ' + fmtWon(t.target) + ' · ' + esc(remainingLabel(m, t)) + '</div></div>';
   html += '</div>';
 
-  // 회사 카드
-  html += '<div class="grid-4">';
-  for (var i = 0; i < comps.length; i++) {
-    var c = comps[i];
-    var p = DATA.metrics.byPc[c.pc] || {};
-    var color = companyColorSafe(c.pc);
-    var w = Math.max(0, Math.min(100, (Number(p.achiev) || 0) * 100)).toFixed(1);
-    html += '<div class="company-card" data-pc="' + esc(c.pc) + '" style="border-top-color:' + color + '">';
-    html += '<div class="cc-head"><div class="cc-name"><span class="dot" style="background:' + color + '"></span>' + esc(c.name) + '</div>' +
-      '<span class="pc-chip">' + esc(c.pc) + '</span></div>';
-    html += '<div class="bar"><span style="width:' + w + '%;background:' + color + '"></span></div>';
-    html += '<div class="cc-pct"><span>목표 달성 <b>' + fmtPct(p.achiev) + '</b></span><span>목표 ' + fmtWon(c.target) + (c.targetSource === 'monthly' ? ' <span class="tag-monthly">월별목표</span>' : '') + '</span></div>';
-    html += '<dl class="cc-rows">';
-    html += '<div><dt>매출</dt><dd class="num">' + fmtWon(p.sales) + '</dd></div>';
-    html += '<div><dt>매입</dt><dd class="num">' + fmtWon(p.purchase) + '</dd></div>';
-    html += '<div><dt>순이익</dt><dd class="num">' + fmtWon(p.net) + '</dd></div>';
-    html += '<div><dt>오늘 실시간</dt><dd class="num accent">' + (m.isCurrentMonth ? fmtWon(p.todaySales) : '—') + '</dd></div>';
-    html += '</dl>';
-    html += '<div class="cc-foot">상세 보기 →</div>';
-    html += '</div>';
-  }
-  html += '</div>';
-
-  // v7: 공통(전사 공통비) 별도 카드 — 전사 손익에는 합산, 회사별 손익에는 배분하지 않음
+  // v7: 공통(전사 공통비) 별도 카드
   html += renderCommonCostCard_(DATA.metrics.common);
 
   // 차트
@@ -1181,6 +1294,16 @@ function renderDashboard() {
 
   // v7: 12월 정산 분석 (12/1~21)
   html += renderSettlementSection(DATA.settlement);
+
+  // v8: 분석·전략 요약 블록 (전체 상세는 '분석·전략' 탭)
+  if (A) {
+    html += '<div class="section-head" style="margin-top:16px"><div><h2 style="font-size:16px">12월 재무·전략 요약</h2><div class="sub">상세 표·매장 20곳은 <b>분석·전략</b> 탭에서 볼 수 있습니다</div></div><div class="head-tools"><button type="button" class="btn sec sm" data-goto="analysis">분석·전략 열기 →</button></div></div>';
+    html += renderRecoveryBlock_(A.recovery, true);
+    html += renderForecastBlock_(A.forecast, true);
+    html += renderWooriclickBlock_(A.wooriclick, true);
+    html += renderDiscountBlock_(A.discounts, true);
+    html += renderCfoBlock_(A.cfoChecklist, true);
+  }
 
   el.innerHTML = html;
 
@@ -1579,6 +1702,7 @@ function renderPayslipPreview() {
     '<div class="ps-thanks">' + esc(em.thanks || '') + '</div>' +
   '</div>';
   box.innerHTML = html;
+  try { fitPayslipPreview_(); } catch (eFit) {}
 }
 
 /* ============================== 회사별 상세 ============================== */
@@ -1598,6 +1722,8 @@ function renderDetail() {
 
   var html = '';
   html += '<div class="section-head"><div><h2>회사별 상세</h2><div class="sub">회사 선택 칩을 눌러 회사별 월 누적·플랫폼·매입 내역을 확인합니다.</div></div></div>';
+  html += renderDetailBack_(DETAIL_PC);
+  html += renderCompanyDetailBlock_(DETAIL_PC);
 
   // chips
   html += '<div class="chips">';
@@ -1744,6 +1870,11 @@ function filteredPurchases() {
     if (FILTER.month && r.date.slice(0, 7) !== FILTER.month) return false;
     if (FILTER.pc && r.pc !== FILTER.pc) return false;
     if (FILTER.item && r.item !== FILTER.item) return false;
+    if (FILTER.q) {
+      var q = String(FILTER.q).toLowerCase();
+      var hay = ((r.item || '') + ' ' + (r.vendor || '') + ' ' + (r.memo || '') + ' ' + pcLabel_(r.pc)).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
     return true;
   });
 }
@@ -1756,7 +1887,18 @@ function renderPurchaseList() {
   var total = 0;
   for (var i = 0; i < list.length; i++) total += list[i].amount;
   sumEl.innerHTML = '총 <b class="num">' + fmtNum(list.length) + '건</b> · 합계 <b class="num">' + fmtWon(total) + '</b>' +
-    ' <span class="sub">(월 ' + esc(FILTER.month || '전체') + (FILTER.pc ? ' · ' + esc(FILTER.pc) : '') + (FILTER.item ? ' · ' + esc(FILTER.item) : '') + ')</span>';
+    ' <span class="sub">(월 ' + esc(FILTER.month || '전체') + (FILTER.pc ? ' · ' + esc(FILTER.pc) : '') + (FILTER.item ? ' · ' + esc(FILTER.item) : '') + (FILTER.q ? ' · 검색 ' + esc(FILTER.q) : '') + ')</span>';
+  // v8: 항목별 소계
+  var subEl = document.getElementById('purchaseSubtotals');
+  if (subEl) {
+    var byItem = {};
+    for (var bi = 0; bi < list.length; bi++) byItem[list[bi].item] = (byItem[list[bi].item] || 0) + list[bi].amount;
+    var keys = Object.keys(byItem).sort(function (a, b) { return byItem[b] - byItem[a]; });
+    if (!keys.length) subEl.innerHTML = '';
+    else subEl.innerHTML = keys.slice(0, 14).map(function (k) {
+      return '<span class="pill">' + esc(k) + ' <b class="num">' + fmtWon(byItem[k]) + '</b></span>';
+    }).join('') + (keys.length > 14 ? '<span class="pill">+' + (keys.length - 14) + '개 항목</span>' : '');
+  }
 
   if (!list.length) {
     wrap.innerHTML = '<div class="empty">조건에 맞는 매입 내역이 없습니다.<br>위 입력 폼에서 매입을 등록해 보세요.</div>';
@@ -2470,6 +2612,1003 @@ function changePinClick() {
     });
 }
 
+/* ============================== v8: 재무·전략 분석 · 4사 독립회사 · 레시피(BOM) ============================== */
+var ANALYSIS = null;
+var ANALYSIS_MONTH = '';
+var ANALYSIS_BUSY = false;
+var ALLOC_ON = false;
+var BOM = null;
+var BOM_BUSY = false;
+var BOM_FROM = '2026-12-22';
+var BOM_TO = '2026-12-22';
+var BOM_FILTER = '';
+var BOM_SEL = '';
+var BOM_RECIPES = [];
+var BOM_INGS = [];
+var BOM_ING_MAP = {};
+var BOM_UNIT_PRICES = {};
+var BOM_SAFE_DAYS = 1;
+var BOM_DIRTY = false;
+var BOM_SAVED_AT = '';
+
+function loadAnalysis(force) {
+  if (!TOKEN || ANALYSIS_BUSY) return;
+  if (ANALYSIS && ANALYSIS_MONTH === MONTH && !force) return;
+  ANALYSIS_BUSY = true;
+  apiCall('getAnalysisData', [MONTH])
+    .then(function (res) {
+      ANALYSIS_BUSY = false;
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { authExpired_(); return; }
+        return;
+      }
+      ANALYSIS = res.data;
+      ANALYSIS_MONTH = MONTH;
+      if (ACTIVE === 'dashboard') renderDashboard();
+      else if (ACTIVE === 'detail') renderDetail();
+      else if (ACTIVE === 'analysis') renderAnalysis();
+      else if (ACTIVE === 'bom') renderBom();
+    })
+    .catch(function () { ANALYSIS_BUSY = false; });
+}
+
+function fmtSignedWon_(n) {
+  n = Number(n) || 0;
+  return (n > 0 ? '+' : '') + fmtWon(n);
+}
+
+function companyTarget_(pc, fallback) {
+  if (DATA && DATA.companies) {
+    for (var i = 0; i < DATA.companies.length; i++) if (DATA.companies[i].pc === pc) return Number(DATA.companies[i].target) || fallback || 0;
+  }
+  return Number(fallback) || 0;
+}
+
+function companyName_(pc, fallback) {
+  if (DATA && DATA.companies) {
+    for (var i = 0; i < DATA.companies.length; i++) if (DATA.companies[i].pc === pc) return DATA.companies[i].name || fallback || pc;
+  }
+  return fallback || pc;
+}
+
+function analysisCompany_(pc) {
+  if (!ANALYSIS || !ANALYSIS.companies) return null;
+  for (var i = 0; i < ANALYSIS.companies.length; i++) if (ANALYSIS.companies[i].pc === pc) return ANALYSIS.companies[i];
+  return null;
+}
+
+function allocToggleHtml_() {
+  return '<div class="alloc-toggle" role="group" aria-label="공통비 배분">' +
+    '<button type="button" data-alloc="off" class="' + (ALLOC_ON ? '' : 'on') + '">공통비 배분: 미배분</button>' +
+    '<button type="button" data-alloc="on" class="' + (ALLOC_ON ? 'on' : '') + '">매출 비중 자동 배분</button></div>';
+}
+
+function renderBriefBar_(b) {
+  if (!b) return '';
+  var h = '<div class="brief-bar" id="briefBar">';
+  h += '<div class="brief-title"><span class="badge info">' + esc(b.label || '12월 월말 예상') + '</span><span class="sub">음료·주류 제외 · 12/1~21 실적 기반 31일 연장</span></div>';
+  h += '<div class="brief-grid">';
+  var sigs = b.signals || [];
+  for (var i = 0; i < sigs.length; i++) {
+    var s = sigs[i];
+    var val = fmtWon(s.value);
+    if (s.key === 'net' && Number(s.value) > 0) val = '+' + val;
+    h += '<div class="brief-item tone-' + esc(s.tone || 'info') + '" data-brief="' + esc(s.key || '') + '">' +
+      '<div class="b-l">' + esc(s.label) + '</div>' +
+      '<div class="b-v num">' + val + '</div>' +
+      '<div class="b-s">' + esc(s.sub || '') + '</div></div>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------- 4사 독립 회사 카드 (공통비 배분 토글) ---------- */
+function renderCompanyCardsV8_(A) {
+  if (!A || !A.companies) return '<div class="card"><div class="empty small">4사 독립 회사 손익을 불러오는 중…</div></div>';
+  var h = '';
+  h += '<div class="ana-head-row"><div><h3>4사 독립 회사 손익 <span class="sub">12/1~21 확정 · PC 1~4번 = 각각 독립 회사</span></h3></div>' + allocToggleHtml_() + '</div>';
+  h += '<div class="grid-4c" id="companyCardsV8">';
+  var cs = A.companies || [];
+  for (var i = 0; i < cs.length; i++) {
+    var c = cs[i];
+    var color = safeColor(c.color || companyColor(c.pc));
+    var target = companyTarget_(c.pc, c.targetSales);
+    var achiev = target > 0 ? c.sales.total / target : 0;
+    var w = Math.max(0, Math.min(100, achiev * 100)).toFixed(1);
+    var netCls = ALLOC_ON ? (c.estNet < 0 ? ' neg' : ' pos') : '';
+    h += '<div class="company-card co-card' + (ALLOC_ON ? '' : ' unalloc') + '" data-pc="' + esc(c.pc) + '" style="border-top-color:' + color + '">';
+    h += '<div class="cc-head"><div class="cc-name"><span class="dot" style="background:' + color + '"></span>' + esc(companyName_(c.pc, c.name)) + '</div><span class="pc-chip">' + esc(c.pc) + '</span></div>';
+    h += '<div class="bar"><span style="width:' + w + '%;background:' + color + '"></span></div>';
+    h += '<div class="cc-pct"><span>목표 달성 <b>' + (achiev * 100).toFixed(1) + '%</b></span><span>목표 ' + fmtWon(target) + '</span></div>';
+    h += '<dl class="cc-rows">';
+    h += '<div><dt>매출 (12/1~21)</dt><dd class="num">' + fmtWon(c.sales.total) + '</dd></div>';
+    h += '<div><dt>실회수</dt><dd class="num">' + fmtWon(c.settlement.total) + ' <span class="sub">' + c.settlement.recoveryPct + '%</span></dd></div>';
+    h += '<div><dt>바로고 배달료</dt><dd class="num">' + fmtWon(c.barogo.fee) + '</dd></div>';
+    h += '<div><dt>직접 공헌이익</dt><dd class="num">' + fmtWon(c.contribution) + '</dd></div>';
+    h += '<div><dt>배분 공통비</dt><dd class="num' + (ALLOC_ON ? '' : ' muted') + '">' + (ALLOC_ON ? fmtWon(c.allocCommon) : '미배분') + '</dd></div>';
+    h += '<div><dt>추정 순손익</dt><dd class="num' + netCls + (ALLOC_ON ? '' : ' muted') + '">' + (ALLOC_ON ? fmtSignedWon_(c.estNet) : '—') + '</dd></div>';
+    h += '<div><dt>우가클 ROAS</dt><dd class="num">' + esc(String(c.wooriclick.roas)) + '배 <span class="sub">' + fmtMan(c.wooriclick.spend) + '만</span></dd></div>';
+    h += '</dl>';
+    h += '<div class="cc-foot">' + (ALLOC_ON ? ('영업이익률 ' + c.opMarginPct + '% · ') : '') + '상세 보기 →</div>';
+    h += '</div>';
+  }
+  h += '</div>';
+  if (!ALLOC_ON) {
+    h += '<div class="alloc-note">공통비 <b class="num">' + fmtWon(A.commonPool.total) + '</b>(인건비·SPC·카드·월세&공과금, 바로고 제외)는 전사 공통으로 두었습니다. <b>매출 비중 자동 배분</b>을 켜면 12/1~21 4사 매출 비중대로 배분해 <b>추정 순손익·영업이익률</b>을 바로 계산합니다.</div>';
+  } else {
+    h += '<div class="alloc-note">공통비 <b class="num">' + fmtWon(A.commonPool.total) + '</b>을 12/1~21 4사 매출 비중대로 배분했습니다. 매출·실회수·바로고·우가클은 실측값 그대로입니다.</div>';
+  }
+  return h;
+}
+
+function renderCommonPoolCard_(cp) {
+  if (!cp) return '';
+  var gs = cp.groups || [];
+  var h = '<div class="card ana-card" id="commonPoolCard">';
+  h += '<div class="ana-head"><div><h3>공통비 풀 <span class="sub">배분 기준: ' + esc(cp.allocationBasis) + '</span></h3></div><span class="badge">' + fmtNum(cp.source.count) + '건 · ' + fmtWon(cp.source.total) + ' 중 바로고 제외</span></div>';
+  h += '<div class="ana-kpi k3">';
+  h += '<div><div class="k-l">배분 대상 공통비</div><div class="v num">' + fmtWon(cp.total) + '</div><div class="k-s">바로고 ' + fmtWon(cp.excluded.amount) + ' 제외</div></div>';
+  h += '<div><div class="k-l">매입비용 시트 원본</div><div class="v num">' + fmtWon(cp.source.total) + '</div><div class="k-s">' + fmtNum(cp.source.count) + '건 그대로(수정 없음)</div></div>';
+  h += '<div><div class="k-l">배분 방식</div><div class="v">매출 비중</div><div class="k-s">' + esc(cp.allocationBasis) + '</div></div>';
+  h += '</div>';
+  h += '<div class="table-wrap"><table class="tbl compact sticky1" style="min-width:420px"><thead><tr><th>공통비 항목</th><th class="r">금액</th><th class="r">비중</th></tr></thead><tbody>';
+  for (var i = 0; i < gs.length; i++) {
+    h += '<tr><td>' + esc(gs[i].name) + '</td><td class="r num t-amt">' + fmtWon(gs[i].amount) + '</td><td class="r num">' + (cp.total > 0 ? (gs[i].amount / cp.total * 100).toFixed(1) : '0.0') + '%</td></tr>';
+  }
+  h += '</tbody></table></div></div>';
+  return h;
+}
+
+/* ---------- A. 배민 공제 상세 & 실회수율 ---------- */
+function renderRecoveryBlock_(r, compact) {
+  if (!r || !r.baemin) return '';
+  var b = r.baemin;
+  var h = '<div class="card ana-card" id="recoveryCard">';
+  h += '<div class="ana-head"><div><h3>💳 배민 공제 상세 &amp; 만나서결제 포함 실회수율 <span class="sub">12/1~21 · 정산기간(주문일) 기준</span></h3><div class="sub">통장입금 + 만나서결제(현장수령) = 실제 회수</div></div><span class="badge">배민 4계정</span></div>';
+  h += '<div class="ana-kpi">';
+  h += '<div><div class="k-l">주문금액</div><div class="v num">' + fmtWon(b.sales) + '</div><div class="k-s">12/1~21 주문 합계</div></div>';
+  h += '<div><div class="k-l">통장입금(정산)</div><div class="v num">' + fmtWon(b.payout) + '</div><div class="k-s">정산율 ' + b.payoutRatioPct + '%</div></div>';
+  h += '<div><div class="k-l">+ 만나서결제(현장수령)</div><div class="v num">' + fmtWon(b.meet) + '</div><div class="k-s">주문금액의 ' + b.meetRatioPct + '%</div></div>';
+  h += '<div><div class="k-l">= 실회수</div><div class="v num ok">' + fmtWon(b.real) + '</div><div class="k-s">실회수율 <b>' + b.realRatioPct + '%</b></div></div>';
+  h += '</div>';
+  // 공제 상위 bars
+  var ds = (b.deductions || []).slice(0, 5);
+  var maxAmt = 1;
+  for (var m = 0; m < ds.length; m++) if (ds[m].amount > maxAmt) maxAmt = ds[m].amount;
+  h += '<div class="ana-block"><h4>공제·차감 상위 5개 <span class="sub">(주문금액 대비)</span></h4>';
+  for (var i = 0; i < ds.length; i++) {
+    var d = ds[i];
+    h += '<div class="hbar-row' + (d.kind === 'meet' ? ' meet' : '') + '" data-deduct="' + esc(String(d.rank)) + '">' +
+      '<span class="hbar-name">' + d.rank + '. ' + esc(d.short || d.name) + '</span>' +
+      '<span class="hbar-track"><span style="width:' + Math.max(2, d.amount / maxAmt * 100).toFixed(1) + '%"></span></span>' +
+      '<span class="hbar-amt num">' + fmtWon(d.amount) + ' <span class="sub">' + d.pctOfSales + '%</span></span></div>';
+  }
+  h += '</div>';
+  if (!compact) {
+    h += '<div class="ana-block"><h4>공제 항목 전체</h4><div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:460px"><thead><tr><th>항목</th><th class="r">금액</th><th class="r">주문금액 대비</th><th class="r">차감액 대비</th></tr></thead><tbody>';
+    var all = b.deductions || [];
+    for (var j = 0; j < all.length; j++) {
+      var x = all[j];
+      h += '<tr><td>' + esc(x.name) + (x.kind === 'meet' ? ' <span class="badge info">현장수령</span>' : '') + '</td><td class="r num t-amt">' + fmtWon(x.amount) + '</td><td class="r num">' + x.pctOfSales + '%</td><td class="r num">' + x.pctOfDeductions + '%</td></tr>';
+    }
+    h += '</tbody><tfoot><tr><td>순 차감 합계</td><td class="r num">' + fmtWon(b.deductedTotal) + '</td><td class="r num">' + b.deductedRatioPct + '%</td><td></td></tr></tfoot></table></div>';
+    var ofs = b.offsets || [];
+    if (ofs.length) h += '<div class="bom-note">상계: ' + ofs.map(function (o) { return esc(o.name) + ' ' + fmtWon(o.amount); }).join(' · ') + '</div>';
+    h += '</div>';
+  }
+  // 플랫폼 실회수율 비교
+  var pls = r.platforms || [];
+  h += '<div class="ana-block"><h4>플랫폼별 실회수율 비교 <span class="sub">기준일이 플랫폼마다 다름(각 행 참고)</span></h4>';
+  h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:560px"><thead><tr><th>플랫폼</th><th class="r">매출</th><th class="r">실회수(정산)</th><th class="r">회수율</th><th>기준·메모</th></tr></thead><tbody>';
+  for (var k = 0; k < pls.length; k++) {
+    var p = pls[k];
+    var ratioCls = (p.ratioPct != null && p.ratioPct >= 60) ? ' pos' : '';
+    h += '<tr data-rec-plat="' + esc(p.key || '') + '"><td><b>' + esc(p.name) + '</b></td><td class="r num">' + fmtWon(p.sales) + '</td><td class="r num">' + (p.settlement != null ? fmtWon(p.settlement) : '—') + '</td><td class="r num' + ratioCls + '">' + (p.ratioPct != null ? p.ratioPct + '%' : '—') + '</td><td class="t-memo">' + esc(p.note || '') + '</td></tr>';
+  }
+  h += '</tbody></table></div>';
+  if (compact) h += '<div class="bom-note" style="margin-top:8px">배민 공제 항목 전체·플랫폼별 상세는 <b>분석·전략</b> 탭에서 볼 수 있습니다. · 만나서결제는 통장 입금이 아닌 현장 수령분이라 정산에서 차감되지만 실제 비용은 아닙니다.</div>';
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------- B. 12월 월말 손익 예측 & BEP ---------- */
+function renderForecastBlock_(f, compact) {
+  if (!f) return '';
+  var bep = f.bep || {};
+  var h = '<div class="card ana-card" id="forecastCard">';
+  h += '<div class="ana-head"><div><h3>🔮 12월 월말(31일) 손익 예측 &amp; 손익분기점(BEP) <span class="sub">' + esc(f.asOf || '') + ' 기준 · ' + f.confirmedDays + '일 확정 + ' + f.periodDays + '일 바로고</span></h3><div class="sub">음료·주류상사 미정 제외</div></div><span class="badge warn">예상치</span></div>';
+  h += '<div class="ana-kpi">';
+  h += '<div><div class="k-l">4사 예상 매출</div><div class="v num">' + fmtWon(f.sales.total) + '</div><div class="k-s">31일 연장 추정</div></div>';
+  h += '<div><div class="k-l">예상 실회수</div><div class="v num warn">' + fmtWon(f.sales.recovery) + '</div><div class="k-s">실회수율 ' + f.sales.recoveryPct + '% · 통장만 ' + fmtWon(f.sales.bankOnly) + '</div></div>';
+  h += '<div><div class="k-l">예상 비용</div><div class="v num">' + fmtWon(f.totalProjected) + '</div><div class="k-s">변동 ' + fmtWon(f.variableProjected) + ' + 고정 ' + fmtWon(f.fixedMonthly) + '</div></div>';
+  h += '<div><div class="k-l">예상 순손익</div><div class="v num ' + (f.net >= 0 ? 'ok' : 'neg') + '">' + fmtSignedWon_(f.net) + '</div><div class="k-s">쿠팡 범위 +274만 ~ +510만 · 통장만 +45만</div></div>';
+  h += '</div>';
+
+  // BEP
+  h += '<div class="ana-block"><h4>손익분기점(BEP)</h4><div class="ana-kpi k5">';
+  h += '<div><div class="k-l">하루 고정비</div><div class="v num">' + fmtWon(bep.dailyFixed) + '</div><div class="k-s">월 ' + fmtWon(bep.fixedMonthly) + '</div></div>';
+  h += '<div><div class="k-l">실질 공헌이익률</div><div class="v num">' + bep.contributionMarginPct + '%</div><div class="k-s">(실회수 − 변동비) ÷ 매출</div></div>';
+  h += '<div><div class="k-l">하루 평균 남는 돈</div><div class="v num ok">' + fmtWon(bep.dailyMargin) + '</div><div class="k-s">고정비 회수 ' + bep.recoveryDays + '일</div></div>';
+  h += '<div><div class="k-l">손익분기 일매출</div><div class="v num ok">' + fmtWon(bep.dailySales) + '</div><div class="k-s">월 ' + fmtWon(bep.monthlySales) + '</div></div>';
+  h += '<div><div class="k-l">현재 페이스</div><div class="v num">' + fmtWon(Math.round(f.sales.total / 31)) + '</div><div class="k-s">일평균 예상 매출 · BEP 상회</div></div>';
+  h += '</div>';
+  var sc = bep.scenarios || [];
+  if (sc.length) {
+    h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap" style="margin-top:8px"><table class="tbl compact sticky1" style="min-width:460px"><thead><tr><th>시나리오</th><th class="r">손익분기 일매출</th><th class="r">월매출</th><th>가정</th></tr></thead><tbody>';
+    for (var i = 0; i < sc.length; i++) h += '<tr data-bep-sc="' + esc(String(i)) + '"><td><b>' + esc(sc[i].name) + '</b></td><td class="r num t-amt">' + fmtWon(sc[i].dailySales) + '</td><td class="r num">' + fmtWon(sc[i].monthlySales) + '</td><td class="t-memo">' + esc(sc[i].note || '') + '</td></tr>';
+    h += '</tbody></table></div>';
+  }
+  h += '</div>';
+
+  // cost table
+  var costs = f.costs || [];
+  var fixed = f.fixed || [];
+  h += '<div class="ana-block"><h4>비용 구성 (확정 → 월말 31일 예상)</h4><div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:460px"><thead><tr><th>항목</th><th class="r">현재까지(확정)</th><th class="r">월말 예상</th></tr></thead><tbody>';
+  for (var c = 0; c < costs.length; c++) h += '<tr><td>' + esc(costs[c].name) + ' <span class="sub">(' + costs[c].days + '일)</span></td><td class="r num">' + fmtWon(costs[c].confirmed) + '</td><td class="r num t-amt">' + fmtWon(costs[c].projected) + '</td></tr>';
+  h += '<tr><td class="sub">변동비 소계</td><td class="r num">' + fmtWon(f.variableConfirmed) + '</td><td class="r num">' + fmtWon(f.variableProjected) + '</td></tr>';
+  for (var fi = 0; fi < fixed.length; fi++) h += '<tr><td>' + esc(fixed[fi].name) + ' <span class="sub">(고정)</span></td><td class="r num">' + fmtWon(fixed[fi].amount) + '</td><td class="r num">' + fmtWon(fixed[fi].amount) + '</td></tr>';
+  h += '</tbody><tfoot><tr><td>총 예상 비용</td><td class="r num">' + fmtWon(f.totalConfirmed) + '</td><td class="r num">' + fmtWon(f.totalProjected) + '</td></tr></tfoot></table></div>';
+  if (!compact) {
+    var sp = f.sales.platforms || [];
+    h += '<div class="ana-block"><h4>플랫폼별 31일 예상 매출·실회수</h4><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:460px"><thead><tr><th>플랫폼</th><th class="r">예상 매출</th><th class="r">예상 실회수</th><th class="r">회수율</th><th>가정</th></tr></thead><tbody>';
+    for (var p = 0; p < sp.length; p++) h += '<tr><td><b>' + esc(sp[p].name) + '</b></td><td class="r num">' + fmtWon(sp[p].sales) + '</td><td class="r num">' + fmtWon(sp[p].recovery) + '</td><td class="r num">' + sp[p].ratioPct + '%</td><td class="t-memo">' + esc(sp[p].note || '') + '</td></tr>';
+    h += '</tbody><tfoot><tr><td>합계</td><td class="r num">' + fmtWon(f.sales.total) + '</td><td class="r num">' + fmtWon(f.sales.recovery) + '</td><td class="r num">' + f.sales.recoveryPct + '%</td><td></td></tr></tfoot></table></div>';
+    h += '<div class="bom-note">' + esc(f.note || '') + ' · 입력 대기: ' + esc((f.pending || []).join(', ')) + '</div></div>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------- C. 우가클 ---------- */
+function renderWooriclickBlock_(w, compact) {
+  if (!w || !w.total) return '';
+  var t = w.total;
+  var h = '<div class="card ana-card" id="wooriclickCard">';
+  h += '<div class="ana-head"><div><h3>📣 12월 배민 우가클 20매장 효율 분석 <span class="sub">12/1~21 · 11매장 집행 / 9매장 미집행</span></h3><div class="sub">' + esc(t.reconcileNote || '') + '</div></div><span class="badge">읽기 전용 분석</span></div>';
+  h += '<div class="ana-kpi k5">';
+  h += '<div><div class="k-l">광고비</div><div class="v num">' + fmtWon(t.spend) + '</div><div class="k-s">일평균 ' + fmtWon(t.dailySpend) + '</div></div>';
+  h += '<div><div class="k-l">광고 경유 매출</div><div class="v num">' + fmtWon(t.adSales) + '</div><div class="k-s">주문 ' + fmtNum(t.orders) + '건</div></div>';
+  h += '<div><div class="k-l">ROAS</div><div class="v num ok">' + t.roas + '배</div><div class="k-s">손익분기 ' + t.breakevenRoas + '배</div></div>';
+  h += '<div><div class="k-l">CPC</div><div class="v num">' + fmtNum(t.cpc) + '원</div><div class="k-s">클릭 ' + fmtNum(t.clicks) + '회</div></div>';
+  h += '<div><div class="k-l">CVR</div><div class="v num">' + t.cvrPct + '%</div><div class="k-s">CPA ' + fmtNum(t.cpa) + '원</div></div>';
+  h += '</div>';
+
+  // accounts
+  var accs = w.accounts || [];
+  h += '<div class="ana-block"><h4>계정(회사)별 우가클</h4><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:460px"><thead><tr><th>회사</th><th>계정</th><th class="r">광고비</th><th class="r">광고매출</th><th class="r">주문</th><th class="r">ROAS</th><th class="r">배민매출 대비</th></tr></thead><tbody>';
+  for (var i = 0; i < accs.length; i++) {
+    var a = accs[i];
+    h += '<tr data-wc-pc="' + esc(a.pc) + '"><td><b>' + esc(a.pc) + '</b></td><td class="num">' + esc(a.accountId) + '</td><td class="r num">' + fmtWon(a.spend) + '</td><td class="r num">' + fmtWon(a.adSales) + '</td><td class="r num">' + fmtNum(a.orders) + '</td><td class="r num' + (a.roas >= 5.5 ? ' pos' : (a.roas < 4.5 ? ' neg' : '')) + '">' + a.roas + '배</td><td class="r num">' + a.adToSalesPct + '%</td></tr>';
+  }
+  h += '</tbody></table></div></div>';
+
+  // 12/9 switch
+  var sw = w.switch || {};
+  var sShops = sw.shops || [];
+  h += '<div class="ana-block"><h4>12/9 스마트 모드 전환 5곳 전후 비교 <span class="sub">' + esc(sw.date || '') + '</span></h4>';
+  h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:640px"><thead><tr><th>매장</th><th>회사</th><th>변경</th><th class="r">CPC 전→후</th><th class="r">ROAS 전→후</th><th class="r">월 환산 초과지출</th><th>판정</th></tr></thead><tbody>';
+  for (var s = 0; s < sShops.length; s++) {
+    var x = sShops[s];
+    h += '<tr data-sw-id="' + esc(x.storeId) + '"><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.pc) + '</td><td class="t-memo">' + esc(x.before) + ' → ' + esc(x.after) + '</td>' +
+      '<td class="r num">' + fmtNum(x.preCpc) + '→' + fmtNum(x.postCpc) + '</td>' +
+      '<td class="r num' + (x.keep ? ' pos' : ' neg') + '">' + x.preRoas + '→' + x.postRoas + '</td>' +
+      '<td class="r num">' + (x.keep ? '—' : fmtWon(x.monthlyEquiv)) + '</td>' +
+      '<td class="t-memo">' + esc(x.verdict) + '</td></tr>';
+  }
+  h += '</tbody></table></div>' + (compact ? '' : '<div class="bom-note">' + esc(sw.effect || '') + '</div>') + '</div>';
+
+  // shops table
+  var shops = w.shops || [];
+  h += '<div class="ana-block"><h4>매장별 12월 성과 (집행 ' + shops.length + '곳)</h4><div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:760px"><thead><tr><th>매장</th><th>회사</th><th>상태</th><th>모드·입찰가</th><th class="r">광고비</th><th class="r">광고매출</th><th class="r">주문</th><th class="r">ROAS</th><th>판정·추천 조치</th></tr></thead><tbody>';
+  for (var j = 0; j < shops.length; j++) {
+    var sh = shops[j];
+    var good = sh.judgement.indexOf('효자') >= 0;
+    var bad = sh.judgement.indexOf('적자') >= 0;
+    h += '<tr data-wc-shop="' + esc(sh.storeId) + '"><td><b>' + esc(sh.name) + '</b></td><td>' + esc(sh.pc) + '</td><td>' + esc(sh.status) + '</td><td class="t-memo">' + esc(sh.mode) + ' ' + esc(sh.bid) + '</td>' +
+      '<td class="r num">' + fmtWon(sh.spend) + '</td><td class="r num">' + fmtWon(sh.adSales) + '</td><td class="r num">' + fmtNum(sh.orders) + '</td>' +
+      '<td class="r num' + (good ? ' pos' : (bad ? ' neg' : '')) + '">' + sh.roas + '배</td>' +
+      '<td class="t-memo"><span class="badge ' + (good ? 'ok2' : (bad ? 'off' : 'warn')) + '">' + esc(sh.judgement) + '</span> ' + esc(sh.action) + '</td></tr>';
+  }
+  h += '</tbody></table></div></div>';
+
+  // protect / adjust
+  var adjust = w.adjust || [];
+  h += '<div class="ana-block"><h4>효자 보호 vs 조정 검토 ' + adjust.length + '곳 <span class="sub">예상 절감 월 ' + fmtWon(w.monthlySaving) + '</span></h4><div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:620px"><thead><tr><th>매장</th><th>현재</th><th>제안</th><th class="r">월 절감(추정)</th><th>근거</th></tr></thead><tbody>';
+  for (var q = 0; q < adjust.length; q++) {
+    var ad = adjust[q];
+    h += '<tr data-adjust="' + esc(ad.shop) + '"><td><b>' + esc(ad.shop) + '</b></td><td class="t-memo">' + esc(ad.current) + '</td><td class="t-memo">' + esc(ad.proposal) + '</td><td class="r num t-amt">+' + fmtWon(ad.saving) + '</td><td class="t-memo">' + esc(ad.reason) + '</td></tr>';
+  }
+  h += '</tbody><tfoot><tr><td colspan="3">합계 (같은 클릭 수 기준)</td><td class="r num">+' + fmtWon(w.monthlySaving) + '</td><td></td></tr></tfoot></table></div>';
+  h += '<div class="pill-list">' + (w.protect || []).map(function (p) { return '<span class="pill good">보호: ' + esc(p) + '</span>'; }).join('') + '</div></div>';
+
+  if (!compact) {
+    var ina = w.inactive || [];
+    h += '<div class="ana-block"><h4>우가클 미집행 ' + ina.length + '매장 <span class="sub">12월 광고비 0원</span></h4><div class="pill-list">' + ina.map(function (x) { return '<span class="pill">' + esc(x.name) + ' · ' + esc(x.status) + '</span>'; }).join('') + '</div></div>';
+    var bl = w.baseline || [];
+    h += '<div class="ana-block"><h4>기준선 비교</h4><div class="table-wrap"><table class="tbl compact" style="min-width:460px"><thead><tr><th>구분</th><th>기간</th><th class="r">광고비</th><th class="r">광고매출</th><th class="r">ROAS</th><th class="r">일평균 광고비</th></tr></thead><tbody>';
+    for (var b = 0; b < bl.length; b++) h += '<tr><td><b>' + esc(bl[b].label) + '</b></td><td class="t-memo">' + esc(bl[b].period) + '</td><td class="r num">' + fmtWon(bl[b].spend) + '</td><td class="r num">' + fmtWon(bl[b].adSales) + '</td><td class="r num">' + bl[b].roas + '배</td><td class="r num">' + fmtWon(bl[b].dailySpend) + '</td></tr>';
+    h += '</tbody></table></div></div>';
+  }
+  if (compact) h += '<div class="bom-note" style="margin-top:8px">매장 20곳 표·기준선 비교·미집행 9곳은 <b>분석·전략</b> 탭에서 볼 수 있습니다.</div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- D. 활성 할인·쿠폰 ---------- */
+function renderDiscountBlock_(d, compact) {
+  if (!d) return '';
+  var ts = d.timesale || {};
+  var tsTotal = ts.total || {};
+  var cp = d.coupang || {};
+  var h = '<div class="card ana-card" id="discountCard">';
+  h += '<div class="ana-head"><div><h3>🎟️ 배민·쿠팡 활성 할인·쿠폰 현황 <span class="sub">2026-12-22 조회 · 읽기 전용</span></h3><div class="sub">가게 100% 부담 할인 구조</div></div><span class="badge warn">변경 없음</span></div>';
+  h += '<div class="ana-kpi">';
+  h += '<div><div class="k-l">배민 가게부담 할인 (3개월)</div><div class="v num">' + fmtWon((d.baeminTypesTotal || {}).discount3m) + '</div><div class="k-s">월 환산 ' + fmtWon((d.baeminTypesTotal || {}).monthly) + '</div></div>';
+  h += '<div><div class="k-l">타임세일 (3개월)</div><div class="v num warn">' + fmtWon(tsTotal.discount3m) + '</div><div class="k-s">' + fmtNum(tsTotal.orders3m) + '건 · 월 ' + fmtWon(tsTotal.monthly) + '</div></div>';
+  h += '<div><div class="k-l">쿠팡이츠 첫주문 쿠폰 (14일)</div><div class="v num">' + fmtWon(cp.couponCost) + '</div><div class="k-s">월 환산 ' + fmtWon(cp.monthlyEquiv) + '</div></div>';
+  h += '<div><div class="k-l">배민클럽 배달팁</div><div class="v num ok">가게 비용 0원</div><div class="k-s">배민 100% 지원 → 유지</div></div>';
+  h += '</div>';
+
+  // types
+  var types = d.baeminTypes || [];
+  h += '<div class="ana-block"><h4>배민 즉시할인 유형별 (최근 3개월 누적)</h4><div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:640px"><thead><tr><th>유형</th><th class="r">주문 수</th><th class="r">객단가</th><th class="r">건당 할인</th><th class="r">할인율</th><th class="r">3개월 할인</th><th class="r">월 환산</th></tr></thead><tbody>';
+  for (var i = 0; i < types.length; i++) {
+    var t = types[i];
+    h += '<tr data-bd-type="' + esc(t.type) + '"><td><b>' + esc(t.label) + '</b></td><td class="r num">' + fmtNum(t.orders3m) + '건</td><td class="r num">' + fmtWon(t.aov) + '</td><td class="r num">' + fmtWon(t.perOrder) + '</td><td class="r num">' + t.ratePct + '%</td><td class="r num t-amt">' + fmtWon(t.discount3m) + '</td><td class="r num">' + fmtWon(t.monthly) + '</td></tr>';
+  }
+  h += '</tbody></table></div></div>';
+
+  // timesale stores
+  var stores = ts.stores || [];
+  h += '<div class="ana-block"><h4>타임세일 매장별 일평균 건수 &amp; 월 할인액 <span class="sub">' + esc(ts.tiers || '') + '</span></h4>';
+  h += '<div class="bom-note">현재 할인인원 상한 <b>100명</b>(사실상 무제한) → 제안: ' + esc(ts.proposalNote || '') + '</div>';
+  h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap" style="margin-top:6px"><table class="tbl compact sticky1" style="min-width:560px"><thead><tr><th>매장</th><th>회사</th><th class="r">일평균 건수</th><th class="r">3개월 건수</th><th class="r">월 할인액</th><th class="r">현재 상한</th><th class="r">제안 상한</th></tr></thead><tbody>';
+  var showStores = compact ? stores.slice(0, 6) : stores;
+  for (var s = 0; s < showStores.length; s++) {
+    var x = showStores[s];
+    h += '<tr data-ts-store="' + esc(x.storeId) + '"><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.pc) + '</td><td class="r num">' + x.dailyOrders + '건</td><td class="r num">' + fmtNum(x.orders3m) + '</td><td class="r num t-amt">' + fmtWon(x.monthly) + '</td><td class="r num">' + x.capNow + '명</td><td class="r num"><span class="badge ' + (x.tier === 'top' ? 'warn' : 'info') + '">' + x.proposalCap + '명</span></td></tr>';
+  }
+  h += '</tbody><tfoot><tr><td colspan="2">합계 (' + stores.length + '매장)</td><td class="r num">' + tsTotal.dailyOrders + '건</td><td class="r num">' + fmtNum(tsTotal.orders3m) + '</td><td class="r num">' + fmtWon(tsTotal.monthly) + '</td><td></td><td></td></tr></tfoot></table></div></div>';
+
+  // coupang stores
+  var cStores = cp.stores || [];
+  h += '<div class="ana-block"><h4>쿠팡이츠 활성 첫주문 쿠폰 <span class="sub">' + esc(cp.period || '') + ' · 14일 쿠폰 비용 ' + fmtWon(cp.couponCost) + ' (월 환산 ' + fmtWon(cp.monthlyEquiv) + ')</span></h4>';
+  h += '<div class="bom-note">' + esc(cp.flagNote || '') + '</div>';
+  h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap" style="margin-top:6px"><table class="tbl compact sticky1" style="min-width:680px"><thead><tr><th>매장</th><th>회사</th><th>활성 쿠폰</th><th class="r">최소주문</th><th class="r">14일 쿠폰 비용</th><th class="r">객단가</th><th class="r">주문율</th><th>메뉴 할인·검토</th></tr></thead><tbody>';
+  var showC = compact ? cStores.filter(function (z) { return z.flag; }) : cStores;
+  for (var c = 0; c < showC.length; c++) {
+    var z = showC[c];
+    h += '<tr data-cp-store="' + esc(z.storeId) + '"><td><b>' + esc(z.name) + '</b></td><td>' + esc(z.pc) + '</td><td class="t-memo">' + esc(z.coupon) + '</td><td class="r num">' + (z.minOrder ? fmtWon(z.minOrder) : '—') + '</td><td class="r num">' + fmtWon(z.couponCost14d) + '</td><td class="r num">' + fmtWon(z.aov) + '</td><td class="r num">' + z.orderRatePct + '%</td><td class="t-memo">' + (z.flag ? '<span class="badge warn">' + esc(z.flag) + '</span> ' : '') + esc(z.discount) + '</td></tr>';
+  }
+  h += '</tbody></table></div>';
+  if (compact) h += '<div class="bom-note" style="margin-top:6px">14매장 전체 표는 <b>분석·전략</b> 탭에서 볼 수 있습니다.</div>';
+  h += '</div>';
+  h += '<div class="bom-note">' + esc((d.baeminClub || {}).note || '') + '</div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- E. CFO 실행안 체크리스트 ---------- */
+function renderCfoBlock_(cfo, compact) {
+  if (!cfo || !cfo.length) return '';
+  var h = '<div class="card ana-card" id="cfoCard">';
+  h += '<div class="ana-head"><div><h3>✅ CFO 실행안 체크리스트 <span class="sub">전 항목 검토 중 · 아직 아무것도 변경하지 않음</span></h3></div><span class="badge plan">검토 중(미실행)</span></div>';
+  for (var i = 0; i < cfo.length; i++) {
+    var c = cfo[i];
+    h += '<div class="cfo-item" data-cfo="' + esc(c.id) + '">';
+    h += '<div class="cfo-top"><span class="badge ' + (c.priority === 1 ? 'warn' : 'info') + '">' + (c.priority === 1 ? '1순위' : (c.priority === 2 ? '2순위' : '3순위')) + '</span><span class="badge">' + esc(c.category) + '</span><span class="cfo-title">' + esc(c.title) + '</span><span class="badge plan">' + esc(c.status) + '</span></div>';
+    if (!compact) h += '<div class="cfo-detail">' + esc(c.detail || '') + '</div>';
+    h += '<div class="cfo-exp">예상 효과: ' + esc(c.expected || '—') + '</div>';
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ---------- 분석·전략 탭 ---------- */
+function renderCompanyCompareTable_(A) {
+  if (!A || !A.companies) return '';
+  var cs = A.companies;
+  var h = '<div class="card ana-card" id="companyCompareCard">';
+  h += '<div class="ana-head"><div><h3>4사 독립 회사 손익 비교 <span class="sub">12/1~21 확정 · 공통비 배분: ' + (ALLOC_ON ? '매출 비중 자동 배분' : '미배분') + '</span></h3></div>' + allocToggleHtml_() + '</div>';
+  h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:880px"><thead><tr>' +
+    '<th>회사</th><th>계정</th><th class="r">매출(배민+쿠팡+요기요+땡겨요)</th><th class="r">실정산(만나서 포함)</th><th class="r">실회수율</th><th class="r">바로고</th><th class="r">직접 공헌이익</th><th class="r">배분 공통비</th><th class="r">추정 순손익</th><th class="r">영업이익률</th><th class="r">목표 달성률</th><th class="r">우가클 ROAS</th></tr></thead><tbody>';
+  for (var i = 0; i < cs.length; i++) {
+    var c = cs[i];
+    var target = companyTarget_(c.pc, c.targetSales);
+    var achiev = target > 0 ? (c.sales.total / target * 100).toFixed(1) + '%' : '—';
+    h += '<tr data-cmp-pc="' + esc(c.pc) + '"><td><b>' + esc(companyName_(c.pc, c.name)) + '</b> <span class="pc-chip">' + esc(c.pc) + '</span></td><td class="num">' + esc(c.accountId) + '</td>' +
+      '<td class="r num">' + fmtWon(c.sales.total) + '<div class="st-sub">배민 ' + fmtMan(c.sales.baemin) + ' · 쿠팡 ' + fmtMan(c.sales.coupangEats) + ' · 요기요 ' + fmtMan(c.sales.yogiyo) + ' · 땡겨요 ' + fmtMan(c.sales.ddangyo) + '</div></td>' +
+      '<td class="r num">' + fmtWon(c.settlement.total) + '</td><td class="r num">' + c.settlement.recoveryPct + '%</td>' +
+      '<td class="r num">' + fmtWon(c.barogo.fee) + '</td><td class="r num">' + fmtWon(c.contribution) + '</td>' +
+      '<td class="r num">' + (ALLOC_ON ? fmtWon(c.allocCommon) : '<span class="sub">미배분</span>') + '</td>' +
+      '<td class="r num' + (ALLOC_ON ? (c.estNet < 0 ? ' neg' : ' pos') : '') + '">' + (ALLOC_ON ? fmtSignedWon_(c.estNet) : '—') + '</td>' +
+      '<td class="r num">' + (ALLOC_ON ? c.opMarginPct + '%' : '—') + '</td>' +
+      '<td class="r num">' + achiev + '</td><td class="r num">' + c.wooriclick.roas + '배</td></tr>';
+  }
+  h += '</tbody></table></div>';
+  h += '<div class="bom-note" style="margin-top:6px">실정산 = 배민(통장입금+만나서결제) + 쿠팡이츠 + 요기요(화면 기준) · 땡겨요는 정산 미확인으로 제외 · 공통비 배분 대상 ' + fmtWon(A.commonPool.total) + '원(바로고 제외)을 4사 매출 비중대로 배분</div>';
+  h += '</div>';
+  return h;
+}
+
+function renderAnalysis() {
+  var el = document.getElementById('tab-analysis');
+  if (!el) return;
+  var h = '';
+  h += '<div class="section-head"><div><h2>분석·전략</h2><div class="sub">12월 재무·정산·손익예측/BEP·우가클 20매장·할인·쿠폰·CFO 실행안</div></div>' +
+    '<div class="head-tools"><label class="mini">조회 월 <input type="month" id="anaMonthPick" value="' + esc(MONTH || (DATA && DATA.meta.month) || '') + '"></label></div></div>';
+  if (!ANALYSIS) {
+    h += '<div class="card"><div class="empty">분석 데이터를 불러오는 중…</div></div>';
+    el.innerHTML = h;
+    if (!ANALYSIS_BUSY) loadAnalysis(false);
+    return;
+  }
+  var A = ANALYSIS;
+  h += renderBriefBar_(A.briefing);
+  h += '<div style="margin-bottom:10px">' + renderCompanyCardsV8_(A) + '</div>';
+  h += renderCompanyCompareTable_(A);
+  h += renderCommonPoolCard_(A.commonPool);
+  h += renderRecoveryBlock_(A.recovery, false);
+  h += renderForecastBlock_(A.forecast, false);
+  h += renderWooriclickBlock_(A.wooriclick, false);
+  h += renderDiscountBlock_(A.discounts, false);
+  h += renderCfoBlock_(A.cfoChecklist, false);
+  el.innerHTML = h;
+  var mp = document.getElementById('anaMonthPick');
+  if (mp) mp.addEventListener('change', function () { if (this.value) { MONTH = this.value; loadData(this.value); } });
+}
+
+/* ---------- 회사별 상세 v8 블록 ---------- */
+function renderCompanyDetailBlock_(pc) {
+  var c = analysisCompany_(pc);
+  if (!c) return '';
+  var target = companyTarget_(c.pc, c.targetSales);
+  var achiev = target > 0 ? (c.sales.total / target * 100).toFixed(1) : '—';
+  var h = '<div class="card ana-card" id="coDetailV8">';
+  h += '<div class="co-hero"><div><h3>' + esc(companyName_(c.pc, c.name)) + ' · 12월 확정 손익 <span class="sub">12/1~21 · 계정 ' + esc(c.accountId) + '</span></h3>' +
+    '<div class="bom-note">독립 회사 손익: 매출 → 실정산 → 바로고 → 직접 공헌이익' + (ALLOC_ON ? ' → 공통비 배분 → 추정 순손익' : '') + '</div></div>' + allocToggleHtml_() + '</div>';
+  h += '<div class="ana-kpi">';
+  h += '<div><div class="k-l">매출 (배민+쿠팡+요기요+땡겨요)</div><div class="v num">' + fmtWon(c.sales.total) + '</div><div class="k-s">정산 확인 3개 플랫폼 ' + fmtWon(c.sales.confirmed) + '</div></div>';
+  h += '<div><div class="k-l">실정산 (만나서결제 포함)</div><div class="v num ok">' + fmtWon(c.settlement.total) + '</div><div class="k-s">실회수율 ' + c.settlement.recoveryPct + '%</div></div>';
+  h += '<div><div class="k-l">바로고 배달료</div><div class="v num">' + fmtWon(c.barogo.fee) + '</div><div class="k-s">' + esc(c.barogo.store) + ' · ' + fmtNum(c.barogo.count) + '건</div></div>';
+  h += '<div><div class="k-l">직접 공헌이익</div><div class="v num">' + fmtWon(c.contribution) + '</div><div class="k-s">실정산 − 바로고</div></div>';
+  h += '</div>';
+  h += '<div class="ana-kpi" style="margin-top:8px">';
+  h += '<div><div class="k-l">배분 공통비</div><div class="v num' + (ALLOC_ON ? '' : ' muted') + '">' + (ALLOC_ON ? fmtWon(c.allocCommon) : '미배분') + '</div><div class="k-s">매출 비중 ' + c.salesSharePct + '%' + (ALLOC_ON ? ' · 공통풀 ' + fmtWon(ANALYSIS.commonPool.total) : '') + '</div></div>';
+  h += '<div><div class="k-l">추정 순손익</div><div class="v num ' + (ALLOC_ON ? (c.estNet < 0 ? 'neg' : 'ok') : '') + '">' + (ALLOC_ON ? fmtSignedWon_(c.estNet) : '—') + '</div><div class="k-s">' + (ALLOC_ON ? '직접 공헌이익 − 배분 공통비' : '배분 공통비를 켜면 계산됩니다') + '</div></div>';
+  h += '<div><div class="k-l">영업이익률</div><div class="v num">' + (ALLOC_ON ? c.opMarginPct + '%' : '—') + '</div><div class="k-s">추정 순손익 ÷ 매출</div></div>';
+  h += '<div><div class="k-l">목표 달성률</div><div class="v num">' + achiev + '%</div><div class="k-s">월 목표 ' + fmtWon(target) + ' (12/1~21 매출 기준)</div></div>';
+  h += '</div>';
+
+  // platform table
+  h += '<div class="ana-block"><h4>플랫폼별 매출·정산</h4><div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:560px"><thead><tr><th>플랫폼</th><th class="r">매출</th><th class="r">정산·실회수</th><th class="r">회수율</th><th>비고</th></tr></thead><tbody>';
+  h += '<tr data-cd-plat="baemin"><td><b>배민</b></td><td class="r num">' + fmtWon(c.baemin.sales) + '</td><td class="r num">' + fmtWon(c.baemin.real) + '</td><td class="r num">' + c.baemin.realRatioPct + '%</td><td class="t-memo">통장입금 ' + fmtWon(c.baemin.payout) + ' (' + c.baemin.payoutRatioPct + '%) + 만나서결제 ' + fmtWon(c.baemin.meet) + '</td></tr>';
+  h += '<tr data-cd-plat="coupang"><td><b>쿠팡이츠</b></td><td class="r num">' + fmtWon(c.coupangEats.sales) + '</td><td class="r num">' + fmtWon(c.coupangEats.settlement) + '</td><td class="r num">' + (c.coupangEats.ratioPct != null ? c.coupangEats.ratioPct + '%' : '—') + '</td><td class="t-memo">' + fmtNum(c.coupangEats.orders) + '건 · 정산일 기준</td></tr>';
+  h += '<tr data-cd-plat="yogiyo"><td><b>요기요</b></td><td class="r num">' + fmtWon(c.yogiyo.sales) + '</td><td class="r num">' + fmtWon(c.yogiyo.settlement) + '</td><td class="r num">' + (c.yogiyo.ratioPct != null ? c.yogiyo.ratioPct + '%' : '—') + '</td><td class="t-memo">' + fmtNum(c.yogiyo.orders) + '건 · 입금일 기준</td></tr>';
+  h += '<tr data-cd-plat="ddangyo"><td><b>땡겨요</b></td><td class="r num">' + fmtWon(c.ddangyo.sales) + '</td><td class="r num">—</td><td class="r num">—</td><td class="t-memo">' + esc(c.ddangyo.note || '') + '</td></tr>';
+  h += '</tbody></table></div></div>';
+
+  h += '<div class="ana-block"><h4>소속 브랜드</h4><div class="pill-list">' + (c.brands || []).map(function (b) { return '<span class="pill">' + esc(b) + '</span>'; }).join('') + '</div></div>';
+
+  // wooriclick shops
+  var ws = (c.wooriclick && c.wooriclick.shops) || [];
+  h += '<div class="ana-block"><h4>우가클 상세 <span class="sub">광고비 ' + fmtWon(c.wooriclick.spend) + ' · ROAS ' + c.wooriclick.roas + '배</span></h4>';
+  if (ws.length) {
+    h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:560px"><thead><tr><th>매장</th><th>모드·입찰가</th><th class="r">광고비</th><th class="r">광고매출</th><th class="r">ROAS</th><th>판정·조치</th></tr></thead><tbody>';
+    for (var i = 0; i < ws.length; i++) h += '<tr><td><b>' + esc(ws[i].name) + '</b></td><td class="t-memo">' + esc(ws[i].mode) + ' ' + esc(ws[i].bid) + '</td><td class="r num">' + fmtWon(ws[i].spend) + '</td><td class="r num">' + fmtWon(ws[i].adSales) + '</td><td class="r num">' + ws[i].roas + '배</td><td class="t-memo">' + esc(ws[i].judgement) + ' · ' + esc(ws[i].action) + '</td></tr>';
+    h += '</tbody></table></div>';
+  } else h += '<div class="empty small">우가클 집행 매장이 없습니다.</div>';
+  h += '</div>';
+
+  // timesale
+  var ts = (c.timesale && c.timesale.stores) || [];
+  h += '<div class="ana-block"><h4>타임세일 <span class="sub">' + fmtNum(c.timesale.orders3m) + '건(3개월) · 월 할인 ' + fmtWon(c.timesale.monthly) + '</span></h4>';
+  if (ts.length) {
+    h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:460px"><thead><tr><th>매장</th><th class="r">일평균 건수</th><th class="r">3개월 건수</th><th class="r">월 할인액</th><th class="r">제안 상한</th></tr></thead><tbody>';
+    for (var t = 0; t < ts.length; t++) h += '<tr><td><b>' + esc(ts[t].name) + '</b></td><td class="r num">' + ts[t].dailyOrders + '건</td><td class="r num">' + fmtNum(ts[t].orders3m) + '</td><td class="r num">' + fmtWon(ts[t].monthly) + '</td><td class="r num"><span class="badge info">' + ts[t].proposalCap + '명</span></td></tr>';
+    h += '</tbody></table></div>';
+  } else h += '<div class="empty small">타임세일 매장이 없습니다.</div>';
+  h += '</div>';
+
+  // coupang coupons
+  var cps = (c.coupangCoupons && c.coupangCoupons.stores) || [];
+  h += '<div class="ana-block"><h4>쿠팡이츠 쿠폰·할인 <span class="sub">14일 쿠폰 비용 ' + fmtWon(c.coupangCoupons.cost14d) + '</span></h4>';
+  if (cps.length) {
+    h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:560px"><thead><tr><th>매장</th><th>활성 쿠폰</th><th class="r">최소주문</th><th class="r">14일 쿠폰 비용</th><th class="r">객단가</th><th>메뉴 할인·검토</th></tr></thead><tbody>';
+    for (var q = 0; q < cps.length; q++) {
+      var z = cps[q];
+      h += '<tr><td><b>' + esc(z.name) + '</b></td><td class="t-memo">' + esc(z.coupon) + '</td><td class="r num">' + (z.minOrder ? fmtWon(z.minOrder) : '—') + '</td><td class="r num">' + fmtWon(z.couponCost14d) + '</td><td class="r num">' + fmtWon(z.aov) + '</td><td class="t-memo">' + (z.flag ? '<span class="badge warn">' + esc(z.flag) + '</span> ' : '') + esc(z.discount) + '</td></tr>';
+    }
+    h += '</tbody></table></div>';
+  } else h += '<div class="empty small">쿠팡이츠 쿠폰 데이터가 없습니다.</div>';
+  h += '</div>';
+
+  // barogo
+  h += '<div class="ana-block"><h4>바로고 배달대행료 <span class="sub">' + esc(c.barogo.store) + ' · 완료 ' + fmtNum(c.barogo.count) + '건</span></h4><div class="ana-kpi k3">' +
+    '<div><div class="k-l">배달료</div><div class="v num">' + fmtWon(c.barogo.fee) + '</div><div class="k-s">건당 평균 ' + (c.barogo.count ? fmtNum(Math.round(c.barogo.fee / c.barogo.count)) + '원' : '—') + '</div></div>' +
+    '<div><div class="k-l">매출 대비</div><div class="v num">' + (c.sales.total > 0 ? (c.barogo.fee / c.sales.total * 100).toFixed(1) + '%' : '—') + '</div><div class="k-s">12/1~21 매출 기준</div></div>' +
+    '<div><div class="k-l">직접 공헌이익률</div><div class="v num">' + (c.sales.total > 0 ? (c.contribution / c.sales.total * 100).toFixed(1) + '%' : '—') + '</div><div class="k-s">(실정산 − 바로고) ÷ 매출</div></div>' +
+    '</div></div>';
+
+  h += '<div class="bom-note">배민 공제: 사장님부담 할인 ' + fmtWon(c.baemin.benefit) + ' · 배달비 ' + fmtWon(c.baemin.supply) + ' · 우가클 ' + fmtWon(c.baemin.cpc) + ' · 중개이용료 ' + fmtWon(c.baemin.broker) + '</div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- 레시피(BOM)·자동발주 ---------- */
+function loadBomOrders(keepEdits) {
+  if (!TOKEN || BOM_BUSY) return;
+  BOM_BUSY = true;
+  apiCall('getBomOrders', [{ from: BOM_FROM, to: BOM_TO }])
+    .then(function (res) {
+      BOM_BUSY = false;
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { authExpired_(); return; }
+        toast((res && res.message) || 'BOM 데이터를 불러오지 못했습니다.', true);
+        return;
+      }
+      BOM = res;
+      if (!keepEdits || !BOM_ING_MAP || !BOM_ING_MAP.__init) {
+        BOM_INGS = (res.bom.ingredients || []).slice();
+        BOM_ING_MAP = { __init: true };
+        for (var i = 0; i < BOM_INGS.length; i++) BOM_ING_MAP[BOM_INGS[i].id] = BOM_INGS[i];
+        BOM_RECIPES = JSON.parse(JSON.stringify(res.bom.recipes || []));
+        BOM_UNIT_PRICES = {};
+        var up = res.bom.unitPrices || {};
+        for (var k in up) if (up.hasOwnProperty(k)) BOM_UNIT_PRICES[k] = up[k];
+        BOM_SAFE_DAYS = Number(res.bom.safeDays) || 1;
+        if (!BOM_SEL && BOM_RECIPES.length) BOM_SEL = BOM_RECIPES[0].id;
+        BOM_DIRTY = false;
+        BOM_SAVED_AT = res.bom.updatedAt || '';
+      }
+      if (ACTIVE === 'bom') renderBom();
+    })
+    .catch(function (e) { BOM_BUSY = false; toast('서버 오류: ' + (e && e.message ? e.message : e), true); });
+}
+
+function bomRule_(id) {
+  for (var i = 0; i < BOM_RECIPES.length; i++) if (BOM_RECIPES[i].id === id) return BOM_RECIPES[i];
+  return null;
+}
+
+function bomIngName_(id) {
+  var ing = BOM_ING_MAP[id];
+  return ing ? ing.name : id;
+}
+function bomIngUnit_(id) {
+  var ing = BOM_ING_MAP[id];
+  return ing ? (ing.unit || '개') : '개';
+}
+
+function bomCompute_() {
+  var out = {};
+  PCS.forEach(function (pc) { out[pc] = {}; });
+  if (!BOM || !BOM.byPc) return out;
+  for (var pi = 0; pi < PCS.length; pi++) {
+    var pc = PCS[pi];
+    var src = BOM.byPc[pc];
+    if (!src || !src.hits) continue;
+    for (var h = 0; h < src.hits.length; h++) {
+      var hit = src.hits[h];
+      var r = bomRule_(hit.r);
+      if (!r) continue;
+      if (r.kind === 'excluded') continue;
+      var n = Number(hit.n) || 1;
+      if (hit.g && hit.ing) out[pc][hit.ing] = (out[pc][hit.ing] || 0) + hit.g * n;
+      var items = r.items || [];
+      for (var it = 0; it < items.length; it++) {
+        var q = Number(items[it].qty) || 0;
+        if (!q) continue;
+        out[pc][items[it].ing] = (out[pc][items[it].ing] || 0) + q * n;
+      }
+    }
+  }
+  return out;
+}
+
+function bomOrderUnit_(ing) {
+  if (ing.packG) return { label: '팩(' + (ing.packG / 1000) + 'kg)', factor: 1 / ing.packG, ceil: true };
+  if (ing.unit === 'g') return { label: 'kg', factor: 1 / 1000, ceil: false };
+  return { label: ing.unit || '개', factor: 1, ceil: true };
+}
+
+function bomQtyFmt_(v) {
+  if (Math.abs(v - Math.round(v)) < 0.005) return fmtNum(Math.round(v));
+  return (Math.round(v * 100) / 100).toLocaleString('ko-KR');
+}
+
+function bomTotalsByIng_(cons) {
+  var tot = {};
+  for (var pi = 0; pi < PCS.length; pi++) {
+    var pc = PCS[pi];
+    for (var id in cons[pc]) if (cons[pc].hasOwnProperty(id)) tot[id] = (tot[id] || 0) + cons[pc][id];
+  }
+  return tot;
+}
+
+function renderBom() {
+  var el = document.getElementById('tab-bom');
+  if (!el) return;
+  var h = '';
+  h += '<div class="section-head"><div><h2>레시피·자동발주</h2><div class="sub">메뉴 레시피(BOM) 기반 주문 원재료 자동 차감 → 회사별 소진량 → 유통사업자 → 1·2·3·4번 회사 자동 발주서 초안</div></div>' +
+    '<div class="head-tools"><button type="button" class="btn sec sm" id="bomRefreshBtn">새로고침</button></div></div>';
+  if (!BOM) {
+    h += '<div class="card"><div class="empty">실시간주문을 파싱해 소진량을 계산하는 중…</div></div>';
+    el.innerHTML = h;
+    var rb = document.getElementById('bomRefreshBtn');
+    if (rb) rb.addEventListener('click', function () { loadBomOrders(true); });
+    if (!BOM_BUSY) loadBomOrders(true);
+    return;
+  }
+  var cons = bomCompute_();
+  var tot = bomTotalsByIng_(cons);
+
+  // date bar
+  h += '<div class="bom-datebar" id="bomDatebar">';
+  h += '<button type="button" class="date-btn' + (BOM_FROM === BOM.today && BOM_TO === BOM.today ? ' active' : '') + '" data-bomrange="today">오늘 (' + esc(BOM.today.slice(5)) + ')</button>';
+  h += '<button type="button" class="date-btn" data-bomrange="yesterday">어제</button>';
+  h += '<button type="button" class="date-btn' + (BOM.days > 1 ? ' active' : '') + '" data-bomrange="3d">최근 3일</button>';
+  h += '<button type="button" class="date-btn" data-bomrange="7d">최근 7일</button>';
+  h += '<span class="qty-line" id="bomRangeLabel">' + esc(BOM.from) + (BOM.from !== BOM.to ? ' ~ ' + esc(BOM.to) : '') + ' · ' + BOM.days + '일 · 주문 ' + fmtNum(BOM.totals.orders) + '건 중 ' + fmtNum(BOM.totals.matched) + '건 파싱</span>';
+  h += '</div>';
+
+  h += '<div class="card ana-card" id="bomSummaryCard"><div class="ana-kpi k3">' +
+    '<div><div class="k-l">파싱 주문</div><div class="v num">' + fmtNum(BOM.totals.matched) + ' / ' + fmtNum(BOM.totals.orders) + '건</div><div class="k-s">미매칭 ' + fmtNum(BOM.totals.unmatched) + '건</div></div>' +
+    '<div><div class="k-l">원재료 소진 품목</div><div class="v num">' + Object.keys(tot).length + '종</div><div class="k-s">검증(고기 6종·구성) + 초안(수정 필요)</div></div>' +
+    '<div><div class="k-l">안전재고 일수</div><div class="v num">' + BOM_SAFE_DAYS + '일</div><div class="k-s">발주 수량 = 소진량 + 일평균×안전일수</div></div>' +
+    '</div>';
+  var um = (BOM.unmatched && BOM.unmatched.samples) || [];
+  if (um.length) h += '<div class="bom-note">미매칭 예시(레시피 규칙 보강 참고): ' + um.map(esc).join(' · ') + '</div>';
+  h += '</div>';
+
+  // ① recipe editor
+  h += '<div class="card ana-card" id="bomEditorCard">';
+  h += '<div class="ana-head"><div><h3>① 메뉴별 레시피(BOM) <span class="sub">검증된 고기 그램(사용자 확정) · 구성 개수 · 수치가 없는 품목은 초안(수정 필요)</span></h3></div>' +
+    '<div class="bom-actions"><span class="bom-save-state' + (BOM_DIRTY ? '' : ' saved') + '" id="bomSaveState">' + (BOM_DIRTY ? '수정됨 — 저장하세요' : (BOM_SAVED_AT ? '저장됨 ' + esc(String(BOM_SAVED_AT).slice(5, 16)) : '기본값')) + '</span>' +
+    '<button type="button" class="btn sm" id="bomSaveBtn"' + (BOM_DIRTY ? '' : ' disabled') + '>저장 (시트 BOM설정)</button>' +
+    '<button type="button" class="btn sec sm" id="bomResetBtn">되돌리기</button></div></div>';
+  h += '<div class="bom-note" style="margin-bottom:8px">안전재고 일수 <input type="number" id="bomSafeDays" class="bom-input num" min="0" max="30" step="0.5" value="' + BOM_SAFE_DAYS + '"> · 수정한 레시피는 이 브라우저에 즉시 반영되고, <b>저장</b>하면 새 탭 <b>BOM설정</b>에 보관됩니다(기존 10개 탭·매입비용 무변경).</div>';
+  h += '<div class="recipe-layout">';
+  h += '<div><input type="search" id="bomSearch" class="bom-sel" style="max-width:none;width:100%;margin-bottom:6px" placeholder="메뉴 검색" maxlength="30" value="' + esc(BOM_FILTER) + '"><div class="recipe-list" id="bomRecipeList"></div></div>';
+  h += '<div id="bomEditor"></div>';
+  h += '</div></div>';
+
+  // ② consumption by company
+  h += '<div class="card ana-card" id="bomConsumptionCard">';
+  h += '<div class="ana-head"><div><h3>② 1·2·3·4번 회사별 소진량 <span class="sub">' + esc(BOM.from) + (BOM.from !== BOM.to ? ' ~ ' + esc(BOM.to) : '') + ' · 실시간주문 파싱</span></h3></div><span class="badge info">자동 계산</span></div>';
+  var ingIds = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; });
+  if (!ingIds.length) {
+    h += '<div class="empty">이 기간에 파싱된 주문 원재료가 없습니다.</div>';
+  } else {
+    h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" id="bomConsumptionTable" style="min-width:520px"><thead><tr><th>원재료</th><th class="r">1번</th><th class="r">2번</th><th class="r">3번</th><th class="r">4번</th><th class="r">합계</th></tr></thead><tbody>';
+    for (var i = 0; i < ingIds.length; i++) {
+      var id = ingIds[i];
+      var ing = BOM_ING_MAP[id] || { name: id, unit: '개', verified: false };
+      h += '<tr data-cons-ing="' + esc(id) + '"><td><b>' + esc(ing.name) + '</b> <span class="sub">' + esc(ing.unit) + '</span>' + (ing.verified ? '' : ' <span class="badge draft">초안</span>') + '</td>';
+      for (var p = 0; p < PCS.length; p++) {
+        var qv = cons[PCS[p]][id] || 0;
+        h += '<td class="r num">' + (qv ? bomQtyFmt_(qv) : '—') + '</td>';
+      }
+      h += '<td class="r num t-amt">' + bomQtyFmt_(tot[id]) + '</td></tr>';
+    }
+    h += '</tbody></table></div>';
+    h += '<div class="bom-note" style="margin-top:6px">고기 6종은 g 소진량(팩 환산은 아래 발주서에 표시) · 우삼겹·대패삼겹은 기존 집계 규칙대로 제외.</div>';
+  }
+  h += '</div>';
+
+  // ③ auto order drafts
+  h += '<div class="card ana-card" id="bomOrdersCard">';
+  h += '<div class="ana-head"><div><h3>③ 유통사업자 → 1·2·3·4번 회사 자동 발주서 초안 <span class="sub">소진량 + 안전재고(일평균×' + BOM_SAFE_DAYS + '일) → 발주 수량</span></h3></div><span class="badge plan">초안 · 단가 입력 필요</span></div>';
+  h += '<div class="bom-note" style="margin-bottom:8px">단가는 대표님이 입력하면 저장되고 <b>예상 납품액</b>이 자동 계산됩니다(초기 0원 = 단가 미정, 지어내지 않음). 현재고(시트1 스냅샷 ' + esc(BOM.stockSnapshotAt || '') + ')는 전사 공용이라 발주 계산에는 넣지 않고 참고만 표시합니다.</div>';
+  h += '<div id="bomOrders"></div></div>';
+
+  // ④ ideas
+  h += '<div class="card ana-card" id="bomIdeasCard"><div class="ana-head"><div><h3>④ 회사별 개선 아이디어·목표 매출 제안 <span class="sub">12/1~21 확정 데이터 기준</span></h3></div><span class="badge">자동 제안</span></div><div id="bomIdeas"></div></div>';
+
+  el.innerHTML = h;
+
+  renderBomRecipeList_();
+  renderBomEditor_();
+  renderBomOrders_(cons);
+  renderBomIdeas_();
+}
+
+/* 레시피·자동발주 탭: 탭 요소에 한 번만 위임 등록(renderBom 때마다 재등록하지 않음) */
+function onBomTabClick_(ev) {
+  var t = ev.target;
+  var rb = t.closest ? t.closest('#bomRefreshBtn') : null;
+  if (rb) { loadBomOrders(true); return; }
+  var rng = t.closest ? t.closest('[data-bomrange]') : null;
+  if (rng) {
+    var mode = rng.getAttribute('data-bomrange');
+    var today = BOM && BOM.today ? BOM.today : '';
+    if (!today) return;
+    if (mode === 'today') { BOM_FROM = today; BOM_TO = today; }
+    else if (mode === 'yesterday') { var y = addDaysYmd_(today, -1); BOM_FROM = y; BOM_TO = y; }
+    else if (mode === '3d') { BOM_FROM = addDaysYmd_(today, -2); BOM_TO = today; }
+    else if (mode === '7d') { BOM_FROM = addDaysYmd_(today, -6); BOM_TO = today; }
+    loadBomOrders(true);
+    return;
+  }
+  var sb = t.closest ? t.closest('#bomSaveBtn') : null;
+  if (sb) { bomSaveConfig_(); return; }
+  var rs = t.closest ? t.closest('#bomResetBtn') : null;
+  if (rs) { askConfirm('레시피 수정 내용을 되돌리고 저장된 값으로 다시 불러올까요?', function () { BOM_ING_MAP = {}; loadBomOrders(true); }); return; }
+  var rid = t.closest ? t.closest('[data-rid]') : null;
+  if (rid) { BOM_SEL = rid.getAttribute('data-rid'); renderBomEditor_(); renderBomRecipeList_(); return; }
+  var delBtn = t.closest ? t.closest('[data-bom-del]') : null;
+  if (delBtn) { onBomEditorClick_(ev); return; }
+  var addBtn = t.closest ? t.closest('#bomAddBtn') : null;
+  if (addBtn) { onBomEditorClick_(ev); return; }
+}
+
+function onBomTabChange_(ev) {
+  var t = ev.target;
+  if (!t || !t.getAttribute) return;
+  if (t.id === 'bomSafeDays') {
+    var v = Number(t.value);
+    if (!isFinite(v) || v < 0) v = 0; if (v > 30) v = 30;
+    BOM_SAFE_DAYS = v; BOM_DIRTY = true; renderBom(); return;
+  }
+  if (t.getAttribute('data-bom-qty') != null) { onBomEditorChange_(ev); return; }
+  if (t.getAttribute('data-price-ing') != null) { onBomOrderPriceChange_(ev); return; }
+}
+
+function onBomTabInput_(ev) {
+  var t = ev.target;
+  if (t && t.id === 'bomSearch') { BOM_FILTER = t.value || ''; renderBomRecipeList_(); }
+}
+
+function renderBomRecipeList_() {
+  var box = document.getElementById('bomRecipeList');
+  if (!box) return;
+  var q = (BOM_FILTER || '').toLowerCase();
+  var html = '';
+  for (var i = 0; i < BOM_RECIPES.length; i++) {
+    var r = BOM_RECIPES[i];
+    if (q && r.name.toLowerCase().indexOf(q) < 0 && (r.kw || []).join(' ').toLowerCase().indexOf(q) < 0) continue;
+    html += '<button type="button" class="recipe-item' + (r.id === BOM_SEL ? ' active' : '') + '" data-rid="' + esc(r.id) + '">' +
+      '<span class="ri-name">' + esc(r.name) + '</span>' +
+      '<span class="badge ' + (r.verified ? 'ok2' : 'draft') + '">' + (r.verified ? '검증' : '초안') + '</span></button>';
+  }
+  if (!html) html = '<div class="empty small">검색 결과가 없습니다.</div>';
+  box.innerHTML = html;
+}
+
+function renderBomEditor_() {
+  var box = document.getElementById('bomEditor');
+  if (!box) return;
+  var r = bomRule_(BOM_SEL);
+  if (!r) { box.innerHTML = '<div class="empty small">레시피를 선택해 주세요.</div>'; return; }
+  var h = '';
+  h += '<div class="bom-editor-head"><div><h3>' + esc(r.name) + ' <span class="badge ' + (r.verified ? 'ok2' : 'draft') + '">' + (r.verified ? '검증된 기준' : '초안(수정 필요)') + '</span>' + (r.edited ? ' <span class="badge info">수정됨</span>' : '') + '</h3>' +
+    '<div class="bom-note">' + esc(r.note || '') + ' · 매칭 키워드: ' + esc((r.kw || []).join(', ')) + (r.pcs && r.pcs.length ? ' · 대상 ' + esc(r.pcs.join('/')) : ' · 전 회사') + '</div></div></div>';
+  h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" id="bomEditorTable" style="min-width:460px"><thead><tr><th>원재료</th><th class="r">1인분 소모량</th><th>단위</th><th>근거</th><th class="r">관리</th></tr></thead><tbody>';
+  if (r.kind === 'deopbap' || r.kind === 'dosirak' || r.kind === 'gimchijjim' || r.kind === 'gram') {
+    h += '<tr><td><b>고기 (메뉴별 판정)</b></td><td class="r num">' + (r.kind === 'deopbap' ? '150 / 200(곱빼기)' : (r.kind === 'gimchijjim' ? '200 / 400g' : (r.defaultG ? r.defaultG + 'g' : '메뉴 표기 g'))) + '</td><td>g</td><td><span class="badge ok2">검증</span></td><td class="r t-actions"><span class="sub">자동</span></td></tr>';
+  }
+  var items = r.items || [];
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    var ing = BOM_ING_MAP[it.ing] || { name: it.ing, unit: '개', verified: false };
+    h += '<tr data-bom-item="' + i + '"><td><b>' + esc(bomIngName_(it.ing)) + '</b></td>' +
+      '<td class="r"><input type="number" class="bom-input num" data-bom-qty="' + i + '" min="0" step="' + (ing.unit === 'g' || ing.unit === 'ml' ? '5' : '1') + '" value="' + esc(String(it.qty)) + '"></td>' +
+      '<td>' + esc(bomIngUnit_(it.ing)) + '</td>' +
+      '<td><span class="badge ' + (it.verified ? 'ok2' : 'draft') + '">' + (it.verified ? '검증' : '초안') + '</span></td>' +
+      '<td class="r t-actions"><button type="button" class="btn sm danger" data-bom-del="' + i + '">삭제</button></td></tr>';
+  }
+  h += '</tbody></table></div>';
+  h += '<div class="bom-actions" style="margin-top:8px"><select id="bomAddIng" class="bom-sel">' + BOM_INGS.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + ' (' + esc(x.unit) + ')</option>'; }).join('') + '</select>' +
+    '<input type="number" id="bomAddQty" class="bom-input num" min="0" step="1" value="1" placeholder="수량">' +
+    '<button type="button" class="btn sec sm" id="bomAddBtn">+ 원재료 추가</button></div>';
+  h += '<div class="bom-note">초안(수정 필요) 품목의 g·알 수치는 문서에 확정 값이 없어 대표님이 직접 입력하는 값입니다. 수정 후 <b>저장</b>을 누르면 BOM설정 탭에 보관됩니다.</div>';
+  box.innerHTML = h;
+}
+
+function onBomEditorChange_(ev) {
+  var t = ev.target;
+  var r = bomRule_(BOM_SEL);
+  if (!r) return;
+  if (t && t.getAttribute && t.getAttribute('data-bom-qty') != null) {
+    var i = Number(t.getAttribute('data-bom-qty'));
+    var v = Number(t.value);
+    if (!isFinite(v) || v < 0) v = 0;
+    if (r.items && r.items[i]) r.items[i].qty = v;
+    BOM_DIRTY = true;
+    renderBom();
+  }
+}
+
+function onBomEditorClick_(ev) {
+  var btn = ev.target.closest ? ev.target.closest('button') : null;
+  if (!btn) return;
+  var r = bomRule_(BOM_SEL);
+  if (!r) return;
+  if (btn.getAttribute('data-bom-del') != null) {
+    var i = Number(btn.getAttribute('data-bom-del'));
+    r.items.splice(i, 1);
+    r.edited = true; BOM_DIRTY = true;
+    renderBom();
+    return;
+  }
+  if (btn.id === 'bomAddBtn') {
+    var sel = document.getElementById('bomAddIng');
+    var q = document.getElementById('bomAddQty');
+    if (!sel) return;
+    var ingId = sel.value;
+    var ing = BOM_ING_MAP[ingId];
+    if (!ing) return;
+    var qty = Number(q && q.value);
+    if (!isFinite(qty) || qty <= 0) qty = 1;
+    for (var k = 0; k < r.items.length; k++) if (r.items[k].ing === ingId) { r.items[k].qty = (Number(r.items[k].qty) || 0) + qty; renderBom(); return; }
+    r.items.push({ ing: ingId, qty: qty, verified: !!ing.verified });
+    r.edited = true; BOM_DIRTY = true;
+    renderBom();
+  }
+}
+
+function onBomOrderPriceChange_(ev) {
+  var t = ev.target;
+  if (!t || !t.getAttribute || t.getAttribute('data-price-ing') == null) return;
+  var id = t.getAttribute('data-price-ing');
+  var v = Number(t.value);
+  if (!isFinite(v) || v < 0) v = 0;
+  BOM_UNIT_PRICES[id] = v;
+  BOM_DIRTY = true;
+  renderBom();
+}
+
+function renderBomOrders_(cons) {
+  var box = document.getElementById('bomOrders');
+  if (!box) return;
+  var html = '';
+  for (var pi = 0; pi < PCS.length; pi++) {
+    var pc = PCS[pi];
+    var c = cons[pc] || {};
+    var ids = Object.keys(c).filter(function (id) { return c[id] > 0; }).sort(function (a, b) { return c[b] - c[a]; });
+    var cTotal = 0, missingPrice = 0;
+    html += '<div class="card ana-card" style="margin-bottom:10px" data-bom-order-pc="' + esc(pc) + '">';
+    html += '<div class="ana-head"><div><h3>' + esc(companyName_(pc, pc + ' 회사')) + ' 발주서 초안 <span class="sub">' + esc(BOM.from) + (BOM.from !== BOM.to ? '~' + esc(BOM.to) : '') + ' · 소진 ' + ids.length + '품목</span></h3></div>' + allocToggleHtml_().replace('data-alloc', 'data-alloc-noop') + '</div>';
+    if (!ids.length) {
+      html += '<div class="empty small">이 기간 주문 소진이 없습니다.</div></div>';
+      continue;
+    }
+    html += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:640px"><thead><tr><th>원재료</th><th class="r">소진량</th><th class="r">안전재고</th><th class="r">발주 수량</th><th class="r">단가(원/단위)</th><th class="r">예상 납품액</th></tr></thead><tbody>';
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i];
+      var ing = BOM_ING_MAP[id] || { id: id, name: id, unit: '개', verified: false };
+      var qty = c[id];
+      var avg = qty / Math.max(1, BOM.days);
+      var safety = avg * BOM_SAFE_DAYS;
+      var need = qty + safety;
+      var ou = bomOrderUnit_(ing);
+      var orderUnits = need * ou.factor;
+      var orderQty = ou.ceil ? Math.ceil(orderUnits - 1e-9) : Math.round(orderUnits * 100) / 100;
+      if (orderQty < 0) orderQty = 0;
+      var price = Number(BOM_UNIT_PRICES[id]) || 0;
+      if (!price) missingPrice++;
+      var amount = price * orderQty;
+      cTotal += amount;
+      html += '<tr data-order-ing="' + esc(id) + '"><td><b>' + esc(ing.name) + '</b>' + (ing.verified ? '' : ' <span class="badge draft">초안</span>') + '</td>' +
+        '<td class="r num">' + bomQtyFmt_(qty) + ' ' + esc(ing.unit) + '</td>' +
+        '<td class="r num">' + bomQtyFmt_(Math.round(safety * 100) / 100) + ' ' + esc(ing.unit) + '</td>' +
+        '<td class="r num t-amt">' + bomQtyFmt_(orderQty) + ' ' + esc(ou.label) + '</td>' +
+        '<td class="r"><input type="number" class="bom-input num" data-price-ing="' + esc(id) + '" min="0" step="100" value="' + (price || '') + '" placeholder="0"></td>' +
+        '<td class="r num">' + (price ? fmtWon(amount) : '<span class="sub">단가 입력</span>') + '</td></tr>';
+    }
+    html += '</tbody><tfoot><tr><td colspan="4">예상 납품액 합계</td><td class="r sub">' + (missingPrice ? '단가 미입력 ' + missingPrice + '종' : '단가 입력 완료') + '</td><td class="r num">' + (cTotal ? fmtWon(cTotal) : '—') + '</td></tr></tfoot></table></div></div>';
+  }
+  box.innerHTML = html;
+}
+
+function renderBomIdeas_() {
+  var box = document.getElementById('bomIdeas');
+  if (!box) return;
+  if (!ANALYSIS || !ANALYSIS.companies) { box.innerHTML = '<div class="empty small">분석 데이터를 불러오는 중…</div>'; return; }
+  var cs = ANALYSIS.companies;
+  var remain = (DATA && DATA.meta && DATA.meta.remainingDays) ? DATA.meta.remainingDays : 0;
+  var html = '<div class="grid-4c">';
+  for (var i = 0; i < cs.length; i++) {
+    var c = cs[i];
+    var target = companyTarget_(c.pc, c.targetSales);
+    var gap = Math.max(0, target - c.sales.total);
+    var dailyNeed = remain > 0 ? Math.ceil(gap / remain) : gap;
+    var achiev = target > 0 ? c.sales.total / target * 100 : 0;
+    var ideas = [];
+    if (gap > 0) ideas.push('목표 ' + fmtWon(target) + '까지 ' + fmtWon(gap) + ' 부족 — 남은 ' + remain + '일 기준 하루 ' + fmtWon(dailyNeed) + ' 필요');
+    if (c.settlement.recoveryPct != null && c.settlement.recoveryPct < 60) ideas.push('실회수율 ' + c.settlement.recoveryPct + '% — 할인·배달비·쿠폰 구조 점검 (타임세일 월 ' + fmtWon(c.timesale.monthly) + ')');
+    if (c.wooriclick && c.wooriclick.spend > 0) {
+      if (c.wooriclick.roas < 4.5) ideas.push('우가클 ROAS ' + c.wooriclick.roas + '배 — 입찰가 인하·원복 검토');
+      else if (c.wooriclick.roas >= 6) ideas.push('우가클 ROAS ' + c.wooriclick.roas + '배 효자 — 유지·보호');
+      else ideas.push('우가클 ROAS ' + c.wooriclick.roas + '배 — 현 수준 유지, 1주일 뒤 재확인');
+    }
+    if (ALLOC_ON && c.estNet < 0) ideas.push('공통비 배분 후 추정 순손익 ' + fmtSignedWon_(c.estNet) + ' — 매출 성장 또는 공통비 절감 필요');
+    if (c.coupangCoupons && c.coupangCoupons.stores && c.coupangCoupons.stores.some(function (z) { return z.flag; })) ideas.push('쿠팡이츠 최소주문금액 11,000원 상향 검토 매장 있음');
+    html += '<div class="card co-card" data-idea-pc="' + esc(c.pc) + '" style="border-top:3px solid ' + safeColor(c.color || companyColor(c.pc)) + '">' +
+      '<div class="cc-head"><div class="cc-name"><span class="dot" style="background:' + safeColor(c.color || companyColor(c.pc)) + '"></span>' + esc(companyName_(c.pc, c.name)) + '</div><span class="pc-chip">' + esc(c.pc) + '</span></div>' +
+      '<div class="cc-rows"><div><dt>목표 매출</dt><dd class="num">' + fmtWon(target) + '</dd></div>' +
+      '<div><dt>12/1~21 매출</dt><dd class="num">' + fmtWon(c.sales.total) + '</dd></div>' +
+      '<div><dt>달성률</dt><dd class="num">' + achiev.toFixed(1) + '%</dd></div>' +
+      '<div><dt>일 필요 매출</dt><dd class="num">' + (remain > 0 ? fmtWon(dailyNeed) : '—') + '</dd></div></div>' +
+      '<ul class="idea-list">' + ideas.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+  }
+  html += '</div>';
+  box.innerHTML = html;
+}
+
+function bomSaveConfig_() {
+  if (!TOKEN) return;
+  var ovRecipes = {};
+  for (var i = 0; i < BOM_RECIPES.length; i++) {
+    var r = BOM_RECIPES[i];
+    if (r.edited) ovRecipes[r.id] = { items: (r.items || []).map(function (it) { return { ing: it.ing, qty: Number(it.qty) || 0, verified: !!it.verified }; }) };
+  }
+  var up = {};
+  for (var k in BOM_UNIT_PRICES) if (BOM_UNIT_PRICES.hasOwnProperty(k)) up[k] = Number(BOM_UNIT_PRICES[k]) || 0;
+  var overrides = { recipes: ovRecipes, unitPrices: up, safeDays: BOM_SAFE_DAYS };
+  var btn = document.getElementById('bomSaveBtn');
+  if (btn) btn.disabled = true;
+  apiCall('saveBomConfig', [{ overrides: overrides }])
+    .then(function (res) {
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { authExpired_(); return; }
+        toast((res && res.message) || 'BOM 저장에 실패했습니다.', true);
+        if (btn) btn.disabled = false;
+        return;
+      }
+      BOM_DIRTY = false;
+      BOM_SAVED_AT = res.savedAt || '';
+      toast('레시피·단가를 BOM설정 탭에 저장했습니다.');
+      renderBom();
+    })
+    .catch(function (e) { if (btn) btn.disabled = false; toast('서버 오류: ' + (e && e.message ? e.message : e), true); });
+}
+
+/* ---------- 급여명세서 모바일 맞춤(전체 양식 한눈에) ---------- */
+function fitPayslipPreview_() {
+  var wrap = document.getElementById('psSheetWrap');
+  var inner = document.getElementById('psExport');
+  if (!wrap || !inner) return;
+  if (!inner.querySelector('.ps-box')) return;
+  var W = 680;
+  wrap.style.height = '';
+  wrap.style.overflowX = 'auto';
+  inner.style.position = '';
+  inner.style.left = '';
+  inner.style.top = '';
+  inner.style.transform = 'none';
+  inner.style.width = '';
+  inner.style.height = '';
+  var avail = wrap.clientWidth - 16;
+  if (avail <= 0) return;
+  var k = Math.min(1, avail / W);
+  if (k >= 0.985) {
+    inner.style.width = '100%';
+    return;
+  }
+  // 먼저 실제 폭 680px로 측정
+  inner.style.width = W + 'px';
+  var naturalH = inner.scrollHeight;
+  inner.style.position = 'absolute';
+  inner.style.left = '8px';
+  inner.style.top = '8px';
+  inner.style.transformOrigin = 'top left';
+  inner.style.transform = 'scale(' + k + ')';
+  wrap.style.position = 'relative';
+  wrap.style.overflowX = 'hidden';
+  wrap.style.height = Math.ceil(naturalH * k + 18) + 'px';
+}
+
+function renderDetailBack_(pc) {
+  var h = '<div class="back-row">';
+  h += '<button type="button" class="back-btn" id="detailBackBtn" data-goto="dashboard">← 통합 대시보드</button>';
+  h += '<button type="button" class="back-btn" data-goto="analysis">분석·전략 보기</button>';
+  h += '<span class="sub">' + esc(companyName_(pc, pc + ' 회사')) + ' · 회사별 상세</span>';
+  h += '</div>';
+  return h;
+}
+
 /* ============================== 탭 전환 / 초기화 ============================== */
 function switchTab(name, skipRender) {
   ACTIVE = name;
@@ -2483,7 +3622,7 @@ function switchTab(name, skipRender) {
   if (actBtn && actBtn.scrollIntoView) {
     try { actBtn.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
   }
-  var tabs = ['dashboard', 'detail', 'purchase', 'admin', 'live', 'team', 'payslip'];
+  var tabs = ['dashboard', 'detail', 'analysis', 'bom', 'purchase', 'admin', 'live', 'team', 'payslip'];
   for (var j = 0; j < tabs.length; j++) {
     var sec = document.getElementById('tab-' + tabs[j]);
     if (sec) sec.hidden = (tabs[j] !== name);
@@ -2499,6 +3638,8 @@ function switchTab(name, skipRender) {
     if (name === 'live') renderLive();
     if (name === 'team') renderTeam();
     if (name === 'payslip' && PAYSLIPS) renderPayslipTab();
+    if (name === 'analysis') renderAnalysis();
+    if (name === 'bom') renderBom();
   }
   if (skipRender && name === 'admin' && DATA) applyAdminSubVisibility();
   if (DATA && DATA.meta && ACTIVE === 'dashboard') {
@@ -2507,6 +3648,8 @@ function switchTab(name, skipRender) {
   if (DATA && name === 'live') { loadLive(false); startLiveTimer_(); }
   if (DATA && name === 'team') { loadTeam(false); startTeamTimer_(); }
   if (DATA && name === 'payslip' && !PAYSLIPS) { loadPayslips(false); }
+  if (DATA && name === 'bom' && !BOM && !BOM_BUSY) { loadBomOrders(true); }
+  if (DATA && name === 'analysis' && !ANALYSIS && !ANALYSIS_BUSY) { loadAnalysis(false); }
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 
@@ -2762,6 +3905,34 @@ function bindEvents() {
     renderPayslipTab();
   });
 
+  /* v8: 공통비 배분 토글 · 회사 카드 이동 · 뒤로가기 · BOM 탭 위임 · 매입 검색 */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var ab = t.closest('[data-alloc]');
+    if (ab) {
+      ALLOC_ON = ab.getAttribute('data-alloc') === 'on';
+      if (ACTIVE === 'dashboard') renderDashboard();
+      else if (ACTIVE === 'detail') renderDetail();
+      else if (ACTIVE === 'analysis') renderAnalysis();
+      else if (ACTIVE === 'bom') renderBom();
+      return;
+    }
+    var card = t.closest('#tab-analysis .company-card[data-pc], #tab-bom .company-card[data-pc]');
+    if (card) { DETAIL_PC = card.getAttribute('data-pc') || '1번'; switchTab('detail'); return; }
+    var bk = t.closest('[data-goto]');
+    if (bk) { switchTab(bk.getAttribute('data-goto')); return; }
+  });
+  var bomTab = document.getElementById('tab-bom');
+  if (bomTab) {
+    bomTab.addEventListener('click', onBomTabClick_);
+    bomTab.addEventListener('change', onBomTabChange_);
+    bomTab.addEventListener('input', onBomTabInput_);
+  }
+  var fSearch = document.getElementById('fSearch');
+  if (fSearch) fSearch.addEventListener('input', function () { FILTER.q = this.value || ''; renderPurchaseList(); });
+  window.addEventListener('resize', function () { fitPayslipPreview_(); });
+
   document.getElementById('modalCancel').addEventListener('click', closeModal);
   document.getElementById('modalOk').addEventListener('click', function () {
     var cb = modalCb;
@@ -2817,6 +3988,8 @@ function detectStartTab_() {
     var h = String(window.location.hash || '').toLowerCase();
     if (/team/.test(h)) return 'team';
     if (/payslip|salary/i.test(h)) return 'payslip';
+    if (/analysis|strategy/i.test(h)) return 'analysis';
+    if (/bom|recipe/i.test(h)) return 'bom';
     if (/live/.test(h)) return 'live';
     if (/admin/i.test(h)) return 'admin';
     if (API_MODE) {
@@ -2826,6 +3999,8 @@ function detectStartTab_() {
       if (m === 'live') return 'live';
       if (m === 'team') return 'team';
       if (m === 'payslip' || m === 'payslips') return 'payslip';
+      if (m === 'analysis' || m === 'strategy') return 'analysis';
+      if (m === 'bom' || m === 'recipe') return 'bom';
     }
   } catch (e) {}
   return '';
