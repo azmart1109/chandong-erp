@@ -1034,10 +1034,10 @@ function cumOfPc_(pc, fallback) {
   if (P && P.cumulative && P.cumulative.byPc && P.cumulative.byPc[pc]) return Number(P.cumulative.byPc[pc].sales) || 0;
   return Number(fallback) || 0;
 }
-function renderPeriodStrip_(P) {
+function renderPeriodStrip_(P, suf) {
   if (!P || !P.cumulative) return '';
   var todayStr = (P.today && P.today.date) || (DATA && DATA.meta && DATA.meta.today) || '';
-  var h = '<div class="period-strip" id="periodStrip">';
+  var h = '<div class="period-strip" id="periodStrip_' + esc(suf || 'dash') + '">';
   h += '<span class="period-pill conf">12/1~21 확정 <b class="num">' + fmtWon(P.confirmed.total) + '</b></span>';
   h += '<span class="period-pill live">+' + esc(fmtDateShort(todayStr)) + ' 오늘 실시간 <b class="num">' + fmtWon(P.today.total) + '</b> <span class="sub">' + fmtNum(P.today.count) + '건</span></span>';
   h += '<span class="period-pill">= 12월 누적 <b class="num">' + fmtWon(P.cumulative.total) + '</b></span>';
@@ -1310,7 +1310,7 @@ function renderDashboard() {
   html += '</div>';
 
   // v9: 기간 4칸 (12/1~21 확정 + 오늘 실시간 = 12월 누적 → 31일 예상)
-  if (P && P.cumulative) html += renderPeriodStrip_(P);
+  if (P && P.cumulative) html += renderPeriodStrip_(P, 'dash');
 
   // v8: 경영 브리핑 바 (신호등 배지)
   if (A && A.briefing) html += renderBriefBar_(A.briefing);
@@ -3140,7 +3140,7 @@ function renderAnalysis() {
   }
   var A = ANALYSIS;
   var P = periods_();
-  if (P && P.cumulative) h += renderPeriodStrip_(P);
+  if (P && P.cumulative) h += renderPeriodStrip_(P, 'ana');
   h += renderBriefBar_(A.briefing);
   h += '<div style="margin-bottom:10px">' + renderCompanyCardsV8_(A, 'ana') + '</div>';
   h += renderCompanyCompareTable_(A);
