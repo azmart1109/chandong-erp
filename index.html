@@ -634,46 +634,65 @@ button,input,select{font-family:inherit; font-size:14px}
   .ps-payamt{font-size:16px}
 }
 
-/* v18: 책사의 진언 · 5칸 KPI */
+/* v19: 계열사 대표이사 보고 · 미래전략실 최종 종합 보고 · 5칸 KPI */
 .kpi-grid.kpi-grid-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width: 980px){ .kpi-grid.kpi-grid-5{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width: 640px){ .kpi-grid.kpi-grid-5{grid-template-columns:repeat(2,minmax(0,1fr))} }
-.strat-card{background:linear-gradient(135deg,#101C33 0%,#1B2A4A 58%,#22345A 100%); color:#F2E8CE; border:1px solid #C9A227; border-radius:14px; padding:14px 16px; margin-bottom:12px; position:relative; overflow:hidden}
-.strat-card::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 92% 8%, rgba(201,162,39,.22), transparent 42%); pointer-events:none}
+.strat-card{background:linear-gradient(135deg,#0E1A2F 0%,#16243F 55%,#1E2F52 100%); color:#EEF2F8; border:1px solid #C9A227; border-radius:14px; padding:16px 18px; margin-bottom:12px; position:relative; overflow:hidden; box-shadow:0 1px 0 rgba(201,162,39,.15)}
+.strat-card::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 94% 6%, rgba(201,162,39,.20), transparent 40%); pointer-events:none}
+.strat-card.hq-card{border-top:3px solid #C9A227}
 .strat-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:8px; position:relative}
-.strat-title{display:flex; align-items:center; gap:8px; min-width:0}
-.strat-seal{display:inline-flex; width:26px; height:26px; border-radius:6px; background:#C9A227; color:#101C33; font-weight:900; align-items:center; justify-content:center; font-size:14px; flex-shrink:0}
-.strat-title h3{margin:0; font-size:15px; color:#F5E6BD; letter-spacing:.01em}
-.strat-grade{display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap; flex-shrink:0}
+.strat-title{display:flex; align-items:center; gap:9px; min-width:0}
+.strat-seal{display:inline-flex; min-width:38px; height:26px; padding:0 7px; border-radius:6px; background:linear-gradient(180deg,#D9B541,#B8860B); color:#101C33; font-weight:900; align-items:center; justify-content:center; font-size:10.5px; letter-spacing:.05em; flex-shrink:0}
+.strat-title h3{margin:0; font-size:15px; color:#F5E6BD; letter-spacing:.01em; line-height:1.35}
+.strat-role{font-size:11px; color:#A9B7CF; margin-top:2px; line-height:1.35}
+.strat-grade{display:inline-block; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:999px; white-space:nowrap; flex-shrink:0}
 .g-victory{background:#B8860B; color:#FFF8E1; box-shadow:0 0 0 1px #E7C66B inset}
 .g-hold{background:#2E5AAC; color:#EAF2FF; box-shadow:0 0 0 1px #6C9BE8 inset}
 .g-warn{background:#B45309; color:#FFF4E5; box-shadow:0 0 0 1px #F0A44E inset}
 .g-danger{background:#991B1B; color:#FFE9E9; box-shadow:0 0 0 1px #E97A7A inset}
-.strat-headline{font-size:14.5px; font-weight:800; color:#FFE9B0; line-height:1.5; margin:2px 0 10px; position:relative}
-.strat-block{margin-top:8px; position:relative}
-.sb-l{font-size:11.5px; letter-spacing:.08em; color:#D4AF37; font-weight:800; margin-bottom:4px}
-.strat-block p{margin:0; font-size:12.5px; line-height:1.62; color:#E9E3D2}
+.strat-headline{font-size:14.5px; font-weight:800; color:#FFE9B0; line-height:1.5; margin:2px 0 10px; position:relative; word-break:keep-all}
+.strat-stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:8px 0 2px; position:relative}
+.strat-stat{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.07); border-radius:8px; padding:6px 8px; min-width:0}
+.strat-stat .ss-l{font-size:10.5px; color:#A9B7CF; line-height:1.3}
+.strat-stat .ss-v{font-size:12.5px; font-weight:800; color:#F5E6BD; line-height:1.45; word-break:keep-all}
+.strat-stat .ss-s{font-size:10.5px; color:#93A3BD; line-height:1.35; word-break:keep-all}
+.strat-block{margin-top:9px; position:relative}
+.sb-l{font-size:11px; letter-spacing:.08em; color:#D4AF37; font-weight:800; margin-bottom:4px}
+.sb-l2{font-size:10.5px; letter-spacing:.06em; color:#C8B26A; font-weight:700; margin:5px 0 2px}
+.strat-block p{margin:0; font-size:12.5px; line-height:1.65; color:#E2E8F2; word-break:keep-all}
 .strat-plans{display:flex; flex-direction:column; gap:6px}
-.strat-plan{display:flex; gap:8px; align-items:flex-start; background:rgba(255,255,255,.05); border:1px solid rgba(201,162,39,.32); border-radius:9px; padding:7px 9px}
-.plan-tag{flex-shrink:0; font-size:11px; font-weight:900; padding:2px 7px; border-radius:5px; margin-top:1px}
+.strat-plan{display:flex; gap:8px; align-items:flex-start; background:rgba(255,255,255,.05); border:1px solid rgba(201,162,39,.30); border-radius:9px; padding:7px 9px}
+.plan-tag{flex-shrink:0; font-size:11px; font-weight:900; padding:2px 7px; border-radius:5px; margin-top:1px; white-space:nowrap}
 .plan-tag.top{background:#C9A227; color:#101C33}
 .plan-tag.mid{background:#4A6FA5; color:#F0F6FF}
-.plan-tag.low{background:#5B5F6B; color:#EDEFF3}
+.plan-tag.low{background:#5B6B82; color:#EDEFF3}
 .strat-plan .sp-t{font-size:12.5px; font-weight:800; color:#F7E9BE}
-.strat-plan .sp-a{font-size:12px; line-height:1.55; color:#E6E0D0; word-break:keep-all}
-.strat-plan .sp-e{font-size:11.5px; color:#9FD3A8; margin-top:2px}
-.strat-risks{margin:0; padding-left:16px; font-size:12px; line-height:1.6; color:#FFD9D0}
+.strat-plan .sp-a{font-size:12px; line-height:1.55; color:#E2E8F2; word-break:keep-all}
+.strat-plan .sp-e{font-size:11.5px; color:#9FD3A8; margin-top:2px; word-break:keep-all}
+.strat-risks{margin:0; padding-left:16px; font-size:12px; line-height:1.6; color:#FFD9D0; word-break:keep-all}
 .strat-risks li{margin-bottom:2px}
+.strat-reqs{margin:0; padding-left:16px; font-size:12px; line-height:1.6; color:#DCE7F7; word-break:keep-all}
+.strat-reqs li{margin-bottom:2px}
+.hq-summary{display:flex; flex-direction:column; gap:6px}
+.hq-row{background:rgba(255,255,255,.05); border:1px solid rgba(201,162,39,.28); border-radius:9px; padding:7px 9px}
+.hq-row-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.hq-corp{font-size:12.5px; font-weight:800; color:#F7E9BE}
+.hq-pc{font-size:10.5px; font-weight:600; color:#A9B7CF; margin-left:3px}
+.hq-kpi{font-size:11.5px; color:#DCE3EE; white-space:nowrap}
+.hq-kpi b{color:#FFE9B0; font-weight:800}
+.hq-row-sub{font-size:11px; color:#A9B7CF; margin-top:2px; line-height:1.45}
+.hq-row-req{font-size:11.5px; color:#9FD3A8; margin-top:2px; line-height:1.45; word-break:keep-all}
+.strat-foot{margin-top:9px; position:relative}
 .cc-strat{display:flex; flex-direction:column; gap:4px; margin:6px 0}
+.cc-strat-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.cc-role{font-size:10.5px; font-weight:800; color:#475569; letter-spacing:.02em}
 .cc-strat-line{font-size:11.5px; line-height:1.45; color:#334155; background:#F1F5F9; border:1px solid var(--line); border-radius:8px; padding:5px 7px}
-.strat-metrics{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:8px; position:relative}
-.strat-metrics > div{background:rgba(255,255,255,.06); border-radius:8px; padding:5px 7px}
-.strat-metrics .sm-l{font-size:10.5px; color:#B9C4DA}
-.strat-metrics .sm-v{font-size:12px; font-weight:800; color:#F5E6BD}
 @media (max-width: 640px){
   .strat-card{padding:12px}
   .strat-headline{font-size:13.5px}
-  .strat-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strat-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strat-title h3{font-size:13.5px}
 }
 </style>
 </head>
@@ -1077,7 +1096,7 @@ function periods_() {
   if (ANALYSIS && ANALYSIS.periods) return ANALYSIS.periods;
   return null;
 }
-/* v18: 기간 일치(12/1~어제) 손익·동적 예상·책사의 진언 헬퍼 */
+/* v19: 기간 일치 손익·동적 예상·계열사 대표이사·미래전략실 보고 헬퍼 */
 function projection_() {
   if (DATA && DATA.projection) return DATA.projection;
   if (ANALYSIS && ANALYSIS.projection) return ANALYSIS.projection;
@@ -2884,7 +2903,7 @@ function renderCompanyCardsV8_(A, ctx) {
     var stc = (ST && ST.companies) ? ST.companies[c.pc] : null;
     h += '<div class="company-card co-card' + (ALLOC_ON ? '' : ' unalloc') + '" data-pc="' + esc(c.pc) + '" style="border-top-color:' + color + '">';
     h += '<div class="cc-head"><div class="cc-name"><span class="dot" style="background:' + color + '"></span>' + esc(companyName_(c.pc, c.name)) + '</div><span class="pc-chip">' + esc(c.pc) + '</span></div>';
-    if (stc) h += '<div class="cc-strat"><span class="strat-grade g-' + esc(stc.gradeKey) + '">' + esc((stc.gradeIcon || '') + ' ' + stc.grade) + '</span><span class="cc-strat-line">' + esc(stc.headline) + '</span></div>';
+    if (stc) h += '<div class="cc-strat"><div class="cc-strat-top"><span class="cc-role">' + esc(stc.role || (stratCorpName_(c.pc) + ' 대표이사')) + '</span><span class="strat-grade g-' + esc(stc.gradeKey) + '">' + esc(stc.grade) + '</span></div><span class="cc-strat-line">' + esc(stc.headline) + '</span></div>';
     h += '<div class="bar"><span style="width:' + w + '%;background:' + color + '"></span></div>';
     h += '<div class="cc-pct"><span>목표 달성 <b>' + (achiev * 100).toFixed(1) + '%</b></span><span>목표 ' + fmtWon(target) + '</span></div>';
     h += '<dl class="cc-rows">';
@@ -3189,10 +3208,14 @@ function renderCfoBlock_(cfo, compact) {
 }
 
 /* ---------- 분석·전략 탭 ---------- */
-/* ============================== v18: 책사의 진언 렌더 ============================== */
+/* ============================== v19: 계열사 대표이사 보고 · 미래전략실 최종 종합 보고 렌더 ============================== */
+function stratCorpName_(pc) {
+  return '제' + String(pc || '').replace(/[^0-9]/g, '') + '계열사';
+}
+
 function renderStratPlansHtml_(plans) {
   if (!plans || !plans.length) return '';
-  var cls = { '상책': 'top', '중책': 'mid', '하책': 'low' };
+  var cls = { '1순위': 'top', '2순위': 'mid', '3순위': 'low' };
   var h = '<div class="strat-plans">';
   for (var i = 0; i < plans.length; i++) {
     var p = plans[i];
@@ -3203,18 +3226,77 @@ function renderStratPlansHtml_(plans) {
   return h;
 }
 
-function renderStrategistCardHtml_(obj, title, idSuffix) {
+function renderStratStatsHtml_(stats) {
+  if (!stats || !stats.length) return '';
+  var h = '<div class="strat-stats">';
+  for (var i = 0; i < stats.length; i++) {
+    var s = stats[i];
+    h += '<div class="strat-stat"><div class="ss-l">' + esc(s.label) + '</div><div class="ss-v">' + esc(s.value) + '</div>' + (s.sub ? '<div class="ss-s">' + esc(s.sub) + '</div>' : '') + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* 계열사 대표이사 보고 카드 (제1~4계열사) */
+function renderSubsidiaryReportHtml_(obj, title, idSuffix) {
   if (!obj) return '';
-  var h = '<div class="strat-card" id="' + esc(idSuffix || 'stratCard') + '" data-grade="' + esc(obj.gradeKey || '') + '">';
-  h += '<div class="strat-head"><div class="strat-title"><span class="strat-seal">策</span><h3>' + esc(title) + '</h3></div>' +
-    '<span class="strat-grade g-' + esc(obj.gradeKey || 'hold') + '">' + esc((obj.gradeIcon || '') + ' ' + (obj.grade || '')) + '</span></div>';
-  h += '<div class="strat-headline">“' + esc(obj.headline || '') + '”</div>';
-  h += '<div class="strat-block"><div class="sb-l">판세 진단</div><p>' + esc(obj.diagnosis || '') + '</p></div>';
-  h += '<div class="strat-block"><div class="sb-l">책사의 계책</div>' + renderStratPlansHtml_(obj.plans) + '</div>';
+  var h = '<div class="strat-card sub-card" id="' + esc(idSuffix || 'subReport') + '" data-grade="' + esc(obj.gradeKey || '') + '" data-pc="' + esc(obj.pc || '') + '">';
+  h += '<div class="strat-head"><div class="strat-title"><span class="strat-seal">CEO</span><div><h3>' + esc(title) + '</h3><div class="strat-role">' + esc(obj.role || '') + ' 보고</div></div></div>' +
+    '<span class="strat-grade g-' + esc(obj.gradeKey || 'hold') + '">' + esc(obj.grade || '') + '</span></div>';
+  h += '<div class="strat-headline">' + esc(obj.headline || '') + '</div>';
+  h += renderStratStatsHtml_(obj.stats);
+  h += '<div class="strat-block"><div class="sb-l">실적·현황 요약</div><p>' + esc(obj.diagnosis || '') + '</p></div>';
+  h += '<div class="strat-block"><div class="sb-l">핵심 추진안</div>' + renderStratPlansHtml_(obj.plans) + '</div>';
+  if ((obj.risks && obj.risks.length) || (obj.requests && obj.requests.length)) {
+    h += '<div class="strat-block"><div class="sb-l">리스크 및 본사 요청 사항</div>';
+    if (obj.risks && obj.risks.length) {
+      h += '<ul class="strat-risks">';
+      for (var i = 0; i < obj.risks.length; i++) h += '<li>' + esc(obj.risks[i]) + '</li>';
+      h += '</ul>';
+    }
+    if (obj.requests && obj.requests.length) {
+      h += '<div class="sb-l2">본사 요청 사항</div><ul class="strat-reqs">';
+      for (var j = 0; j < obj.requests.length; j++) h += '<li>' + esc(obj.requests[j]) + '</li>';
+      h += '</ul>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* 찬동FNS 미래전략실장 최종 종합 보고 카드 (4개 계열사 보고 취합) */
+function renderFutureStrategyReportHtml_(obj, title, idSuffix, opts) {
+  if (!obj) return '';
+  var h = '<div class="strat-card hq-card" id="' + esc(idSuffix || 'hqReport') + '" data-grade="' + esc(obj.gradeKey || '') + '">';
+  h += '<div class="strat-head"><div class="strat-title"><span class="strat-seal">CSO</span><div><h3>' + esc(title || obj.title || '찬동FNS 미래전략실장 · 최종 종합 보고') + '</h3><div class="strat-role">4개 계열사 대표이사 보고 취합 · 최종 종합 보고</div></div></div>' +
+    '<span class="strat-grade g-' + esc(obj.gradeKey || 'hold') + '">' + esc(obj.grade || '') + '</span></div>';
+  h += '<div class="strat-headline">' + esc(obj.headline || '') + '</div>';
+  if (obj.summary && obj.summary.length) {
+    h += '<div class="strat-block"><div class="sb-l">계열사 보고 취합 요약</div><div class="hq-summary">';
+    for (var i = 0; i < obj.summary.length; i++) {
+      var r = obj.summary[i];
+      h += '<div class="hq-row" data-pc="' + esc(r.pc || '') + '">' +
+        '<div class="hq-row-top"><span class="hq-corp">' + esc(r.corp || '') + '<span class="hq-pc">' + esc(r.pc || '') + ' PC</span></span>' +
+        '<span class="strat-grade g-' + esc(r.gradeKey || 'hold') + '">' + esc(r.grade || '') + '</span>' +
+        '<span class="hq-kpi">달성 <b class="num">' + fmtPct(r.achiev || 0) + '</b></span>' +
+        '<span class="hq-kpi">누적 <b class="num">' + fmtWon(r.cumSales || 0) + '</b></span>' +
+        '<span class="hq-kpi">순손익 <b class="num">' + fmtSignedWon_(r.estNet || 0) + '</b></span></div>' +
+        '<div class="hq-row-sub">목표 ' + fmtWon(r.target || 0) + ' · 영업이익률 ' + (Number(r.opMarginPct) || 0).toFixed(1) + '%</div>' +
+        (r.keyRequest ? '<div class="hq-row-req">본사 요청 » ' + esc(r.keyRequest) + '</div>' : '') +
+        '</div>';
+    }
+    h += '</div></div>';
+  }
+  h += '<div class="strat-block"><div class="sb-l">전사 종합 총평</div><p>' + esc(obj.diagnosis || '') + '</p></div>';
+  h += '<div class="strat-block"><div class="sb-l">그룹 핵심 의사결정 안건</div>' + renderStratPlansHtml_(obj.plans) + '</div>';
   if (obj.risks && obj.risks.length) {
-    h += '<div class="strat-block"><div class="sb-l">경계할 복병</div><ul class="strat-risks">';
-    for (var i = 0; i < obj.risks.length; i++) h += '<li>' + esc(obj.risks[i]) + '</li>';
+    h += '<div class="strat-block"><div class="sb-l">그룹 공통 리스크·미결 사항</div><ul class="strat-risks">';
+    for (var k = 0; k < obj.risks.length; k++) h += '<li>' + esc(obj.risks[k]) + '</li>';
     h += '</ul></div>';
+  }
+  if (opts && opts.dashLink) {
+    h += '<div class="strat-foot"><button type="button" class="btn sec sm" data-goto="analysis">미래전략실 전체 보고서 보기 →</button></div>';
   }
   h += '</div>';
   return h;
@@ -3225,15 +3307,17 @@ function renderStrategistSection_(which) {
   if (!ST) return '';
   var h = '';
   var PCS4 = ['1번', '2번', '3번', '4번'];
-  if (which === 'hq') h += renderStrategistCardHtml_(ST, '총사령부 · 총군사 진언', 'strategistHQ_hq');
-  else if (which === 'detail') {
+  var HQ_TITLE = '찬동FNS 미래전략실장 · 최종 종합 보고';
+  if (which === 'hq') {
+    h += renderFutureStrategyReportHtml_(ST, HQ_TITLE, 'strategistHQ_hq', { dashLink: true });
+  } else if (which === 'detail') {
     var stc = (ST.companies || {})[DETAIL_PC];
-    if (stc) h += renderStrategistCardHtml_(stc, '책사의 진언 · ' + DETAIL_PC + ' 회사', 'strategist_' + DETAIL_PC + '_detail');
+    if (stc) h += renderSubsidiaryReportHtml_(stc, stratCorpName_(DETAIL_PC) + ' (' + DETAIL_PC + ' PC) · 대표이사 보고', 'strategist_' + DETAIL_PC + '_detail');
   } else if (which === 'ana' || which === 'all') {
-    h += renderStrategistCardHtml_(ST, '총사령부 · 총군사 진언', 'strategistHQ_ana');
+    h += renderFutureStrategyReportHtml_(ST, HQ_TITLE, 'strategistHQ_ana');
     for (var i = 0; i < PCS4.length; i++) {
       var c = (ST.companies || {})[PCS4[i]];
-      if (c) h += renderStrategistCardHtml_(c, '책사의 진언 · ' + PCS4[i] + ' 회사', 'strategist_' + PCS4[i] + '_ana');
+      if (c) h += renderSubsidiaryReportHtml_(c, stratCorpName_(PCS4[i]) + ' (' + PCS4[i] + ' PC) · 대표이사 보고', 'strategist_' + PCS4[i] + '_ana');
     }
   }
   return h;
@@ -3334,7 +3418,7 @@ function renderAnalysis() {
   if (P && P.cumulative) h += renderPeriodStrip_(P, 'ana');
   h += renderBriefBar_((DATA && DATA.briefing) || A.briefing);
   var stratAna_ = renderStrategistSection_('ana');
-  if (stratAna_) h += '<div class="section-head" id="strategistSection" style="margin-top:2px"><div><h2>📜 책사의 진언</h2><div class="sub">4군단의 판세와 상·중·하 책, 총사령부 진언 — 수치가 바뀌면 자동으로 다시 씁니다</div></div></div>' + stratAna_;
+  if (stratAna_) h += '<div class="section-head" id="strategistSection" style="margin-top:2px"><div><h2>🏢 미래전략실 최종 종합 보고 · 계열사 대표이사 보고</h2><div class="sub">4개 계열사 대표이사 보고를 취합한 찬동FNS 미래전략실장 최종 종합 보고 — 수치가 바뀌면 자동으로 다시 작성합니다</div></div></div>' + stratAna_;
   h += '<div style="margin-bottom:10px">' + renderCompanyCardsV8_(A, 'ana') + '</div>';
   h += renderCompanyCompareTable_(A);
   h += renderCommonPoolCard_(A.commonPool);
