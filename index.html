@@ -998,9 +998,9 @@ var LAST_DATA_AT = 0;
 
 var PCS = ['1번', '2번', '3번', '4번'];
 var COMMON_PC = '공통';
-var PLATFORMS = ['배민', '쿠팡이츠', '요기요', '땡겨요', '배달특급'];
+var PLATFORMS = ['배민', '쿠팡이츠', '요기요', '땡겨요', '배달특급', '홀'];
 var PURCHASE_ITEMS = ['육류', '계란', '채소·김치', '면·쌀·가공', '소스·조미', '음료·주류', '포장·용기', '인건비', '임대·공과금', '광고비', '기타'];
-var PLATFORM_COLORS = { '배민': '#1FC7BF', '쿠팡이츠': '#E5484D', '요기요': '#F97316', '땡겨요': '#10B981', '배달특급': '#3B82F6' };
+var PLATFORM_COLORS = { '배민': '#1FC7BF', '쿠팡이츠': '#E5484D', '요기요': '#F97316', '땡겨요': '#10B981', '배달특급': '#3B82F6', '홀': '#8B5CF6' };
 var COMPANY_FALLBACK_COLORS = ['#2563EB', '#059669', '#D97706', '#7C3AED'];
 
 /* ============================== 유틸 ============================== */
@@ -1548,6 +1548,7 @@ function renderCommonCostCard_(cm) {
 
 function settleCell_(x, hasSettle) {
   if (!x || x.sales == null) return '<td class="r num st-cell">—</td>';
+  if (!hasSettle && !(Number(x.sales) > 0)) return '<td class="r num st-cell">—</td>'; // v17: 정산 미확인 플랫폼의 0원은 '—'
   var sub = (hasSettle && x.settlement != null) ? ('정산 ' + fmtWon(x.settlement)) : '정산 미확인';
   return '<td class="r num st-cell">' + fmtWon(x.sales) + '<div class="st-sub">' + esc(sub) + '</div></td>';
 }
@@ -1568,8 +1569,8 @@ function renderSettlementSection(s) {
   }
 
   h += '<div class="settle-kpi">' +
-    '<div><div class="k-l">플랫폼 매출 합계 (배민·쿠팡이츠·요기요·땡겨요)</div><div class="v num">' + fmtWon(tt.sales) + '</div><div class="k-s">12/1~21 기준 · 배달특급 미입력</div></div>' +
-    '<div><div class="k-l">실제 정산금 합계 (배민·쿠팡이츠·요기요)</div><div class="v num">' + fmtWon(tt.settlement) + '</div><div class="k-s">땡겨요 정산은 미확인</div></div>' +
+    '<div><div class="k-l">플랫폼 매출 합계 (배민·쿠팡이츠·요기요·땡겨요·배달특급·홀)</div><div class="v num">' + fmtWon(tt.sales) + '</div><div class="k-s">12/1~21 확정 · 배달특급·홀 포함(대표 확정)</div></div>' +
+    '<div><div class="k-l">실제 정산금 합계 (배민·쿠팡이츠·요기요)</div><div class="v num">' + fmtWon(tt.settlement) + '</div><div class="k-s">땡겨요·배달특급·홀 정산은 미확인</div></div>' +
     '<div><div class="k-l">정산율 (정산 확인 3개 플랫폼)</div><div class="v num">' + (tt.ratioPct != null ? tt.ratioPct + '%' : '—') + '</div><div class="k-s">정산금 ÷ 매출 ' + fmtWon(tt.settlementBasisSales) + '</div></div>' +
   '</div>';
 
@@ -1593,13 +1594,13 @@ function renderSettlementSection(s) {
   // PC별
   var pcs = s.pcBreakdown || [];
   h += '<div class="settle-block"><h4>PC(계정)별 정산 현황 <span class="sub">각 칸 위: 매출 / 아래: 실제 정산금</span></h4>' +
-       '<div class="table-wrap"><table class="tbl" style="min-width:860px">' +
-       '<thead><tr><th>PC</th><th class="r">배민</th><th class="r">쿠팡이츠</th><th class="r">요기요</th><th class="r">땡겨요</th><th class="r">매출 합계</th><th class="r">정산 합계</th><th class="r">정산율</th></tr></thead><tbody>';
+       '<div class="table-wrap"><table class="tbl" style="min-width:1000px">' +
+       '<thead><tr><th>PC</th><th class="r">배민</th><th class="r">쿠팡이츠</th><th class="r">요기요</th><th class="r">땡겨요</th><th class="r">배달특급</th><th class="r">홀</th><th class="r">매출 합계</th><th class="r">정산 합계</th><th class="r">정산율</th></tr></thead><tbody>';
   for (var k = 0; k < pcs.length; k++) {
     var r = pcs[k];
     h += '<tr data-settle-pc="' + esc(r.pc) + '"><td><b>' + esc(r.pc) + '</b></td>' +
       settleCell_(r.baemin, true) + settleCell_(r.coupang_eats, true) + settleCell_(r.yogiyo, true) +
-      settleCell_(r.ddangyo, false) +
+      settleCell_(r.ddangyo, false) + settleCell_(r.baedal_teukgeup, false) + settleCell_(r.hall, false) +
       '<td class="r num t-amt">' + fmtWon(r.sales) + '</td><td class="r num t-amt">' + fmtWon(r.settlement) + '</td>' +
       '<td class="r num">' + (r.ratioPct != null ? r.ratioPct + '%' : '—') + '</td></tr>';
   }
@@ -3130,7 +3131,7 @@ function renderCompanyCompareTable_(A) {
     var todayS = cb ? Number(cb.todaySales) || 0 : 0;
     var achiev = target > 0 ? (cumS / target * 100).toFixed(1) + '%' : '—';
     h += '<tr data-cmp-pc="' + esc(c.pc) + '"><td><b>' + esc(companyName_(c.pc, c.name)) + '</b> <span class="pc-chip">' + esc(c.pc) + '</span></td><td class="num">' + esc(c.accountId) + '</td>' +
-      '<td class="r num">' + fmtWon(cumS) + '<div class="st-sub">확정 ' + fmtWon(cb ? cb.confirmedSales : c.sales.total) + (cb && cb.sheetSales ? ' · 시트 ' + fmtMan(cb.sheetSales) + '만' : '') + ' · 배민 ' + fmtMan(c.sales.baemin) + ' · 쿠팡 ' + fmtMan(c.sales.coupangEats) + ' · 요기요 ' + fmtMan(c.sales.yogiyo) + ' · 땡겨요 ' + fmtMan(c.sales.ddangyo) + '</div></td>' +
+      '<td class="r num">' + fmtWon(cumS) + '<div class="st-sub">확정 ' + fmtWon(cb ? cb.confirmedSales : c.sales.total) + (cb && cb.sheetSales ? ' · 시트 ' + fmtMan(cb.sheetSales) + '만' : '') + ' · 배민 ' + fmtMan((cb && cb.platforms['배민']) ? cb.platforms['배민'].confirmed : c.sales.baemin) + ' · 쿠팡 ' + fmtMan((cb && cb.platforms['쿠팡이츠']) ? cb.platforms['쿠팡이츠'].confirmed : c.sales.coupangEats) + ' · 요기요 ' + fmtMan((cb && cb.platforms['요기요']) ? cb.platforms['요기요'].confirmed : c.sales.yogiyo) + ' · 땡겨요 ' + fmtMan((cb && cb.platforms['땡겨요']) ? cb.platforms['땡겨요'].confirmed : c.sales.ddangyo) + ((cb && cb.platforms['배달특급'] && cb.platforms['배달특급'].confirmed) ? ' · 배달특급 ' + fmtMan(cb.platforms['배달특급'].confirmed) : '') + ((cb && cb.platforms['홀'] && cb.platforms['홀'].confirmed) ? ' · 홀 ' + fmtMan(cb.platforms['홀'].confirmed) : '') + '</div></td>' +
       '<td class="r num">' + (P ? fmtWon(todayS) : '—') + '</td>' +
       '<td class="r num">' + fmtWon(c.settlement.total) + '</td><td class="r num">' + c.settlement.recoveryPct + '%</td>' +
       '<td class="r num">' + fmtWon(c.barogo.fee) + '</td><td class="r num">' + fmtWon(c.contribution) + '</td>' +
@@ -3208,11 +3209,13 @@ function renderCompanyDetailBlock_(pc) {
   // platform table (v9: 확정 · 오늘 실시간 · 누적 · 정산·실회수 · 회수율)
   var cbp = cb ? cb.platforms : null;
   function cdRow_(plName, label, confirmed, settlement, ratioPct, note) {
-    var tAmt = (cbp && cbp[plName]) ? Number(cbp[plName].today) || 0 : 0;
-    var sAmt2 = (cbp && cbp[plName]) ? Number(cbp[plName].sheet) || 0 : 0;
-    var totAmt = (cbp && cbp[plName]) ? Number(cbp[plName].total) || (confirmed + sAmt2 + tAmt) : confirmed;
+    var cPf = (cbp && cbp[plName]) ? cbp[plName] : null;
+    var tAmt = cPf ? Number(cPf.today) || 0 : 0;
+    var sAmt2 = cPf ? Number(cPf.sheet) || 0 : 0;
+    var confAmt = (cPf && cPf.confirmed != null) ? Number(cPf.confirmed) || 0 : Number(confirmed) || 0; // v17: 확정값은 periods 우선
+    var totAmt = (cPf && cPf.total != null) ? Number(cPf.total) || 0 : confAmt + sAmt2 + tAmt;
     return '<tr data-cd-plat="' + esc(plName) + '"><td><b>' + label + '</b></td>' +
-      '<td class="r num">' + fmtWon(confirmed) + '</td>' +
+      '<td class="r num">' + fmtWon(confAmt) + '</td>' +
       '<td class="r num">' + fmtWon(sAmt2) + '</td>' +
       '<td class="r num">' + fmtWon(tAmt) + '</td>' +
       '<td class="r num t-amt">' + fmtWon(totAmt) + '</td>' +
@@ -3225,8 +3228,9 @@ function renderCompanyDetailBlock_(pc) {
   h += cdRow_('쿠팡이츠', '쿠팡이츠', c.coupangEats.sales, c.coupangEats.settlement, c.coupangEats.ratioPct, fmtNum(c.coupangEats.orders) + '건 · 정산일 기준');
   h += cdRow_('요기요', '요기요', c.yogiyo.sales, c.yogiyo.settlement, c.yogiyo.ratioPct, fmtNum(c.yogiyo.orders) + '건 · 입금일 기준');
   h += cdRow_('땡겨요', '땡겨요', c.ddangyo.sales, null, null, esc(c.ddangyo.note || ''));
-  h += cdRow_('배달특급', '배달특급', 0, null, null, '12/1~7 미입력');
-  h += '</tbody><tfoot><tr><td>합계</td><td class="r num">' + fmtWon(c.sales.total) + '</td><td class="r num">' + fmtWon(cb ? cb.sheetSales : 0) + '</td><td class="r num">' + fmtWon(cb ? cb.todaySales : 0) + '</td><td class="r num">' + fmtWon(cumS) + '</td><td class="r num">' + fmtWon(c.settlement.total) + '</td><td class="r num">' + c.settlement.recoveryPct + '%</td><td></td></tr></tfoot></table></div></div>';
+  h += cdRow_('배달특급', '배달특급', null, null, null, '대표 확정 12/1~23 누적(12/8~21 포함) · 정산 미확인');
+  h += cdRow_('홀', '홀', null, null, null, '대표 확정 12/1~23 누적 · 정산 미확인');
+  h += '</tbody><tfoot><tr><td>합계</td><td class="r num">' + fmtWon(cb ? cb.confirmedSales : c.sales.total) + '</td><td class="r num">' + fmtWon(cb ? cb.sheetSales : 0) + '</td><td class="r num">' + fmtWon(cb ? cb.todaySales : 0) + '</td><td class="r num">' + fmtWon(cumS) + '</td><td class="r num">' + fmtWon(c.settlement.total) + '</td><td class="r num">' + c.settlement.recoveryPct + '%</td><td></td></tr></tfoot></table></div></div>';
 
   h += '<div class="ana-block"><h4>소속 브랜드</h4><div class="pill-list">' + (c.brands || []).map(function (b) { return '<span class="pill">' + esc(b) + '</span>'; }).join('') + '</div></div>';
 
@@ -4596,6 +4600,7 @@ function renderLive() {
     var ps = LIVE.platformStats || {};
     var stats = [];
     for (var i = 0; i < PLATFORMS.length; i++) {
+      if (PLATFORMS[i] === '홀') continue; // v17: 홀은 확정 매출 전용(실시간주문 시트에는 없음)
       stats.push({
         name: PLATFORMS[i],
         count: ps[PLATFORMS[i]] ? ps[PLATFORMS[i]].count : 0,
@@ -5030,7 +5035,7 @@ function populateStaticItemSelect() {
   var lp = document.getElementById('livePc');
   if (lp) lp.innerHTML = '<option value="">전체 PC</option>' + PCS.map(function (pc) { return '<option value="' + pc + '">' + pc + '</option>'; }).join('');
   var lpf = document.getElementById('livePlatform');
-  if (lpf) lpf.innerHTML = '<option value="">전체 플랫폼</option>' + PLATFORMS.map(function (pl) { return '<option value="' + pl + '">' + pl + '</option>'; }).join('');
+  if (lpf) lpf.innerHTML = '<option value="">전체 플랫폼</option>' + PLATFORMS.filter(function (pl) { return pl !== '홀'; }).map(function (pl) { return '<option value="' + pl + '">' + pl + '</option>'; }).join('');
   var links = document.querySelectorAll('a[data-v44]');
   for (var li = 0; li < links.length; li++) {
     var kind = links[li].getAttribute('data-v44');
