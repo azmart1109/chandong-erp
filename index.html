@@ -107,6 +107,11 @@ button,input,select{font-family:inherit; font-size:14px}
 .section-head h2{font-size:18px; margin:0; letter-spacing:-.02em}
 .sub{font-size:12px; color:var(--muted); font-weight:400}
 .head-tools{display:flex; align-items:center; gap:8px}
+/* v16: 통합 대시보드 30초 자동 갱신 표시 */
+.dash-auto{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:#475569; background:#F1F5F9; border:1px solid #E2E8F0; border-radius:999px; padding:4px 9px; white-space:nowrap; line-height:1.2}
+.dash-auto i{width:7px; height:7px; border-radius:50%; background:#10B981; display:inline-block}
+.dash-auto.off{color:#94A3B8}
+.dash-auto.off i{background:#CBD5E1}
 .mini{font-size:12px; color:var(--muted); display:inline-flex; align-items:center; gap:6px}
 .mini input,.mini select{border:1px solid #CBD5E1; border-radius:8px; padding:6px 8px; background:#fff; color:var(--text)}
 
@@ -1235,10 +1240,12 @@ function startLockCountdown(sec) {
 /* ============================== 데이터 로드 ============================== */
 function loadData(month) {
   if (!TOKEN) { showLogin('', false); return; }
+  DASH_LOADING = true; // v16: 대시보드 30초 자동 갱신과 중복 요청 방지
   setLoading(true);
   apiCall('getDashboardData', [month || ''])
-    .then(function (res) { setLoading(false); handleData(res); })
+    .then(function (res) { DASH_LOADING = false; setLoading(false); handleData(res); })
     .catch(function (err) {
+      DASH_LOADING = false;
       setLoading(false);
       toast('서버 오류: ' + (err && err.message ? err.message : err), true);
     });
@@ -1276,6 +1283,9 @@ function handleData(res) {
   } else if (ACTIVE === 'dashboard') {
     requestAnimationFrame(function () { buildDailyChart(); buildPlatformChart(); });
   }
+  // v16: 통합 대시보드 30초 자동 갱신 — 대시보드 탭 + 당월일 때만 타이머 유지
+  if (ACTIVE === 'dashboard' && DATA.meta && DATA.meta.isCurrentMonth) startDashTimer_();
+  else stopDashTimer_();
 }
 function renderAll() {
   if (!DATA) return;
@@ -1319,7 +1329,7 @@ function renderDashboard() {
   var html = '';
   html += '<div class="section-head">';
   html += '<div><h2>통합 대시보드</h2><div class="sub">4개 PC 독립회사 월간 손익 · 12월 재무·전략 리포트</div></div>';
-  html += '<div class="head-tools"><label class="mini">조회 월 <input type="month" id="monthPick" value="' + esc(m.month) + '"></label></div>';
+  html += '<div class="head-tools"><span class="dash-auto' + (m.isCurrentMonth ? '' : ' off') + '" id="dashAutoBadge" title="' + (m.isCurrentMonth ? '통합 대시보드 · 30초마다 자동 갱신 (화면이 보일 때만)' : '과거 월 조회 중 · 자동 갱신 정지') + '"><i></i>' + (m.isCurrentMonth ? '30초 자동' : '과거 월 · 자동 정지') + '</span><label class="mini">조회 월 <input type="month" id="monthPick" value="' + esc(m.month) + '"></label></div>';
   html += '</div>';
 
   // v9: 기간 4칸 (12/1~21 확정 + 오늘 실시간 = 12월 누적 → 31일 예상)
@@ -3772,11 +3782,12 @@ function switchTab(name, skipRender) {
     var sec = document.getElementById('tab-' + tabs[j]);
     if (sec) sec.hidden = (tabs[j] !== name);
   }
-  // 다른 탭으로 이동하면 실시간 주문·소통방 자동 갱신을 멈춘다(과도한 호출 방지)
+  // 다른 탭으로 이동하면 실시간 주문·소통방·통합 대시보드 자동 갱신을 멈춘다(과도한 호출 방지)
   stopLiveTimer_();
   stopTeamTimer_();
-  // v9: 대시보드/상세/분석 탭 진입 시 30초 이상 지난 데이터는 새로 조회(오늘 실시간 반영)
-  if (!skipRender && DATA && LAST_DATA_AT && (Date.now() - LAST_DATA_AT > 30000) && (name === 'dashboard' || name === 'detail' || name === 'analysis')) {
+  stopDashTimer_();
+  // v9: 상세/분석 탭 진입 시 30초 이상 지난 데이터는 새로 조회(오늘 실시간 반영)
+  if (!skipRender && DATA && LAST_DATA_AT && (Date.now() - LAST_DATA_AT > 30000) && (name === 'detail' || name === 'analysis')) {
     LAST_DATA_AT = Date.now();
     loadData(MONTH);
   }
@@ -3797,6 +3808,11 @@ function switchTab(name, skipRender) {
   }
   if (DATA && name === 'live') { loadLive(false); startLiveTimer_(); }
   if (DATA && name === 'team') { loadTeam(false); startTeamTimer_(); }
+  if (DATA && name === 'dashboard' && !document.hidden) {
+    // v16: 통합 대시보드로 돌아오면 즉시 1회 조용히 갱신 후 30초 타이머 재시작 (당월일 때만)
+    if (!skipRender) loadDashboardSilent_();
+    if (DATA.meta && DATA.meta.isCurrentMonth) startDashTimer_();
+  }
   if (DATA && name === 'payslip' && !PAYSLIPS) { loadPayslips(false); }
   if (DATA && name === 'bom' && !BOM && !BOM_BUSY) { loadBomOrders(true); }
   if (DATA && name === 'analysis' && !ANALYSIS && !ANALYSIS_BUSY) { loadAnalysis(false); }
@@ -3889,6 +3905,7 @@ function bindEvents() {
   document.getElementById('changePinBtn').addEventListener('click', changePinClick);
   document.getElementById('logoutBtn').addEventListener('click', function () {
     clearSession();
+    stopDashTimer_();
     DATA = null;
     EDIT_ID = null;
     FILTER = { month: '', pc: '', item: '', q: '' };
@@ -3898,6 +3915,7 @@ function bindEvents() {
   document.getElementById('clearKeyBtn').addEventListener('click', function () {
     askConfirm('저장된 접근 키와 세션을 초기화할까요?\n초기화 후에는 발급받은 전체 주소(?key= 포함)로 다시 접속해야 합니다.', function () {
       clearSession();
+      stopDashTimer_();
       try { window.localStorage.removeItem(LS_ACCESS_KEY); } catch (e) {}
       ACCESS_KEY = '';
       DATA = null;
@@ -4034,9 +4052,10 @@ function bindEvents() {
     if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); sendTeamMessage_(); }
   });
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { stopLiveTimer_(); stopTeamTimer_(); return; }
+    if (document.hidden) { stopLiveTimer_(); stopTeamTimer_(); stopDashTimer_(); return; }
     if (DATA && ACTIVE === 'live') { loadLive(true); startLiveTimer_(); }
     if (DATA && ACTIVE === 'team') { loadTeam(true); startTeamTimer_(); }
+    if (DATA && ACTIVE === 'dashboard' && DATA.meta && DATA.meta.isCurrentMonth) { loadDashboardSilent_(); startDashTimer_(); }
   });
 
   /* v7: 급여명세서 */
@@ -4206,6 +4225,11 @@ var TEAM_OPEN = {};
 var TEAM_TIMER = null;
 var TEAM_AUTO = true;
 var TEAM_BUSY = false;
+
+/* v16: 통합 대시보드 30초 자동 갱신 */
+var DASH_TIMER = null;
+var DASH_POLL_MS = 30000;
+var DASH_LOADING = false;
 
 var LIVE_POLL_MS = 10000;
 var TEAM_POLL_MS = 15000;
@@ -4948,10 +4972,47 @@ function startTeamTimer_() {
     loadTeam(true);
   }, TEAM_POLL_MS);
 }
+/* ---------- v16: 통합 대시보드 30초 자동 갱신 ---------- */
+function stopDashTimer_() { if (DASH_TIMER) { clearInterval(DASH_TIMER); DASH_TIMER = null; } }
+function isDashAutoOk_() {
+  return !!(TOKEN && DATA && DATA.meta && DATA.meta.isCurrentMonth && ACTIVE === 'dashboard' && !document.hidden);
+}
+function startDashTimer_() {
+  stopDashTimer_();
+  if (!isDashAutoOk_()) return;
+  DASH_TIMER = setInterval(function () {
+    if (!isDashAutoOk_() || DASH_LOADING) return;
+    var ae = document.activeElement;
+    if (ae && ae.id === 'monthPick') return; // 조회 월 선택 중에는 화면을 다시 그리지 않는다
+    loadDashboardSilent_();
+  }, DASH_POLL_MS);
+}
+function loadDashboardSilent_() {
+  if (!isDashAutoOk_() || DASH_LOADING) return;
+  var reqMonth = DATA.meta.month;
+  DASH_LOADING = true;
+  apiCall('getDashboardData', [reqMonth])
+    .then(function (res) {
+      DASH_LOADING = false;
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { authExpired_(); return; }
+        try { console.warn('[dashboard 자동 갱신] 실패:', (res && res.message) || '응답 오류'); } catch (e) {}
+        return; // 기존 화면 숫자 유지 · 오류 알림 없음
+      }
+      // 응답 시점에도 통합 대시보드 + 당월을 보고 있을 때만 반영 (탭 이동·과거 월 전환 시 무시)
+      if (!isDashAutoOk_() || DATA.meta.month !== reqMonth) return;
+      try { handleData(res); } catch (e) { try { console.warn('[dashboard 자동 갱신] 반영 오류:', e && e.message ? e.message : e); } catch (e2) {} }
+    })
+    .catch(function (err) {
+      DASH_LOADING = false;
+      try { console.warn('[dashboard 자동 갱신] 실패:', err && err.message ? err.message : err); } catch (e) {}
+    });
+}
 function authExpired_() {
   clearSession();
   stopLiveTimer_();
   stopTeamTimer_();
+  stopDashTimer_();
   showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false);
 }
 
