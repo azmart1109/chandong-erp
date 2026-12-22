@@ -3379,7 +3379,7 @@ function renderBom() {
   h += '</div>';
 
   h += '<div class="card ana-card" id="bomSummaryCard"><div class="ana-kpi k3">' +
-    '<div><div class="k-l">파싱 주문</div><div class="v num">' + fmtNum(BOM.totals.matched) + ' / ' + fmtNum(BOM.totals.orders) + '건</div><div class="k-s">미매칭 ' + fmtNum(BOM.totals.unmatched) + '건</div></div>' +
+    '<div><div class="k-l">파싱 주문</div><div class="v num">' + fmtNum(BOM.totals.matched) + ' / ' + fmtNum(BOM.totals.orders) + '건</div><div class="k-s">미매칭 ' + fmtNum(BOM.totals.unmatched) + '건' + (BOM.totals.noMenu ? ' · 메뉴 미수집 ' + fmtNum(BOM.totals.noMenu) + '건(별도)' : '') + '</div></div>' +
     '<div><div class="k-l">원재료 소진 품목</div><div class="v num">' + Object.keys(tot).length + '종</div><div class="k-s">검증(고기 6종·구성) + 초안(수정 필요)</div></div>' +
     '<div><div class="k-l">안전재고 일수</div><div class="v num">' + BOM_SAFE_DAYS + '일</div><div class="k-s">발주 수량 = 소진량 + 일평균×안전일수</div></div>' +
     '</div>';
