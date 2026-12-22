@@ -3225,15 +3225,15 @@ function renderStrategistSection_(which) {
   if (!ST) return '';
   var h = '';
   var PCS4 = ['1번', '2번', '3번', '4번'];
-  if (which === 'hq') h += renderStrategistCardHtml_(ST, '총사령부 · 총군사 진언', 'strategistHQ');
+  if (which === 'hq') h += renderStrategistCardHtml_(ST, '총사령부 · 총군사 진언', 'strategistHQ_hq');
   else if (which === 'detail') {
     var stc = (ST.companies || {})[DETAIL_PC];
-    if (stc) h += renderStrategistCardHtml_(stc, '책사의 진언 · ' + DETAIL_PC + ' 회사', 'strategist_' + DETAIL_PC);
+    if (stc) h += renderStrategistCardHtml_(stc, '책사의 진언 · ' + DETAIL_PC + ' 회사', 'strategist_' + DETAIL_PC + '_detail');
   } else if (which === 'ana' || which === 'all') {
-    h += renderStrategistCardHtml_(ST, '총사령부 · 총군사 진언', 'strategistHQ');
+    h += renderStrategistCardHtml_(ST, '총사령부 · 총군사 진언', 'strategistHQ_ana');
     for (var i = 0; i < PCS4.length; i++) {
       var c = (ST.companies || {})[PCS4[i]];
-      if (c) h += renderStrategistCardHtml_(c, '책사의 진언 · ' + PCS4[i] + ' 회사', 'strategist_' + PCS4[i]);
+      if (c) h += renderStrategistCardHtml_(c, '책사의 진언 · ' + PCS4[i] + ' 회사', 'strategist_' + PCS4[i] + '_ana');
     }
   }
   return h;
