@@ -385,6 +385,81 @@ button,input,select{font-family:inherit; font-size:14px}
   .date-btn{font-size:12.5px; padding:6px 10px}
 }
 
+/* v7: 공통 비용 · 12월 정산 분석 · 급여명세서 */
+.live-loading{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; color:#1D4ED8; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:999px; padding:4px 10px; white-space:nowrap}
+.common-card{margin:0 0 12px; padding:12px 14px; display:flex; align-items:center; gap:12px 18px; flex-wrap:wrap; border-left:5px solid #64748B}
+.common-main{display:flex; flex-direction:column; gap:4px; min-width:0}
+.common-amt{font-size:20px; font-weight:800; letter-spacing:-.02em}
+.common-side{display:flex; flex-direction:column; gap:6px; flex:1 1 220px; min-width:0}
+.common-chips{display:flex; gap:6px; flex-wrap:wrap}
+.common-chip{font-size:11.5px; font-weight:700; background:#F1F5F9; border:1px solid var(--line); border-radius:999px; padding:2px 8px; color:#334155; white-space:nowrap}
+.common-note{font-size:11.5px; color:var(--muted)}
+.settle-card{margin-bottom:12px}
+.settle-head{display:flex; align-items:flex-end; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.settle-head h3{margin:0; font-size:15px}
+.settle-note{font-size:11.5px; color:#92400E; background:#FFFBEB; border:1px solid #FDE68A; border-radius:9px; padding:7px 10px; margin-bottom:10px; line-height:1.5}
+.settle-kpi{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:10px}
+.settle-kpi > div{background:#F8FAFC; border:1px solid var(--line2); border-radius:10px; padding:9px 11px; min-width:0}
+.settle-kpi .v{font-size:16px; font-weight:800; letter-spacing:-.02em; margin-top:2px}
+.settle-kpi .k-s{font-size:11px; color:var(--muted); margin-top:3px}
+.settle-block{margin-top:12px}
+.settle-block h4{font-size:12.5px; margin:0 0 6px; color:#334155; letter-spacing:-.01em}
+.st-cell .st-sub{font-size:10.5px; color:var(--muted); font-weight:600; white-space:nowrap}
+.settle-notes{margin:10px 0 0; padding-left:16px; font-size:11.5px; color:var(--muted); line-height:1.55}
+.settle-notes li{margin-bottom:2px}
+/* 급여명세서 */
+.payslip-chips{display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; margin-bottom:10px}
+.ps-chip{flex:0 0 auto; border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:8px 13px; font-size:12.5px; font-weight:800; color:#475569; cursor:pointer; white-space:nowrap}
+.ps-chip.active{background:var(--navy); border-color:var(--navy); color:#fff}
+.ps-row-sel{background:#EFF6FF !important}
+.ps-preview-card{margin-bottom:12px}
+.ps-preview-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.ps-sheet-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px}
+#psExport{background:#fff; color:#000; width:100%; padding:6px 2px 2px; box-sizing:border-box}
+.ps-box{width:680px; max-width:none; margin:0 auto; border:1.5px solid #111; border-collapse:collapse; font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-size:12px; color:#000; -webkit-print-color-adjust:exact; print-color-adjust:exact; background:#fff; box-sizing:border-box}
+.ps-title{font-size:27px; font-weight:800; text-align:center; letter-spacing:.42em; padding:9px 4px 9px 18px; border-bottom:1.5px solid #111}
+.ps-toprow{display:flex; border-bottom:1.2px solid #111}
+.ps-left{flex:1 1 auto; text-align:center; padding:8px 8px 10px; border-right:1.2px solid #111; min-width:0}
+.ps-date{font-weight:800; font-size:14px; padding:3px 0}
+.ps-name{font-weight:800; font-size:14px; padding:12px 0 3px}
+.ps-say{font-weight:700; padding-top:14px}
+.ps-rule{border-top:1px solid #111; margin:5px 4px}
+.ps-suplabel{flex:0 0 34px; width:34px; text-align:center; font-weight:800; line-height:1.35; padding:4px 2px; border-right:1.2px solid #111; display:flex; align-items:center; justify-content:center; flex-direction:column}
+.ps-sup{flex:1 1 60%; width:60%; border-collapse:collapse; table-layout:fixed; margin:0 -1px -1px 0}
+.ps-sup td,.ps-sup th{border:1.2px solid #111; padding:3px 5px; vertical-align:middle}
+.ps-sup th{font-weight:800; text-align:center; background:#fff}
+.ps-sup tr:first-child td,.ps-sup tr:first-child th{border-top:0}
+.ps-sup tr:last-child td,.ps-sup tr:last-child th{border-bottom:0}
+.ps-sup td:last-child,.ps-sup th:last-child{border-right:0}
+.ps-payrow{display:flex; border-bottom:1.2px solid #111}
+.ps-paylabel{flex:0 0 112px; width:112px; text-align:center; font-weight:800; font-size:12.5px; line-height:1.3; border-right:1.2px solid #111; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:6px 4px}
+.ps-paylabel span{font-size:10.5px; font-weight:700}
+.ps-payamt{flex:1 1 auto; text-align:center; font-size:19px; font-weight:800; letter-spacing:-.01em; padding:9px 6px; min-width:0}
+.ps-detail{width:100%; border-collapse:collapse; table-layout:fixed}
+.ps-detail th{font-weight:800; text-align:center; background:#fff; border:1.2px solid #111; padding:4px 3px; font-size:11.5px}
+.ps-detail td{border:1.2px solid #111; text-align:center; height:29px; padding:2px 4px}
+.ps-detail tr:first-child th{border-top:0}
+.ps-detail tr:last-child td{border-bottom:0}
+.ps-detail td:first-child,.ps-detail th:first-child{border-left:0}
+.ps-detail td:last-child,.ps-detail th:last-child{border-right:0}
+.ps-slash{background:linear-gradient(to top right, transparent calc(50% - 1px), #111 50%, transparent calc(50% + 1px))}
+.ps-num{text-align:right !important; padding-right:7px !important; font-weight:700}
+.ps-total{font-weight:800}
+.ps-contact{border-top:1.2px solid #111; text-align:center; font-weight:800; font-size:11.5px; padding:4px}
+.ps-outside{text-align:center; font-weight:800; font-size:13.5px; line-height:1.75; padding:8px 2px 2px; width:680px; max-width:none; margin:0 auto}
+.ps-outside .ps-bank{font-size:13px}
+.ps-outside .ps-thanks{letter-spacing:.04em}
+@media print{
+  @page{size:A4 portrait; margin:10mm}
+  html,body{background:#fff !important}
+  body *{visibility:hidden !important}
+  #psExport, #psExport *{visibility:visible !important}
+  #psExport{position:absolute; left:0; top:0; width:100% !important; padding:0 !important; margin:0 !important; background:#fff}
+  #psExport .ps-box{width:100% !important}
+  #psExport .ps-outside{width:100% !important}
+  .ps-sheet-wrap{overflow:visible !important; border:0 !important; padding:0 !important}
+}
+
 /* responsive */
 @media (max-width: 980px){
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -410,6 +485,8 @@ button,input,select{font-family:inherit; font-size:14px}
   .live-filters .live-search{flex:1 1 100%}
   .live-filters .live-search input{width:100%}
   .li-store{max-width:110px}
+  .settle-kpi{grid-template-columns:1fr}
+  .ps-payamt{font-size:16px}
 }
 </style>
 </head>
@@ -451,6 +528,7 @@ button,input,select{font-family:inherit; font-size:14px}
     <button type="button" data-tab="live">실시간 주문</button>
     <button type="button" data-tab="team">소통방</button>
     <button type="button" data-tab="purchase">매입 비용</button>
+    <button type="button" data-tab="payslip">급여명세서</button>
     <button type="button" data-tab="admin" class="admin-tab">관리자</button>
   </nav>
   <div class="wrap">
@@ -473,6 +551,7 @@ button,input,select{font-family:inherit; font-size:14px}
         <button type="button" class="date-btn" id="liveDateBtn" aria-haspopup="true" aria-expanded="false"><span id="liveDateLabel">📅 —</span><span class="date-caret">▾</span></button>
         <button type="button" class="btn sec sm" id="liveNextDay">다음 ▶</button>
         <button type="button" class="btn sm go-today" id="liveTodayBtn" hidden>오늘</button>
+        <span class="live-loading" id="liveLoadingBadge" hidden>⏳ 불러오는 중…</span>
         <span class="past-badge" id="livePastBadge" hidden>과거 날짜 조회 중 · 자동 갱신 정지</span>
       </div>
       <div class="date-pop card" id="liveCalPop" hidden></div>
@@ -567,6 +646,32 @@ button,input,select{font-family:inherit; font-size:14px}
         </div>
         <div class="summary" id="purchaseSummary"></div>
         <div class="table-wrap" id="purchaseTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- 급여명세서 (v7, 인증 API 전용 · 공개 HTML에 실데이터 없음) -->
+    <section id="tab-payslip" class="tab-view" hidden>
+      <div class="section-head">
+        <div><h2>급여명세서</h2><div class="sub" id="psSub">2026년 12월 급여 · 2027-01-10 지급 · 원본 HWP 양식 기준 (인증된 API로만 조회)</div></div>
+        <div class="head-tools">
+          <button type="button" class="btn sec sm" id="psRefreshBtn">새로고침</button>
+          <button type="button" class="btn sm" id="psPrintBtn">인쇄 / PDF 저장</button>
+        </div>
+      </div>
+      <div id="psMsg" class="msg"></div>
+      <div id="psContent" hidden>
+        <div class="kpi-grid kpi-grid-3" id="psTotals"></div>
+        <div class="card" style="margin-bottom:10px">
+          <h3>직원별 지급 내역 <span class="sub">이름을 누르면 아래 미리보기가 바뀝니다</span></h3>
+          <div class="payslip-chips" id="psChips"></div>
+          <div class="table-wrap" id="psListWrap"></div>
+        </div>
+        <div class="card ps-preview-card">
+          <div class="ps-preview-head"><h3 id="psPreviewTitle">지급명세서 미리보기</h3><span class="sub">A4 인쇄 / PDF용 · 원본 HWP 양식</span></div>
+          <div class="ps-sheet-wrap">
+            <div id="psExport"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -740,6 +845,7 @@ var START_ADMIN = false;
 var START_TAB = '';
 
 var PCS = ['1번', '2번', '3번', '4번'];
+var COMMON_PC = '공통';
 var PLATFORMS = ['배민', '쿠팡이츠', '요기요', '땡겨요', '배달특급'];
 var PURCHASE_ITEMS = ['육류', '계란', '채소·김치', '면·쌀·가공', '소스·조미', '음료·주류', '포장·용기', '인건비', '임대·공과금', '광고비', '기타'];
 var PLATFORM_COLORS = { '배민': '#1FC7BF', '쿠팡이츠': '#E5484D', '요기요': '#F97316', '땡겨요': '#10B981', '배달특급': '#3B82F6' };
@@ -785,10 +891,16 @@ function companyByPc(pc) {
   return null;
 }
 function companyColor(pc) {
+  if (pc === COMMON_PC) return '#64748B';
   var c = companyByPc(pc);
   if (c && /^#[0-9A-Fa-f]{6}$/.test(c.color || '')) return c.color;
   var idx = PCS.indexOf(pc);
   return COMPANY_FALLBACK_COLORS[idx >= 0 ? idx : 0];
+}
+function pcLabel_(pc) {
+  if (pc === COMMON_PC) return '공통 (전사 공통비)';
+  var c = companyByPc(pc);
+  return c ? c.name : String(pc || '');
 }
 function companyColorSafe(pc) {
   return safeColor(companyColor(pc));
@@ -1024,9 +1136,9 @@ function renderDashboard() {
   html += '<div class="kpi"><div class="k-l">전사 매출</div><div class="k-v num">' + fmtWon(t.sales) + '</div>' +
     '<div class="k-s">' + fmtNum(t.count) + '건 · 오늘 실시간 ' + fmtWon(t.todaySales) + ' (' + fmtNum(t.todayCount) + '건)</div></div>';
   html += '<div class="kpi"><div class="k-l">전사 매입비용</div><div class="k-v num">' + fmtWon(t.purchase) + '</div>' +
-    '<div class="k-s">원가율 ' + fmtPct(t.costRatio) + '</div></div>';
+    '<div class="k-s">원가율 ' + fmtPct(t.costRatio) + (t.commonPurchase ? ' · 공통 ' + fmtWon(t.commonPurchase) + ' 포함' : '') + '</div></div>';
   html += '<div class="kpi"><div class="k-l">순이익</div><div class="k-v num' + (t.net < 0 ? ' neg' : '') + '">' + fmtWon(t.net) + '</div>' +
-    '<div class="k-s">매출 − 매입비용</div></div>';
+    '<div class="k-s">매출 − 매입비용' + (t.commonPurchase ? ' (공통 포함)' : '') + '</div></div>';
   html += '<div class="kpi"><div class="k-l">월 목표 달성률</div><div class="k-v num">' + fmtPct(t.achiev) + '</div>' +
     '<div class="k-s">목표 ' + fmtWon(t.target) + ' · ' + esc(remainingLabel(m, t)) + '</div></div>';
   html += '</div>';
@@ -1054,6 +1166,9 @@ function renderDashboard() {
   }
   html += '</div>';
 
+  // v7: 공통(전사 공통비) 별도 카드 — 전사 손익에는 합산, 회사별 손익에는 배분하지 않음
+  html += renderCommonCostCard_(DATA.metrics.common);
+
   // 차트
   html += '<div class="grid-2">';
   html += '<div class="card"><h3>일별 매출·매입 추이 <span class="sub">(단위: 원)</span></h3>';
@@ -1062,6 +1177,9 @@ function renderDashboard() {
   html += '<div class="chart-box" id="platformChartBox"><canvas id="platformChart"></canvas></div>';
   html += '<div class="plat-list" id="platformLegend"></div></div>';
   html += '</div>';
+
+  // v7: 12월 정산 분석 (12/1~21)
+  html += renderSettlementSection(DATA.settlement);
 
   el.innerHTML = html;
 
@@ -1208,6 +1326,260 @@ function buildPlatformChart() {
   });
 }
 
+/* ============================== v7: 공통 비용 · 12월 정산 분석 ============================== */
+function renderCommonCostCard_(cm) {
+  if (!cm || !(Number(cm.purchase) > 0)) return '';
+  var items = cm.items || [];
+  var chips = '';
+  for (var i = 0; i < items.length; i++) {
+    chips += '<span class="common-chip">' + esc(items[i].item) + ' <b class="num">' + fmtWon(items[i].amount) + '</b></span>';
+  }
+  return '<div class="card common-card" id="commonCostCard">' +
+    '<div class="common-main">' +
+      '<div class="cc-name"><span class="dot" style="background:#64748B"></span>공통 비용 (전사 공통) <span class="pc-chip">' + esc(COMMON_PC) + '</span></div>' +
+      '<div class="common-amt num">' + fmtWon(cm.purchase) + '</div>' +
+    '</div>' +
+    '<div class="common-side">' +
+      '<div class="common-chips">' + chips + '</div>' +
+      '<div class="common-note">' + fmtNum(cm.count || items.length) + '건 · 전사 매입비용·원가율·순이익에 합산 · 회사별 손익에는 배분하지 않음</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function settleCell_(x, hasSettle) {
+  if (!x || x.sales == null) return '<td class="r num st-cell">—</td>';
+  var sub = (hasSettle && x.settlement != null) ? ('정산 ' + fmtWon(x.settlement)) : '정산 미확인';
+  return '<td class="r num st-cell">' + fmtWon(x.sales) + '<div class="st-sub">' + esc(sub) + '</div></td>';
+}
+
+function renderSettlementSection(s) {
+  if (!s || !s.platforms) return '';
+  var h = '';
+  var tt = s.totals || {};
+  h += '<div class="card settle-card" id="settleCard">';
+  h += '<div class="settle-head">' +
+    '<div><h3>📊 ' + esc(s.title || '12월 정산 분석') + ' <span class="sub">' + esc(s.period || '') + '</span></h3>' +
+    '<div class="sub">매출 vs 실제 정산금 · 정산율 · 계정/PC별 · 플랫폼별 · 바로고 배달료 · 땡겨요</div></div>' +
+    '<span class="badge">기준일 혼재 · ' + esc(s.generatedAt || '') + '</span></div>';
+  h += '<div class="settle-note">' + esc(s.basisNote || '') + '</div>';
+
+  h += '<div class="settle-kpi">' +
+    '<div><div class="k-l">플랫폼 매출 합계 (배민·쿠팡이츠·요기요·땡겨요)</div><div class="v num">' + fmtWon(tt.sales) + '</div><div class="k-s">12/1~21 기준 · 배달특급 미입력</div></div>' +
+    '<div><div class="k-l">실제 정산금 합계 (배민·쿠팡이츠·요기요)</div><div class="v num">' + fmtWon(tt.settlement) + '</div><div class="k-s">땡겨요 정산은 미확인</div></div>' +
+    '<div><div class="k-l">정산율 (정산 확인 3개 플랫폼)</div><div class="v num">' + (tt.ratioPct != null ? tt.ratioPct + '%' : '—') + '</div><div class="k-s">정산금 ÷ 매출 ' + fmtWon(tt.settlementBasisSales) + '</div></div>' +
+  '</div>';
+
+  // 플랫폼별
+  h += '<div class="settle-block"><h4>플랫폼별 매출 vs 실제 정산금</h4><div class="table-wrap"><table class="tbl" style="min-width:620px">' +
+       '<thead><tr><th>플랫폼</th><th class="r">매출</th><th class="r">실제 정산금</th><th class="r">정산율</th><th>기준</th></tr></thead><tbody>';
+  var plats = s.platforms || [];
+  for (var i = 0; i < plats.length; i++) {
+    var p = plats[i];
+    var missing = p.missing || p.sales == null;
+    h += '<tr data-settle-plat="' + esc(p.key || '') + '">' +
+      '<td><b>' + esc(p.name) + '</b></td>' +
+      '<td class="r num">' + (missing ? '<span class="badge">미입력</span>' : fmtWon(p.sales)) + '</td>' +
+      '<td class="r num">' + (p.settlement != null ? fmtWon(p.settlement) : '<span class="sub">—</span>') + '</td>' +
+      '<td class="r num">' + (p.ratioPct != null ? p.ratioPct + '%' : '—') + '</td>' +
+      '<td class="t-memo">' + esc(p.basis || '') + '</td></tr>';
+  }
+  h += '</tbody><tfoot><tr><td>합계</td><td class="r num">' + fmtWon(tt.sales) + '</td><td class="r num">' + fmtWon(tt.settlement) +
+       '</td><td class="r num">' + (tt.ratioPct != null ? tt.ratioPct + '%' : '—') + '</td><td class="sub">정산율은 정산 확인 3개 플랫폼 기준</td></tr></tfoot></table></div></div>';
+
+  // PC별
+  var pcs = s.pcBreakdown || [];
+  h += '<div class="settle-block"><h4>PC(계정)별 정산 현황 <span class="sub">각 칸 위: 매출 / 아래: 실제 정산금</span></h4>' +
+       '<div class="table-wrap"><table class="tbl" style="min-width:860px">' +
+       '<thead><tr><th>PC</th><th class="r">배민</th><th class="r">쿠팡이츠</th><th class="r">요기요</th><th class="r">땡겨요</th><th class="r">매출 합계</th><th class="r">정산 합계</th><th class="r">정산율</th></tr></thead><tbody>';
+  for (var k = 0; k < pcs.length; k++) {
+    var r = pcs[k];
+    h += '<tr data-settle-pc="' + esc(r.pc) + '"><td><b>' + esc(r.pc) + '</b></td>' +
+      settleCell_(r.baemin, true) + settleCell_(r.coupang_eats, true) + settleCell_(r.yogiyo, true) +
+      settleCell_(r.ddangyo, false) +
+      '<td class="r num t-amt">' + fmtWon(r.sales) + '</td><td class="r num t-amt">' + fmtWon(r.settlement) + '</td>' +
+      '<td class="r num">' + (r.ratioPct != null ? r.ratioPct + '%' : '—') + '</td></tr>';
+  }
+  h += '</tbody></table></div></div>';
+
+  // 바로고 + 땡겨요
+  var bg = s.barogo || {}, dg = s.ddangyo || {};
+  h += '<div class="settle-block"><h4>바로고 배달대행료 지출 · 땡겨요 매출</h4><div class="settle-kpi">' +
+    '<div><div class="k-l">바로고 확정 배달료 (12/1~21 · 완료 ' + fmtNum(bg.completedCount || 0) + '건)</div><div class="v num">' + fmtWon(bg.totalFee || 0) + '</div><div class="k-s">건당 평균 ' + fmtNum(Math.round(bg.avgFeePerOrder || 0)) + '원 · 취소 ' + fmtNum(bg.cancelledCount || 0) + '건 별도</div></div>' +
+    '<div><div class="k-l">바로고 배달 대상 주문금액</div><div class="v num">' + fmtWon(bg.orderAmount || 0) + '</div><div class="k-s">매입비용에 공통·배달대행료로 반영</div></div>' +
+    '<div><div class="k-l">땡겨요 매출 (사용자 입력)</div><div class="v num">' + fmtWon(dg.totalSales || 0) + '</div><div class="k-s">' + esc(dg.asOf || '') + ' · 정산 미확인</div></div>' +
+  '</div>';
+  var bs = bg.stores || [];
+  if (bs.length) {
+    h += '<div class="table-wrap"><table class="tbl" style="min-width:380px"><thead><tr><th>바로고 상점</th><th class="r">완료 건수</th><th class="r">배달료</th></tr></thead><tbody>';
+    for (var b = 0; b < bs.length; b++) {
+      h += '<tr><td>' + esc(bs[b].name) + '</td><td class="r num">' + fmtNum(bs[b].count) + '건</td><td class="r num t-amt">' + fmtWon(bs[b].fee) + '</td></tr>';
+    }
+    h += '</tbody><tfoot><tr><td>합계</td><td class="r num">' + fmtNum(bg.completedCount || 0) + '건</td><td class="r num">' + fmtWon(bg.totalFee || 0) + '</td></tr></tfoot></table></div>';
+  }
+  var da = dg.accounts || [];
+  if (da.length) {
+    h += '<div class="settle-kpi" style="margin-top:8px">';
+    for (var q = 0; q < da.length; q++) {
+      h += '<div><div class="k-l">땡겨요 ' + esc(da[q].pc) + '</div><div class="v num">' + fmtWon(da[q].sales) + '</div><div class="k-s">계정별 매출 (정산 미확인)</div></div>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+
+  var notes = s.notes || [];
+  if (notes.length) {
+    h += '<ul class="settle-notes">';
+    for (var n = 0; n < notes.length; n++) h += '<li>' + esc(notes[n]) + '</li>';
+    h += '</ul>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ============================== v7: 급여명세서 ============================== */
+var PAYSLIPS = null;
+var PS_SEL = '';
+var PS_BUSY = false;
+
+function loadPayslips(silent) {
+  if (!TOKEN || PS_BUSY) return;
+  PS_BUSY = true;
+  var msg = document.getElementById('psMsg');
+  if (!PAYSLIPS && msg) { msg.textContent = '불러오는 중…'; msg.className = 'msg'; }
+  apiCall('getPayslips', [''])
+    .then(function (res) {
+      PS_BUSY = false;
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { authExpired_(); return; }
+        if (msg) { msg.textContent = '급여명세서를 불러오지 못했습니다: ' + ((res && res.message) || '서버 오류'); msg.className = 'msg err'; }
+        return;
+      }
+      if (msg) { msg.textContent = ''; msg.className = 'msg'; }
+      PAYSLIPS = res;
+      var emps = res.employees || [];
+      if (!PS_SEL || !emps.some(function (e) { return e.name === PS_SEL; })) PS_SEL = emps.length ? emps[0].name : '';
+      renderPayslipTab();
+    })
+    .catch(function (err) {
+      PS_BUSY = false;
+      if (msg) { msg.textContent = '서버 오류: ' + (err && err.message ? err.message : err); msg.className = 'msg err'; }
+    });
+}
+
+function psEmployee_(name) {
+  var emps = (PAYSLIPS && PAYSLIPS.employees) ? PAYSLIPS.employees : [];
+  for (var i = 0; i < emps.length; i++) if (emps[i].name === name) return emps[i];
+  return null;
+}
+
+function fmtDeductRate_(e) {
+  if (!e || !(e.gross > 0)) return '—';
+  var pct = (e.deduct / e.gross * 100).toFixed(2) + '%';
+  if (e.mode === 'fixed_282000') return '고정 ' + fmtWon(e.deduct) + ' (' + pct + ')';
+  return pct;
+}
+
+function renderPayslipTab() {
+  if (!PAYSLIPS) return;
+  var box = document.getElementById('psContent');
+  if (box) box.hidden = false;
+  var tt = PAYSLIPS.totals || {};
+  var emps = PAYSLIPS.employees || [];
+  var em = PAYSLIPS.employer || {};
+  var sub = document.getElementById('psSub');
+  if (sub) sub.textContent = (PAYSLIPS.month || '') + ' 급여 · ' + (PAYSLIPS.payDate || '') + ' 지급 · 원본 HWP 양식 기준 (인증된 API로만 조회)';
+
+  var totEl = document.getElementById('psTotals');
+  if (totEl) {
+    totEl.innerHTML =
+      '<div class="kpi"><div class="k-l">총 지급액 (' + fmtNum(emps.length) + '명)</div><div class="k-v num">' + fmtWon(tt.gross) + '</div><div class="k-s">' + esc(em.name || '') + ' / ' + esc(em.workplace || '') + '</div></div>' +
+      '<div class="kpi"><div class="k-l">총 공제액</div><div class="k-v num">' + fmtWon(tt.deduct) + '</div><div class="k-s">2.2% 원천징수 7명 + 다시 282,000원 고정</div></div>' +
+      '<div class="kpi"><div class="k-l">실지급액 합계</div><div class="k-v num">' + fmtWon(tt.net) + '</div><div class="k-s">지급일 ' + esc(PAYSLIPS.payDate || '') + '</div></div>';
+  }
+  var chips = document.getElementById('psChips');
+  if (chips) {
+    var ch = '';
+    for (var i = 0; i < emps.length; i++) {
+      var e = emps[i];
+      ch += '<button type="button" class="ps-chip' + (e.name === PS_SEL ? ' active' : '') + '" data-ps-name="' + esc(e.name) + '">' + esc(e.name) + ' <span class="num">' + fmtWon(e.net) + '</span></button>';
+    }
+    chips.innerHTML = ch;
+  }
+  var wrap = document.getElementById('psListWrap');
+  if (wrap) {
+    var h = '<table class="tbl" style="min-width:520px"><thead><tr><th>직원</th><th class="r">지급액</th><th class="r">공제액</th><th class="r">공제율</th><th class="r">실지급액</th><th>비고</th></tr></thead><tbody>';
+    for (var j = 0; j < emps.length; j++) {
+      var e2 = emps[j];
+      h += '<tr class="ps-list-row' + (e2.name === PS_SEL ? ' ps-row-sel' : '') + '" data-ps-name="' + esc(e2.name) + '" style="cursor:pointer">' +
+        '<td><b>' + esc(e2.name) + '</b></td>' +
+        '<td class="r num">' + fmtWon(e2.gross) + '</td>' +
+        '<td class="r num">' + fmtWon(e2.deduct) + '</td>' +
+        '<td class="r num">' + esc(fmtDeductRate_(e2)) + '</td>' +
+        '<td class="r num t-amt">' + fmtWon(e2.net) + '</td>' +
+        '<td class="t-memo">' + esc(e2.modeLabel || '') + '</td></tr>';
+    }
+    h += '</tbody><tfoot><tr><td>합계</td><td class="r num">' + fmtWon(tt.gross) + '</td><td class="r num">' + fmtWon(tt.deduct) + '</td><td class="r num">' + ((tt.gross > 0) ? ((tt.deduct / tt.gross * 100).toFixed(1) + '%') : '—') + '</td><td class="r num">' + fmtWon(tt.net) + '</td><td></td></tr></tfoot></table>';
+    wrap.innerHTML = h;
+  }
+  renderPayslipPreview();
+}
+
+function renderPayslipPreview() {
+  if (!PAYSLIPS) return;
+  var e = psEmployee_(PS_SEL) || (PAYSLIPS.employees || [])[0];
+  var em = PAYSLIPS.employer || {};
+  var box = document.getElementById('psExport');
+  if (!e || !box) return;
+  var title = document.getElementById('psPreviewTitle');
+  if (title) title.textContent = e.name + ' 지급명세서 미리보기 (' + (PAYSLIPS.payDateText || PAYSLIPS.payDate || '') + ' 지급)';
+
+  var blankRows = '';
+  for (var i = 0; i < 8; i++) {
+    blankRows += '<tr><td class="ps-slash"></td><td></td><td></td><td></td><td></td></tr>';
+  }
+  var html = '' +
+  '<div class="ps-box">' +
+    '<div class="ps-title">지급명세서</div>' +
+    '<div class="ps-toprow">' +
+      '<div class="ps-left">' +
+        '<div class="ps-date">' + esc(PAYSLIPS.payDateText || '') + '</div>' +
+        '<div class="ps-rule"></div>' +
+        '<div class="ps-name">' + esc(e.name) + ' 귀하</div>' +
+        '<div class="ps-rule"></div>' +
+        '<div class="ps-say">아래와 같이 지급합니다.</div>' +
+      '</div>' +
+      '<div class="ps-suplabel">공<br>급<br>자</div>' +
+      '<table class="ps-sup">' +
+        '<colgroup><col style="width:76px"><col><col style="width:52px"><col style="width:28%"></colgroup>' +
+        '<tr><th>등록번호</th><td colspan="3"><b>' + esc(em.regNo || '') + '</b></td></tr>' +
+        '<tr><th>상 호</th><td><b>' + esc(em.name || '') + '</b></td><th>사업주</th><td>' + esc(em.owner || '') + '</td></tr>' +
+        '<tr><th>사업장</th><td><b>' + esc(em.workplace || '') + '</b></td><th>사업주</th><td>' + esc(em.owner || '') + '</td></tr>' +
+        '<tr><th>등록번호</th><td colspan="3"><b>' + esc(em.workplaceRegNo || '') + '</b></td></tr>' +
+        '<tr><th>사업장<br>주 소</th><td colspan="3">' + esc(em.address || '') + '</td></tr>' +
+        '<tr><th>업 태</th><td>' + esc(em.bizType || '') + '</td><th>종 목</th><td>' + esc(em.bizItem || '') + '</td></tr>' +
+      '</table>' +
+    '</div>' +
+    '<div class="ps-payrow">' +
+      '<div class="ps-paylabel">지급액<br><span>[공제액 포함]</span></div>' +
+      '<div class="ps-payamt">' + esc(e.netKor || '') + ' / ' + fmtWon(e.net) + '</div>' +
+    '</div>' +
+    '<table class="ps-detail">' +
+      '<colgroup><col style="width:40px"><col style="width:26%"><col style="width:20%"><col style="width:26%"><col style="width:20%"></colgroup>' +
+      '<tr><th>일자</th><th colspan="2">지급 항목</th><th colspan="2">공제 항목</th></tr>' +
+      '<tr><td class="ps-slash"></td><td>급여</td><td class="ps-num">' + fmtNum(e.gross) + '</td><td>급여</td><td class="ps-num">' + fmtNum(e.deduct) + '</td></tr>' +
+      blankRows +
+      '<tr><td class="ps-slash"></td><td class="ps-total">총계</td><td class="ps-num">' + fmtNum(e.gross) + '</td><td class="ps-total">총계</td><td class="ps-num">' + fmtNum(e.deduct) + '</td></tr>' +
+    '</table>' +
+    '<div class="ps-contact">대표번호 ' + esc(em.phone || '') + ' / e-mail ' + esc(em.email || '') + '</div>' +
+  '</div>' +
+  '<div class="ps-outside">' +
+    '<div class="ps-bank">' + esc(em.bank || '') + '</div>' +
+    '<div class="ps-sign">' + esc(em.ownerSign || '') + '</div>' +
+    '<div class="ps-thanks">' + esc(em.thanks || '') + '</div>' +
+  '</div>';
+  box.innerHTML = html;
+}
+
 /* ============================== 회사별 상세 ============================== */
 function renderDetail() {
   var el = document.getElementById('tab-detail');
@@ -1254,7 +1626,7 @@ function renderDetail() {
   html += '<div class="kpi"><div class="k-l">오늘 실시간 매출</div><div class="k-v num">' + (m.isCurrentMonth ? fmtWon(p.todaySales) : '—') + '</div>' +
     '<div class="k-s">' + (m.isCurrentMonth ? fmtNum(p.todayCount) + '건 (실시간주문 시트)' : '이번 달 조회 시 표시') + '</div></div>';
   html += '<div class="kpi"><div class="k-l">매입비용</div><div class="k-v num">' + fmtWon(p.purchase) + '</div>' +
-    '<div class="k-s">원가율 ' + fmtPct(p.costRatio) + '</div></div>';
+    '<div class="k-s">원가율 ' + fmtPct(p.costRatio) + (DATA.metrics.common && DATA.metrics.common.purchase ? ' · 공통비 제외' : '') + '</div></div>';
   html += '<div class="kpi"><div class="k-l">원가율</div><div class="k-v num">' + fmtPct(p.costRatio) + '</div>' +
     '<div class="k-s">매입비용 ÷ 매출</div></div>';
   html += '<div class="kpi"><div class="k-l">순이익</div><div class="k-v num' + (p.net < 0 ? ' neg' : '') + '">' + fmtWon(p.net) + '</div>' +
@@ -1323,8 +1695,8 @@ function populateSelects() {
   var curP = pPc.value;
   pPc.innerHTML = comps.map(function (c) {
     return '<option value="' + esc(c.pc) + '">' + esc(c.name) + ' (' + esc(c.pc) + ')</option>';
-  }).join('');
-  if (curP && comps.some(function (c) { return c.pc === curP; })) pPc.value = curP;
+  }).join('') + '<option value="' + COMMON_PC + '">공통 (전사 공통비)</option>';
+  if (curP && (comps.some(function (c) { return c.pc === curP; }) || curP === COMMON_PC)) pPc.value = curP;
   else pPc.value = '1번';
 
   var activeItems = getActiveItems();
@@ -1343,7 +1715,7 @@ function populateSelects() {
   var fPc = document.getElementById('fPc');
   fPc.innerHTML = '<option value="">전체 회사</option>' + comps.map(function (c) {
     return '<option value="' + esc(c.pc) + '">' + esc(c.name) + ' (' + esc(c.pc) + ')</option>';
-  }).join('');
+  }).join('') + '<option value="' + COMMON_PC + '">공통 (전사 공통비)</option>';
   fPc.value = FILTER.pc || '';
 
   var fItem = document.getElementById('fItem');
@@ -1392,7 +1764,7 @@ function renderPurchaseList() {
   var html = '<table class="tbl"><thead><tr><th>날짜</th><th>회사</th><th>항목</th><th>거래처</th><th class="r">금액</th><th>메모</th><th class="r">관리</th></tr></thead><tbody>';
   for (var j = 0; j < list.length; j++) {
     var r = list[j];
-    var cname = companyByPc(r.pc) ? companyByPc(r.pc).name : r.pc;
+    var cname = pcLabel_(r.pc);
     html += '<tr>';
     html += '<td class="num" style="white-space:nowrap">' + esc(r.date) + '</td>';
     html += '<td style="white-space:nowrap"><span class="dot" style="background:' + companyColorSafe(r.pc) + ';margin-right:5px"></span>' + esc(cname) + '</td>';
@@ -1460,7 +1832,7 @@ function submitPurchase(ev) {
     memo: document.getElementById('pMemo').value.trim()
   };
   if (!rec.date) return err('날짜를 선택해 주세요.');
-  if (PCS.indexOf(rec.pc) < 0) return err('회사를 선택해 주세요.');
+  if (PCS.indexOf(rec.pc) < 0 && rec.pc !== COMMON_PC) return err('회사를 선택해 주세요.');
   if (!rec.item) return err('항목을 선택해 주세요.');
   if (!(Number(rec.amount) >= 1)) return err('금액은 1원 이상 입력해 주세요.');
 
@@ -1850,8 +2222,8 @@ function populateFixedSelects() {
     var curP = pcSel.value;
     pcSel.innerHTML = comps.map(function (c) {
       return '<option value="' + esc(c.pc) + '">' + esc(c.name) + ' (' + esc(c.pc) + ')</option>';
-    }).join('');
-    if (curP && comps.some(function (c) { return c.pc === curP; })) pcSel.value = curP;
+    }).join('') + '<option value="' + COMMON_PC + '">공통 (전사 공통비)</option>';
+    if (curP && (comps.some(function (c) { return c.pc === curP; }) || curP === COMMON_PC)) pcSel.value = curP;
     else pcSel.value = '1번';
   }
   var itemSel = document.getElementById('fxItem');
@@ -1888,7 +2260,7 @@ function renderAdminFixed() {
     var html = '<table class="tbl"><thead><tr><th>회사</th><th>항목</th><th>거래처</th><th class="r">금액</th><th>메모</th><th class="r">납부일</th><th class="r">관리</th></tr></thead><tbody>';
     for (var i = 0; i < FIXED_TEMPLATES.length; i++) {
       var t = FIXED_TEMPLATES[i];
-      var cname = companyByPc(t.pc) ? companyByPc(t.pc).name : t.pc;
+      var cname = pcLabel_(t.pc);
       html += '<tr>' +
         '<td style="white-space:nowrap"><span class="dot" style="background:' + companyColorSafe(t.pc) + ';margin-right:5px"></span>' + esc(cname) + '</td>' +
         '<td style="white-space:nowrap">' + esc(t.item) + '</td>' +
@@ -1928,7 +2300,7 @@ function submitFixedTemplate(ev) {
     memo: document.getElementById('fxMemo').value.trim(),
     dueDay: document.getElementById('fxDue').value
   };
-  if (PCS.indexOf(rec.pc) < 0) return err('회사를 선택해 주세요.');
+  if (PCS.indexOf(rec.pc) < 0 && rec.pc !== COMMON_PC) return err('회사를 선택해 주세요.');
   if (!rec.item) return err('항목을 선택해 주세요.');
   if (!(Number(rec.amount) >= 1)) return err('금액은 1원 이상 입력해 주세요.');
   var btn = document.getElementById('fxSubmit');
@@ -2110,7 +2482,7 @@ function switchTab(name, skipRender) {
   if (actBtn && actBtn.scrollIntoView) {
     try { actBtn.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
   }
-  var tabs = ['dashboard', 'detail', 'purchase', 'admin', 'live', 'team'];
+  var tabs = ['dashboard', 'detail', 'purchase', 'admin', 'live', 'team', 'payslip'];
   for (var j = 0; j < tabs.length; j++) {
     var sec = document.getElementById('tab-' + tabs[j]);
     if (sec) sec.hidden = (tabs[j] !== name);
@@ -2125,6 +2497,7 @@ function switchTab(name, skipRender) {
     if (name === 'admin') renderAdmin();
     if (name === 'live') renderLive();
     if (name === 'team') renderTeam();
+    if (name === 'payslip' && PAYSLIPS) renderPayslipTab();
   }
   if (skipRender && name === 'admin' && DATA) applyAdminSubVisibility();
   if (DATA && DATA.meta && ACTIVE === 'dashboard') {
@@ -2132,6 +2505,7 @@ function switchTab(name, skipRender) {
   }
   if (DATA && name === 'live') { loadLive(false); startLiveTimer_(); }
   if (DATA && name === 'team') { loadTeam(false); startTeamTimer_(); }
+  if (DATA && name === 'payslip' && !PAYSLIPS) { loadPayslips(false); }
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 
@@ -2371,6 +2745,22 @@ function bindEvents() {
     if (DATA && ACTIVE === 'team') { loadTeam(true); startTeamTimer_(); }
   });
 
+  /* v7: 급여명세서 */
+  document.getElementById('psRefreshBtn').addEventListener('click', function () { loadPayslips(false); });
+  document.getElementById('psPrintBtn').addEventListener('click', function () { try { window.print(); } catch (e) {} });
+  document.getElementById('psChips').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-ps-name]') : null;
+    if (!b) return;
+    PS_SEL = b.getAttribute('data-ps-name');
+    renderPayslipTab();
+  });
+  document.getElementById('psListWrap').addEventListener('click', function (ev) {
+    var r = ev.target.closest ? ev.target.closest('[data-ps-name]') : null;
+    if (!r) return;
+    PS_SEL = r.getAttribute('data-ps-name');
+    renderPayslipTab();
+  });
+
   document.getElementById('modalCancel').addEventListener('click', closeModal);
   document.getElementById('modalOk').addEventListener('click', function () {
     var cb = modalCb;
@@ -2425,6 +2815,7 @@ function detectStartTab_() {
   try {
     var h = String(window.location.hash || '').toLowerCase();
     if (/team/.test(h)) return 'team';
+    if (/payslip|salary/i.test(h)) return 'payslip';
     if (/live/.test(h)) return 'live';
     if (/admin/i.test(h)) return 'admin';
     if (API_MODE) {
@@ -2433,6 +2824,7 @@ function detectStartTab_() {
       if (m === 'admin' || sp.get('admin') === '1') return 'admin';
       if (m === 'live') return 'live';
       if (m === 'team') return 'team';
+      if (m === 'payslip' || m === 'payslips') return 'payslip';
     }
   } catch (e) {}
   return '';
@@ -2552,6 +2944,10 @@ function pcPillsHtml_(pcs) {
 /* ---------- 실시간 주문 ---------- */
 var LIVE_DATE = '';            // '' = 오늘(라이브), 'YYYY-MM-DD' = 과거 날짜 조회
 var LIVE_CAL = { open: false, month: '' };
+var LIVE_CACHE = {};           // v7: 날짜별 getLiveOrders 응답 캐시 (즉시 전환용)
+var LIVE_LOADING = false;      // v7: 날짜 조회 로딩 중
+var LIVE_REQ_SEQ = 0;
+var LIVE_CACHE_MAX = 40;
 var WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
 
 function liveToday_() {
@@ -2607,6 +3003,44 @@ function liveSourceLabel_(src) {
   return '매출 기록 없음';
 }
 
+function liveCachePut_(res) {
+  if (!res || !res.date) return;
+  LIVE_CACHE[res.date] = res;
+  if (res.today && res.date === res.today) LIVE_CACHE[res.today] = res;
+  var keys = Object.keys(LIVE_CACHE);
+  if (keys.length > LIVE_CACHE_MAX) {
+    // 오래된 캐시부터 정리 (오늘·현재 선택 날짜는 유지)
+    for (var i = 0; i < keys.length && Object.keys(LIVE_CACHE).length > LIVE_CACHE_MAX; i++) {
+      if (keys[i] !== res.date && keys[i] !== res.today) delete LIVE_CACHE[keys[i]];
+    }
+  }
+}
+
+function updateLiveLoading_() {
+  var el = document.getElementById('liveLoadingBadge');
+  if (el) el.hidden = !LIVE_LOADING;
+}
+
+/** LIVE.availableDates로 클릭 즉시(0.1초 이내) 보여 줄 임시 응답을 만든다. */
+function livePreviewFromDates_(d) {
+  var t = liveToday_();
+  var ad = (LIVE && LIVE.availableDates) ? LIVE.availableDates[d] : null;
+  var isToday = !!(t && d === t);
+  return {
+    ok: true, date: d, today: t, isToday: isToday, generatedAt: '',
+    summary: {
+      count: ad ? ad.totalOrders : 0,
+      amount: ad ? ad.totalSales : 0,
+      lastAt: '',
+      source: ad ? ad.source : 'none'
+    },
+    platformStats: {}, pcSales: [], orders: [], truncated: false,
+    availableDates: (LIVE && LIVE.availableDates) || {},
+    pcs: (LIVE && LIVE.pcs) || [],
+    _preview: true, _hasEntry: !!ad
+  };
+}
+
 function loadLive(silent) {
   if (!TOKEN) return;
   if (LIVE_BUSY) { LIVE_QUEUED = true; return; }
@@ -2614,24 +3048,33 @@ function loadLive(silent) {
   LIVE_QUEUED = false;
   var reqDate = LIVE_DATE;
   var st = document.getElementById('liveStatus');
+  LIVE_LOADING = true;
+  updateLiveLoading_();
   if (!silent && !LIVE && st) st.textContent = '불러오는 중…';
   apiCall('getLiveOrders', [reqDate ? { date: reqDate } : ''])
     .then(function (res) {
       LIVE_BUSY = false;
-      if (reqDate !== LIVE_DATE) { loadLive(true); return; } // 날짜가 바뀌어 버린 응답
-      if (!res || !res.ok) {
-        if (res && res.code === 'AUTH') { authExpired_(); return; }
-        if (st) st.textContent = '불러오기 실패: ' + ((res && res.message) || '서버 오류');
-        if (LIVE_QUEUED) { LIVE_QUEUED = false; loadLive(true); }
-        return;
+      if (res && res.ok) liveCachePut_(res);
+      if (reqDate === LIVE_DATE) {
+        LIVE_LOADING = false;
+        updateLiveLoading_();
+        if (!res || !res.ok) {
+          if (res && res.code === 'AUTH') { authExpired_(); return; }
+          if (st) st.textContent = '불러오기 실패: ' + ((res && res.message) || '서버 오류');
+        } else {
+          LIVE = res;
+          if (ACTIVE === 'live') renderLive();
+        }
       }
-      LIVE = res;
-      if (ACTIVE === 'live') renderLive();
       if (LIVE_QUEUED) { LIVE_QUEUED = false; loadLive(true); }
     })
     .catch(function (err) {
       LIVE_BUSY = false;
-      if (st) st.textContent = '서버 오류: ' + (err && err.message ? err.message : err);
+      if (reqDate === LIVE_DATE) {
+        LIVE_LOADING = false;
+        updateLiveLoading_();
+        if (st) st.textContent = '서버 오류: ' + (err && err.message ? err.message : err);
+      }
       if (LIVE_QUEUED) { LIVE_QUEUED = false; loadLive(true); }
     });
 }
@@ -2731,8 +3174,17 @@ function selectLiveDate(d) {
   stopLiveTimer_();
   renderLiveDateBar_();
   renderLiveCal_();
-  var st = document.getElementById('liveStatus');
-  if (st) st.textContent = '불러오는 중…';
+
+  // v7: 클릭 즉시 전환 — 캐시가 있으면 캐시 화면, 없으면 availableDates 요약으로 먼저 그린 뒤 응답으로 갱신
+  var cached = LIVE_CACHE[d] || null;
+  LIVE_LOADING = true;
+  if (cached) {
+    LIVE = cached;
+  } else {
+    LIVE = livePreviewFromDates_(d);
+  }
+  updateLiveLoading_();
+  if (ACTIVE === 'live') renderLive();
   loadLive(false);
   if (!isLivePast_()) startLiveTimer_();
 }
@@ -2770,6 +3222,7 @@ function renderLive() {
   var pastNote = document.getElementById('livePastNote');
   var filterRow = document.getElementById('liveFiltersRow');
   var pcsales = LIVE.pcSales || [];
+  var prevLoading = !!LIVE._preview;
 
   if (!past) {
     html += '<div class="kpi"><div class="k-l">오늘 주문 건수</div><div class="k-v num">' + fmtNum(sm.count) + '건</div><div class="k-s">' + esc(LIVE.date || '') + ' 기준</div></div>';
@@ -2780,9 +3233,13 @@ function renderLive() {
     if (filterRow) filterRow.hidden = false;
     if (pcsBox) { pcsBox.hidden = false; pcsBox.innerHTML = pcPillsHtml_(LIVE.pcs); }
   } else {
-    html += '<div class="kpi"><div class="k-l">주문 건수</div><div class="k-v num">' + fmtNum(sm.count) + '건</div><div class="k-s">' + esc(LIVE.date + ' (' + weekdayKo_(LIVE.date) + ')') + ' · ' + esc(liveSourceLabel_(sm.source)) + '</div></div>';
-    html += '<div class="kpi"><div class="k-l">총 매출</div><div class="k-v num">' + fmtWon(sm.amount) + '</div><div class="k-s">' + esc(platTxt || '매출 없음') + '</div></div>';
-    html += '<div class="kpi"><div class="k-l">마지막 주문 시각</div><div class="k-v num">' + esc(lastTime) + '</div><div class="k-s">' + (sm.lastAt ? '그날 최신 주문 기준' : (sm.count ? '상세 행 없음 · 마감 합계만 보관' : '그날 주문 없음')) + '</div></div>';
+    var hasPrev = prevLoading && !!LIVE._hasEntry;
+    var cntVal = (prevLoading && !hasPrev) ? '…' : (fmtNum(sm.count) + '건');
+    var amtVal = (prevLoading && !hasPrev) ? '…' : fmtWon(sm.amount);
+    var srcTxt = prevLoading ? '불러오는 중…' : liveSourceLabel_(sm.source);
+    html += '<div class="kpi"><div class="k-l">주문 건수</div><div class="k-v num">' + cntVal + '</div><div class="k-s">' + esc(LIVE.date + ' (' + weekdayKo_(LIVE.date) + ')') + ' · ' + esc(srcTxt) + '</div></div>';
+    html += '<div class="kpi"><div class="k-l">총 매출</div><div class="k-v num">' + amtVal + '</div><div class="k-s">' + esc(prevLoading ? (hasPrev ? '날짜별 매출 요약 반영 · 상세 불러오는 중' : '날짜별 매출 집계 불러오는 중') : (platTxt || '매출 없음')) + '</div></div>';
+    html += '<div class="kpi"><div class="k-l">마지막 주문 시각</div><div class="k-v num">' + (prevLoading ? '…' : esc(lastTime)) + '</div><div class="k-s">' + (prevLoading ? '불러오는 중…' : (sm.lastAt ? '그날 최신 주문 기준' : (sm.count ? '상세 행 없음 · 마감 합계만 보관' : '그날 주문 없음'))) + '</div></div>';
 
     // 플랫폼별 매출 카드
     var ps = LIVE.platformStats || {};
@@ -2796,7 +3253,7 @@ function renderLive() {
     }
     if (ps['기타'] && (ps['기타'].count || ps['기타'].amount)) stats.push({ name: '기타', count: ps['기타'].count || 0, amount: ps['기타'].amount || 0 });
     if (platCard) {
-      platCard.hidden = false;
+      platCard.hidden = prevLoading;
       var ph = '<h3>플랫폼별 매출 <span class="sub">' + esc(LIVE.date) + ' 마감 기준</span></h3><div class="live-plat-list">';
       for (var k = 0; k < stats.length; k++) {
         var stt = stats[k];
@@ -2808,7 +3265,7 @@ function renderLive() {
           '<span class="lp-amt num">' + fmtWon(stt.amount) + '</span></div>';
       }
       ph += '</div><div class="live-plat-total"><span>합계 <b class="num">' + fmtNum(sm.count) + '건</b></span><span><b class="num">' + fmtWon(sm.amount) + '</b></span></div>';
-      platCard.innerHTML = ph;
+      if (!prevLoading) platCard.innerHTML = ph;
     }
 
     // PC 1~4번별 그날 매출(PC별일별매출) — 온라인 상태 배지 대신 날짜 확정 매출
@@ -2836,6 +3293,10 @@ function renderLive() {
     }
 
     if (pastNote) {
+      if (prevLoading) {
+        pastNote.hidden = true;
+        pastNote.textContent = '';
+      } else {
       var hasOrders = (LIVE.orders || []).length > 0;
       if (!hasOrders && sm.count > 0) {
         pastNote.hidden = false;
@@ -2847,6 +3308,7 @@ function renderLive() {
         pastNote.textContent = '이 날은 PC별일별매출 기록이 없어 PC별 카드 없이 일별매출 마감 합계 기준으로 표시합니다.';
       } else {
         pastNote.hidden = true;
+      }
       }
     }
     if (filterRow) filterRow.hidden = !(LIVE.orders || []).length;
@@ -2879,6 +3341,12 @@ function filteredLiveOrders_() {
 function renderLiveList() {
   var box = document.getElementById('liveList');
   if (!box) return;
+  if (LIVE && LIVE._preview) {
+    var stp = document.getElementById('liveStatus');
+    if (stp) stp.textContent = '⏳ 불러오는 중… · ' + (LIVE.date || '') + ' (' + weekdayKo_(LIVE.date) + ')';
+    box.innerHTML = '<div class="empty">불러오는 중…</div>';
+    return;
+  }
   var all = (LIVE && LIVE.orders) ? LIVE.orders : [];
   var list = filteredLiveOrders_();
   var sum = 0;
@@ -3167,9 +3635,9 @@ function populateStaticItemSelect() {
   var fItem = document.getElementById('fItem');
   if (fItem) fItem.innerHTML = '<option value="">전체 항목</option>' + PURCHASE_ITEMS.map(function (it) { return '<option value="' + esc(it) + '">' + esc(it) + '</option>'; }).join('');
   var pPc = document.getElementById('pPc');
-  if (pPc) pPc.innerHTML = PCS.map(function (pc) { return '<option value="' + pc + '">' + pc + ' 회사</option>'; }).join('');
+  if (pPc) pPc.innerHTML = PCS.map(function (pc) { return '<option value="' + pc + '">' + pc + ' 회사</option>'; }).join('') + '<option value="' + COMMON_PC + '">공통 (전사 공통비)</option>';
   var fPc = document.getElementById('fPc');
-  if (fPc) fPc.innerHTML = '<option value="">전체 회사</option>' + PCS.map(function (pc) { return '<option value="' + pc + '">' + pc + '</option>'; }).join('');
+  if (fPc) fPc.innerHTML = '<option value="">전체 회사</option>' + PCS.map(function (pc) { return '<option value="' + pc + '">' + pc + '</option>'; }).join('') + '<option value="' + COMMON_PC + '">공통 (전사 공통비)</option>';
   /* v5: 실시간 주문 필터 · 원본 화면 링크 */
   var lp = document.getElementById('livePc');
   if (lp) lp.innerHTML = '<option value="">전체 PC</option>' + PCS.map(function (pc) { return '<option value="' + pc + '">' + pc + '</option>'; }).join('');
