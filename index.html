@@ -2344,7 +2344,7 @@ function bindEvents() {
     var tg = ev.target;
     if (tg && tg.closest && (tg.closest('#liveCalPop') || tg.closest('#liveDateBtn'))) return;
     LIVE_CAL.open = false; renderLiveDateBar_(); renderLiveCal_();
-  });
+  }, true);
 
   /* v5: 소통방 */
   document.getElementById('teamRefreshBtn').addEventListener('click', function () { loadTeam(false); });
