@@ -3304,7 +3304,7 @@ function renderBom() {
   // ③ auto order drafts
   h += '<div class="card ana-card" id="bomOrdersCard">';
   h += '<div class="ana-head"><div><h3>③ 유통사업자 → 1·2·3·4번 회사 자동 발주서 초안 <span class="sub">소진량 + 안전재고(일평균×' + BOM_SAFE_DAYS + '일) → 발주 수량</span></h3></div><span class="badge plan">초안 · 단가 입력 필요</span></div>';
-  h += '<div class="bom-note" style="margin-bottom:8px">단가는 대표님이 입력하면 저장되고 <b>예상 납품액</b>이 자동 계산됩니다(초기 0원 = 단가 미정, 지어내지 않음). 현재고(시트1 스냅샷 ' + esc(BOM.stockSnapshotAt || '') + ')는 전사 공용이라 발주 계산에는 넣지 않고 참고만 표시합니다.</div>';
+  h += '<div class="bom-note" style="margin-bottom:8px">단가는 대표님이 입력하면 저장되고 <b>예상 납품액</b>이 자동 계산됩니다(초기 0원 = 단가 미정, 지어내지 않음). 현재고는 시트1 재고(전사 공용)라 발주 계산에는 넣지 않고 <b>참고</b> 열로만 표시합니다.</div>';
   h += '<div id="bomOrders"></div></div>';
 
   // ④ ideas
@@ -3478,7 +3478,7 @@ function renderBomOrders_(cons) {
       html += '<div class="empty small">이 기간 주문 소진이 없습니다.</div></div>';
       continue;
     }
-    html += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:640px"><thead><tr><th>원재료</th><th class="r">소진량</th><th class="r">안전재고</th><th class="r">발주 수량</th><th class="r">단가(원/단위)</th><th class="r">예상 납품액</th></tr></thead><tbody>';
+    html += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:760px"><thead><tr><th>원재료</th><th class="r">소진량</th><th class="r">안전재고</th><th class="r">발주 수량</th><th class="r">현재고(참고)</th><th class="r">단가(원/단위)</th><th class="r">예상 납품액</th></tr></thead><tbody>';
     for (var i = 0; i < ids.length; i++) {
       var id = ids[i];
       var ing = BOM_ING_MAP[id] || { id: id, name: id, unit: '개', verified: false };
@@ -3498,10 +3498,11 @@ function renderBomOrders_(cons) {
         '<td class="r num">' + bomQtyFmt_(qty) + ' ' + esc(ing.unit) + '</td>' +
         '<td class="r num">' + bomQtyFmt_(Math.round(safety * 100) / 100) + ' ' + esc(ing.unit) + '</td>' +
         '<td class="r num t-amt">' + bomQtyFmt_(orderQty) + ' ' + esc(ou.label) + '</td>' +
+        '<td class="r num sub">' + (ing.current != null ? esc(String(ing.current)) + esc(ing.stockUnit || '') + ' / 적정 ' + esc(String(ing.proper != null ? ing.proper : '—')) + esc(ing.stockUnit || '') : '—') + '</td>' +
         '<td class="r"><input type="number" class="bom-input num" data-price-ing="' + esc(id) + '" min="0" step="100" value="' + (price || '') + '" placeholder="0"></td>' +
         '<td class="r num">' + (price ? fmtWon(amount) : '<span class="sub">단가 입력</span>') + '</td></tr>';
     }
-    html += '</tbody><tfoot><tr><td colspan="4">예상 납품액 합계</td><td class="r sub">' + (missingPrice ? '단가 미입력 ' + missingPrice + '종' : '단가 입력 완료') + '</td><td class="r num">' + (cTotal ? fmtWon(cTotal) : '—') + '</td></tr></tfoot></table></div></div>';
+    html += '</tbody><tfoot><tr><td colspan="5">예상 납품액 합계</td><td class="r sub">' + (missingPrice ? '단가 미입력 ' + missingPrice + '종' : '단가 입력 완료') + '</td><td class="r num">' + (cTotal ? fmtWon(cTotal) : '—') + '</td></tr></tfoot></table></div></div>';
   }
   box.innerHTML = html;
 }
