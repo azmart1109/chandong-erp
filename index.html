@@ -332,6 +332,59 @@ button,input,select{font-family:inherit; font-size:14px}
 .team-empty{text-align:center; color:var(--muted); font-size:12.5px; padding:22px 10px}
 .team-filters{flex-wrap:wrap; margin:0 0 8px}
 
+/* live calendar (v6) */
+.date-bar{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 2px 10px}
+.date-btn{display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--line); background:#fff; border-radius:10px; padding:6px 12px; font-size:13px; font-weight:800; color:var(--navy); cursor:pointer; white-space:nowrap}
+.date-btn[aria-expanded="true"]{border-color:var(--navy); box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.date-caret{font-size:10px; color:var(--muted)}
+.go-today{background:var(--navy); color:#fff}
+.past-badge{display:inline-flex; align-items:center; font-size:11.5px; font-weight:800; color:#92400E; background:#FEF3C7; border:1px solid #FDE68A; border-radius:999px; padding:4px 10px; white-space:nowrap}
+.date-pop{margin:0 0 10px; padding:12px}
+.cal-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.cal-head b{font-size:14px; letter-spacing:-.01em}
+.cal-nav{border:1px solid var(--line); background:#fff; border-radius:9px; width:34px; height:32px; font-size:16px; font-weight:800; color:#334155; cursor:pointer; line-height:1; padding:0}
+.cal-nav:disabled{opacity:.35; cursor:default}
+.cal-week,.cal-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px}
+.cal-week{margin-bottom:4px}
+.cal-week span{text-align:center; font-size:10.5px; font-weight:700; color:var(--muted); padding:2px 0}
+.cal-week span.sun{color:#DC2626}.cal-week span.sat{color:#2563EB}
+.cal-day{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:46px; border:1px solid var(--line2); background:#fff; border-radius:9px; padding:4px 2px; cursor:pointer; min-width:0; font-family:inherit}
+.cal-day .cd-num{font-size:12px; font-weight:800; color:#1E293B; line-height:1}
+.cal-day .cd-amt{font-size:10px; font-weight:800; color:var(--navy); white-space:nowrap; line-height:1; letter-spacing:-.02em}
+.cal-day.has-data{background:#F8FAFC}
+.cal-day.summary-only .cd-amt{color:#94A3B8; font-weight:700}
+.cal-day.has-detail{background:#EFF6FF; border-color:#BFDBFE}
+.cal-day.is-today{border-color:#10B981; box-shadow:inset 0 0 0 1px #10B981}
+.cal-day.is-today .cd-num{color:#047857}
+.cal-day.is-sel{background:var(--navy); border-color:var(--navy)}
+.cal-day.is-sel .cd-num,.cal-day.is-sel .cd-amt{color:#fff}
+.cal-day.is-future{opacity:.3; cursor:default; background:#fff}
+.cal-day.cal-blank{border:0; background:transparent; cursor:default; pointer-events:none}
+.cal-legend{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; font-size:10.5px; color:var(--muted)}
+.cal-legend i{display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:4px; vertical-align:-1px; border:1px solid var(--line)}
+.cal-legend i.lg-detail{background:#EFF6FF; border-color:#BFDBFE}
+.cal-legend i.lg-sum{background:#F8FAFC; border-color:#CBD5E1}
+.live-plat-card{margin:0 0 10px; padding:12px 14px}
+.live-plat-card h3{font-size:13px; margin:0 0 8px}
+.live-plat-list{display:flex; flex-direction:column; gap:6px}
+.lp-row{display:grid; grid-template-columns:12px 62px 1fr auto; align-items:center; gap:8px; font-size:12.5px}
+.lp-row .lp-dot{width:9px; height:9px; border-radius:50%}
+.lp-row .lp-name{font-weight:800; color:#334155; white-space:nowrap}
+.lp-row .lp-cnt{font-size:11.5px; color:var(--muted); font-weight:600}
+.lp-row .lp-amt{font-weight:800; text-align:right; white-space:nowrap}
+.live-plat-total{display:flex; justify-content:space-between; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line2); font-size:12px; color:var(--muted); font-weight:700}
+.live-plat-total b{color:var(--text)}
+.pc-sale{background:#fff; border:1px solid var(--line); border-radius:11px; padding:8px 10px; font-size:12px; min-width:0; box-shadow:0 1px 2px rgba(15,23,42,.04); display:flex; flex-direction:column; gap:3px}
+.pc-sale .pcs-top{display:flex; align-items:center; justify-content:space-between; gap:6px}
+.pc-sale .pcs-amt{font-weight:800; font-size:12.5px; white-space:nowrap}
+.pc-sale .pcs-sub{font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.past-note{font-size:12px; font-weight:600; color:#92400E; background:#FFFBEB; border:1px solid #FDE68A; border-radius:9px; padding:8px 10px; margin-bottom:10px}
+@media (max-width: 640px){
+  .cal-day{min-height:42px}
+  .cal-day .cd-amt{font-size:9.5px}
+  .date-btn{font-size:12.5px; padding:6px 10px}
+}
+
 /* responsive */
 @media (max-width: 980px){
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -409,16 +462,26 @@ button,input,select{font-family:inherit; font-size:14px}
     <!-- 실시간 주문 (v5, 읽기 전용) -->
     <section id="tab-live" class="tab-view" hidden>
       <div class="section-head">
-        <div><h2>실시간 주문</h2><div class="sub">오늘 실시간주문 시트 기준 · 읽기 전용 (주문수집 서버·매장 PC는 건드리지 않습니다)</div></div>
+        <div><h2>실시간 주문</h2><div class="sub" id="liveSub">오늘 실시간주문 시트 기준 · 읽기 전용 (주문수집 서버·매장 PC는 건드리지 않습니다)</div></div>
         <div class="head-tools">
           <label class="mini auto-toggle"><input type="checkbox" id="liveAuto" checked> 자동 갱신 <span class="sub">10초</span></label>
           <button type="button" class="btn sec sm" id="liveRefreshBtn">새로고침</button>
         </div>
       </div>
+      <div class="date-bar" id="liveDateBar">
+        <button type="button" class="btn sec sm" id="livePrevDay">◀ 이전</button>
+        <button type="button" class="date-btn" id="liveDateBtn" aria-haspopup="true" aria-expanded="false"><span id="liveDateLabel">📅 —</span><span class="date-caret">▾</span></button>
+        <button type="button" class="btn sec sm" id="liveNextDay">다음 ▶</button>
+        <button type="button" class="btn sm go-today" id="liveTodayBtn" hidden>오늘</button>
+        <span class="past-badge" id="livePastBadge" hidden>과거 날짜 조회 중 · 자동 갱신 정지</span>
+      </div>
+      <div class="date-pop card" id="liveCalPop" hidden></div>
       <div class="kpi-grid kpi-grid-3" id="liveSummary"></div>
+      <div class="card live-plat-card" id="livePlatCard" hidden></div>
       <div class="pc-bar" id="livePcs"></div>
+      <div class="past-note" id="livePastNote" hidden></div>
       <div class="card">
-        <div class="filters live-filters">
+        <div class="filters live-filters" id="liveFiltersRow">
           <label class="fld fld-inline"><span>PC</span><select id="livePc"><option value="">전체 PC</option></select></label>
           <label class="fld fld-inline"><span>플랫폼</span><select id="livePlatform"><option value="">전체 플랫폼</option></select></label>
           <label class="fld fld-inline live-search"><span>검색</span><input type="search" id="liveSearch" placeholder="주문번호 · 매장명 · 메뉴" maxlength="40"></label>
@@ -2262,6 +2325,26 @@ function bindEvents() {
   document.getElementById('livePlatform').addEventListener('change', function () { LIVE_FILTER.platform = this.value || ''; renderLiveList(); });
   document.getElementById('liveSearch').addEventListener('input', function () { LIVE_FILTER.q = this.value || ''; renderLiveList(); });
   document.getElementById('liveList').addEventListener('click', onLiveListClick_);
+  /* v6: 실시간 주문 날짜 달력 */
+  document.getElementById('liveDateBtn').addEventListener('click', toggleLiveCal_);
+  document.getElementById('livePrevDay').addEventListener('click', function () {
+    selectLiveDate(addDaysYmd_(liveSelDate_(), -1));
+  });
+  document.getElementById('liveNextDay').addEventListener('click', function () {
+    var cur = liveSelDate_();
+    var t = liveToday_();
+    var nx = addDaysYmd_(cur, 1);
+    if (t && nx > t) return;
+    selectLiveDate(nx);
+  });
+  document.getElementById('liveTodayBtn').addEventListener('click', function () { selectLiveDate(liveToday_()); });
+  document.getElementById('liveCalPop').addEventListener('click', onLiveCalClick_);
+  document.addEventListener('click', function (ev) {
+    if (!LIVE_CAL.open) return;
+    var tg = ev.target;
+    if (tg && tg.closest && (tg.closest('#liveCalPop') || tg.closest('#liveDateBtn'))) return;
+    LIVE_CAL.open = false; renderLiveDateBar_(); renderLiveCal_();
+  });
 
   /* v5: 소통방 */
   document.getElementById('teamRefreshBtn').addEventListener('click', function () { loadTeam(false); });
@@ -2396,6 +2479,7 @@ var LIVE_OPEN = {};
 var LIVE_TIMER = null;
 var LIVE_AUTO = true;
 var LIVE_BUSY = false;
+var LIVE_QUEUED = false;
 
 var TEAM = null;
 var TEAM_FILTER = 'all';
@@ -2466,40 +2550,308 @@ function pcPillsHtml_(pcs) {
 }
 
 /* ---------- 실시간 주문 ---------- */
+var LIVE_DATE = '';            // '' = 오늘(라이브), 'YYYY-MM-DD' = 과거 날짜 조회
+var LIVE_CAL = { open: false, month: '' };
+var WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+function liveToday_() {
+  if (LIVE && LIVE.today) return LIVE.today;
+  if (DATA && DATA.meta && DATA.meta.today) return DATA.meta.today;
+  return '';
+}
+function isLivePast_() {
+  var t = liveToday_();
+  return !!LIVE_DATE && (!t || LIVE_DATE !== t);
+}
+function liveSelDate_() {
+  return LIVE_DATE || (LIVE && LIVE.date) || liveToday_();
+}
+function parseYmd_(ds) {
+  var p = String(ds || '').split('-');
+  if (p.length !== 3) return null;
+  var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+  if (!y || !m || !d) return null;
+  return new Date(Date.UTC(y, m - 1, d));
+}
+function ymdOfUtc_(dt) {
+  return dt.getUTCFullYear() + '-' + padNum2_(dt.getUTCMonth() + 1) + '-' + padNum2_(dt.getUTCDate());
+}
+function addDaysYmd_(ds, n) {
+  var t = parseYmd_(ds);
+  if (!t) return ds;
+  t.setUTCDate(t.getUTCDate() + n);
+  return ymdOfUtc_(t);
+}
+function weekdayKo_(ds) {
+  var t = parseYmd_(ds);
+  return t ? WEEKDAYS_KO[t.getUTCDay()] : '';
+}
+function dateLabel_(ds) {
+  return ds ? ('📅 ' + ds + ' (' + weekdayKo_(ds) + ')') : '📅 날짜 선택';
+}
+function compactWon_(n) {
+  n = Math.round(Number(n) || 0);
+  if (n <= 0) return '';
+  if (n >= 100000000) {
+    var eok = Math.round(n / 10000000) / 10;
+    return String(eok).replace(/\.0$/, '') + '억';
+  }
+  if (n >= 10000) return Math.round(n / 10000).toLocaleString('ko-KR') + '만';
+  return n.toLocaleString('ko-KR');
+}
+function liveSourceLabel_(src) {
+  if (src === 'live') return '실시간주문 실시간 기준';
+  if (src === 'daily') return '일별매출 마감 기준';
+  if (src === 'pcDaily') return 'PC별일별매출 마감 기준';
+  if (src === 'detail') return '실시간주문 상세 집계';
+  return '매출 기록 없음';
+}
+
 function loadLive(silent) {
-  if (!TOKEN || LIVE_BUSY) return;
+  if (!TOKEN) return;
+  if (LIVE_BUSY) { LIVE_QUEUED = true; return; }
   LIVE_BUSY = true;
+  LIVE_QUEUED = false;
+  var reqDate = LIVE_DATE;
   var st = document.getElementById('liveStatus');
   if (!silent && !LIVE && st) st.textContent = '불러오는 중…';
-  apiCall('getLiveOrders', [''])
+  apiCall('getLiveOrders', [reqDate ? { date: reqDate } : ''])
     .then(function (res) {
       LIVE_BUSY = false;
+      if (reqDate !== LIVE_DATE) { loadLive(true); return; } // 날짜가 바뀌어 버린 응답
       if (!res || !res.ok) {
         if (res && res.code === 'AUTH') { authExpired_(); return; }
         if (st) st.textContent = '불러오기 실패: ' + ((res && res.message) || '서버 오류');
+        if (LIVE_QUEUED) { LIVE_QUEUED = false; loadLive(true); }
         return;
       }
       LIVE = res;
       if (ACTIVE === 'live') renderLive();
+      if (LIVE_QUEUED) { LIVE_QUEUED = false; loadLive(true); }
     })
     .catch(function (err) {
       LIVE_BUSY = false;
       if (st) st.textContent = '서버 오류: ' + (err && err.message ? err.message : err);
+      if (LIVE_QUEUED) { LIVE_QUEUED = false; loadLive(true); }
     });
+}
+
+function renderLiveDateBar_() {
+  var t = liveToday_();
+  var d = LIVE_DATE || (LIVE && LIVE.date) || t;
+  var past = isLivePast_();
+  var lbl = document.getElementById('liveDateLabel');
+  if (lbl) lbl.textContent = dateLabel_(d);
+  var btn = document.getElementById('liveDateBtn');
+  if (btn) btn.setAttribute('aria-expanded', LIVE_CAL.open ? 'true' : 'false');
+  var next = document.getElementById('liveNextDay');
+  if (next) next.disabled = !!(t && d && d >= t);
+  var tb = document.getElementById('liveTodayBtn');
+  if (tb) tb.hidden = !past;
+  var badge = document.getElementById('livePastBadge');
+  if (badge) badge.hidden = !past;
+  var auto = document.getElementById('liveAuto');
+  if (auto) auto.disabled = past;
+  var sub = document.getElementById('liveSub');
+  if (sub) {
+    sub.textContent = past
+      ? '과거 날짜 조회 · 읽기 전용 (실시간주문 · 일별매출 · PC별일별매출 시트 기준)'
+      : '오늘 실시간주문 시트 기준 · 읽기 전용 (주문수집 서버·매장 PC는 건드리지 않습니다)';
+  }
+}
+
+function renderLiveCal_() {
+  var pop = document.getElementById('liveCalPop');
+  if (!pop) return;
+  pop.hidden = !LIVE_CAL.open;
+  if (!LIVE_CAL.open) return;
+  var t = liveToday_();
+  var sel = liveSelDate_() || t;
+  if (!LIVE_CAL.month) LIVE_CAL.month = String(sel || t).slice(0, 7);
+  var month = LIVE_CAL.month;
+  var y = Number(month.slice(0, 4)), m = Number(month.slice(5, 7));
+  var dates = (LIVE && LIVE.availableDates) ? LIVE.availableDates : {};
+  var first = new Date(Date.UTC(y, m - 1, 1));
+  var startDow = first.getUTCDay();
+  var days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  var canNext = !!(t && month < t.slice(0, 7));
+
+  var html = '';
+  html += '<div class="cal-head">' +
+    '<button type="button" class="cal-nav" data-cal="prev" aria-label="이전 달">‹</button>' +
+    '<b class="num">' + y + '년 ' + m + '월</b>' +
+    '<button type="button" class="cal-nav" data-cal="next" aria-label="다음 달"' + (canNext ? '' : ' disabled') + '>›</button>' +
+    '</div>';
+  html += '<div class="cal-week">';
+  for (var w = 0; w < 7; w++) html += '<span class="' + (w === 0 ? 'sun' : (w === 6 ? 'sat' : '')) + '">' + WEEKDAYS_KO[w] + '</span>';
+  html += '</div><div class="cal-grid">';
+  for (var b = 0; b < startDow; b++) html += '<span class="cal-day cal-blank"></span>';
+  for (var d = 1; d <= days; d++) {
+    var ds = month + '-' + padNum2_(d);
+    var info = dates[ds] || null;
+    var future = !!(t && ds > t);
+    var cls = 'cal-day';
+    if (info) cls += ' has-data' + (info.hasDetails ? ' has-detail' : ' summary-only');
+    if (t && ds === t) cls += ' is-today';
+    if (ds === sel) cls += ' is-sel';
+    if (future) cls += ' is-future';
+    var amt = (info && info.totalSales) ? compactWon_(info.totalSales) : '';
+    var tip = ds + (info ? (' · ' + fmtNum(info.totalOrders) + '건 · ' + fmtWon(info.totalSales) + (info.hasDetails ? ' · 상세 내역 있음' : ' · 마감 합계만')) : ' · 매출 없음');
+    html += '<button type="button" class="' + cls + '" data-date="' + ds + '"' + (future ? ' disabled' : '') + ' title="' + esc(tip) + '">' +
+      '<span class="cd-num">' + d + '</span>' +
+      (amt ? '<span class="cd-amt">' + esc(amt) + '</span>' : '') +
+      '</button>';
+  }
+  html += '</div>';
+  html += '<div class="cal-legend"><span><i class="lg-detail"></i>상세 주문 있음</span><span><i class="lg-sum"></i>마감 합계만</span>' +
+    (t ? '<span class="num">오늘 ' + esc(t) + '</span>' : '') + '</div>';
+  pop.innerHTML = html;
+}
+
+function toggleLiveCal_() {
+  LIVE_CAL.open = !LIVE_CAL.open;
+  if (LIVE_CAL.open) LIVE_CAL.month = String(liveSelDate_() || liveToday_()).slice(0, 7);
+  renderLiveDateBar_();
+  renderLiveCal_();
+}
+
+function selectLiveDate(d) {
+  if (!d) return;
+  var t = liveToday_();
+  if (t && d > t) return; // 미래 날짜 비활성화
+  var next = (t && d === t) ? '' : d;
+  LIVE_DATE = next;
+  LIVE_CAL.open = false;
+  LIVE_FILTER = { pc: '', platform: '', q: '' };
+  var el;
+  el = document.getElementById('livePc'); if (el) el.value = '';
+  el = document.getElementById('livePlatform'); if (el) el.value = '';
+  el = document.getElementById('liveSearch'); if (el) el.value = '';
+  LIVE_OPEN = {};
+  stopLiveTimer_();
+  renderLiveDateBar_();
+  renderLiveCal_();
+  var st = document.getElementById('liveStatus');
+  if (st) st.textContent = '불러오는 중…';
+  loadLive(false);
+  if (!isLivePast_()) startLiveTimer_();
+}
+
+function onLiveCalClick_(ev) {
+  var nav = ev.target.closest ? ev.target.closest('[data-cal]') : null;
+  if (nav) {
+    var cur = LIVE_CAL.month || String(liveSelDate_() || liveToday_()).slice(0, 7);
+    var y = Number(cur.slice(0, 4)), m = Number(cur.slice(5, 7));
+    var ny = y, nm = m + (nav.getAttribute('data-cal') === 'next' ? 1 : -1);
+    if (nm < 1) { nm = 12; ny--; } else if (nm > 12) { nm = 1; ny++; }
+    var t = liveToday_();
+    var nmStr = ny + '-' + padNum2_(nm);
+    if (t && nmStr > t.slice(0, 7)) return;
+    LIVE_CAL.month = nmStr;
+    renderLiveCal_();
+    return;
+  }
+  var day = ev.target.closest ? ev.target.closest('[data-date]') : null;
+  if (!day || day.disabled) return;
+  selectLiveDate(day.getAttribute('data-date'));
 }
 
 function renderLive() {
   if (!LIVE) return;
+  renderLiveDateBar_();
+  var past = (LIVE.isToday === false) || (!!(LIVE.date && LIVE.today && LIVE.date !== LIVE.today));
   var sm = LIVE.summary || { count: 0, amount: 0, lastAt: '' };
   var byPlat = LIVE.byPlatform || {};
   var platTxt = PLATFORMS.filter(function (pl) { return byPlat[pl]; }).map(function (pl) { return pl + ' ' + byPlat[pl]; }).join(' · ');
   var lastTime = sm.lastAt ? String(sm.lastAt).slice(11) : '—';
   var html = '';
-  html += '<div class="kpi"><div class="k-l">오늘 주문 건수</div><div class="k-v num">' + fmtNum(sm.count) + '건</div><div class="k-s">' + esc(LIVE.date || '') + ' 기준</div></div>';
-  html += '<div class="kpi"><div class="k-l">오늘 매출</div><div class="k-v num">' + fmtWon(sm.amount) + '</div><div class="k-s">' + esc(platTxt || '주문 없음') + '</div></div>';
-  html += '<div class="kpi"><div class="k-l">마지막 주문 시각</div><div class="k-v num">' + esc(lastTime) + '</div><div class="k-s">' + (sm.count ? '오늘 최신 주문 기준' : '오늘 접수된 주문 없음') + '</div></div>';
+  var platCard = document.getElementById('livePlatCard');
+  var pcsBox = document.getElementById('livePcs');
+  var pastNote = document.getElementById('livePastNote');
+  var filterRow = document.getElementById('liveFiltersRow');
+  var pcsales = LIVE.pcSales || [];
+
+  if (!past) {
+    html += '<div class="kpi"><div class="k-l">오늘 주문 건수</div><div class="k-v num">' + fmtNum(sm.count) + '건</div><div class="k-s">' + esc(LIVE.date || '') + ' 기준</div></div>';
+    html += '<div class="kpi"><div class="k-l">오늘 매출</div><div class="k-v num">' + fmtWon(sm.amount) + '</div><div class="k-s">' + esc(platTxt || '주문 없음') + '</div></div>';
+    html += '<div class="kpi"><div class="k-l">마지막 주문 시각</div><div class="k-v num">' + esc(lastTime) + '</div><div class="k-s">' + (sm.count ? '오늘 최신 주문 기준' : '오늘 접수된 주문 없음') + '</div></div>';
+    if (platCard) platCard.hidden = true;
+    if (pastNote) pastNote.hidden = true;
+    if (filterRow) filterRow.hidden = false;
+    if (pcsBox) { pcsBox.hidden = false; pcsBox.innerHTML = pcPillsHtml_(LIVE.pcs); }
+  } else {
+    html += '<div class="kpi"><div class="k-l">주문 건수</div><div class="k-v num">' + fmtNum(sm.count) + '건</div><div class="k-s">' + esc(LIVE.date + ' (' + weekdayKo_(LIVE.date) + ')') + ' · ' + esc(liveSourceLabel_(sm.source)) + '</div></div>';
+    html += '<div class="kpi"><div class="k-l">총 매출</div><div class="k-v num">' + fmtWon(sm.amount) + '</div><div class="k-s">' + esc(platTxt || '매출 없음') + '</div></div>';
+    html += '<div class="kpi"><div class="k-l">마지막 주문 시각</div><div class="k-v num">' + esc(lastTime) + '</div><div class="k-s">' + (sm.lastAt ? '그날 최신 주문 기준' : (sm.count ? '상세 행 없음 · 마감 합계만 보관' : '그날 주문 없음')) + '</div></div>';
+
+    // 플랫폼별 매출 카드
+    var ps = LIVE.platformStats || {};
+    var stats = [];
+    for (var i = 0; i < PLATFORMS.length; i++) {
+      stats.push({
+        name: PLATFORMS[i],
+        count: ps[PLATFORMS[i]] ? ps[PLATFORMS[i]].count : 0,
+        amount: ps[PLATFORMS[i]] ? ps[PLATFORMS[i]].amount : 0
+      });
+    }
+    if (ps['기타'] && (ps['기타'].count || ps['기타'].amount)) stats.push({ name: '기타', count: ps['기타'].count || 0, amount: ps['기타'].amount || 0 });
+    if (platCard) {
+      platCard.hidden = false;
+      var ph = '<h3>플랫폼별 매출 <span class="sub">' + esc(LIVE.date) + ' 마감 기준</span></h3><div class="live-plat-list">';
+      for (var k = 0; k < stats.length; k++) {
+        var stt = stats[k];
+        var col = PLATFORM_COLORS[stt.name] || '#64748B';
+        ph += '<div class="lp-row">' +
+          '<span class="lp-dot" style="background:' + esc(col) + '"></span>' +
+          '<span class="lp-name">' + esc(stt.name) + '</span>' +
+          '<span class="lp-cnt num">' + fmtNum(stt.count) + '건</span>' +
+          '<span class="lp-amt num">' + fmtWon(stt.amount) + '</span></div>';
+      }
+      ph += '</div><div class="live-plat-total"><span>합계 <b class="num">' + fmtNum(sm.count) + '건</b></span><span><b class="num">' + fmtWon(sm.amount) + '</b></span></div>';
+      platCard.innerHTML = ph;
+    }
+
+    // PC 1~4번별 그날 매출(PC별일별매출) — 온라인 상태 배지 대신 날짜 확정 매출
+    if (pcsBox) {
+      if (pcsales.length) {
+        pcsBox.hidden = false;
+        var phtml = '';
+        for (var q = 0; q < pcsales.length; q++) {
+          var psl = pcsales[q];
+          var plist = [];
+          for (var r = 0; r < PLATFORMS.length; r++) {
+            var pn = PLATFORMS[r];
+            var pv = psl.platforms ? psl.platforms[pn] : null;
+            if (pv && pv.count) plist.push(pn + ' ' + pv.count);
+          }
+          phtml += '<div class="pc-sale">' +
+            '<div class="pcs-top"><span class="pc-chip">' + esc(psl.pc) + '</span><span class="pcs-amt num">' + fmtWon(psl.amount) + '</span></div>' +
+            '<div class="pcs-sub num">' + fmtNum(psl.count) + '건' + (plist.length ? (' · ' + esc(plist.join(' · '))) : '') + '</div></div>';
+        }
+        pcsBox.innerHTML = phtml;
+      } else {
+        pcsBox.hidden = true;
+        pcsBox.innerHTML = '';
+      }
+    }
+
+    if (pastNote) {
+      var hasOrders = (LIVE.orders || []).length > 0;
+      if (!hasOrders && sm.count > 0) {
+        pastNote.hidden = false;
+        pastNote.textContent = '상세 주문 행은 600건 정리로 마감 합계만 보관돼 있습니다. ' + (pcsales.length ? 'PC별 매출은 PC별일별매출, 플랫폼별 매출은 일별매출 마감 기준입니다.' : '플랫폼별 매출은 일별매출 마감 기준입니다.');
+      } else if (!hasOrders && !(sm.count > 0)) {
+        pastNote.hidden = true;
+      } else if (!pcsales.length) {
+        pastNote.hidden = false;
+        pastNote.textContent = '이 날은 PC별일별매출 기록이 없어 PC별 카드 없이 일별매출 마감 합계 기준으로 표시합니다.';
+      } else {
+        pastNote.hidden = true;
+      }
+    }
+    if (filterRow) filterRow.hidden = !(LIVE.orders || []).length;
+  }
   document.getElementById('liveSummary').innerHTML = html;
-  document.getElementById('livePcs').innerHTML = pcPillsHtml_(LIVE.pcs);
   renderLiveList();
 }
 
@@ -2531,20 +2883,34 @@ function renderLiveList() {
   var list = filteredLiveOrders_();
   var sum = 0;
   for (var a = 0; a < list.length; a++) sum += Number(list[a].amount) || 0;
+  var past = !!(LIVE && LIVE.isToday === false);
+  var dayLabel = (LIVE && LIVE.date) ? (LIVE.date + ' (' + weekdayKo_(LIVE.date) + ')') : '';
 
   var st = document.getElementById('liveStatus');
   if (st) {
     var parts = [];
     var filtered = !!(LIVE_FILTER.pc || LIVE_FILTER.platform || LIVE_FILTER.q);
-    parts.push(filtered ? ('필터 ' + list.length + '건 / 오늘 ' + fmtNum((LIVE && LIVE.summary) ? LIVE.summary.count : all.length) + '건') : ('오늘 ' + fmtNum(all.length) + '건'));
-    parts.push('합계 ' + fmtWon(sum));
-    if (LIVE) parts.push('갱신 ' + String(LIVE.generatedAt || '').slice(11));
-    parts.push(LIVE_AUTO ? ('자동 갱신 ' + (LIVE_POLL_MS / 1000) + '초') : '자동 갱신 꺼짐');
+    if (past) {
+      parts.push(dayLabel);
+      parts.push(filtered ? ('필터 ' + fmtNum(list.length) + '건 / 상세 ' + fmtNum(all.length) + '건') : ('상세 ' + fmtNum(all.length) + '건'));
+      if (all.length) parts.push('상세 합계 ' + fmtWon(sum));
+      parts.push('마감 ' + fmtNum((LIVE.summary || {}).count || 0) + '건 · ' + fmtWon((LIVE.summary || {}).amount || 0));
+      if (LIVE) parts.push('갱신 ' + String(LIVE.generatedAt || '').slice(11));
+      parts.push('과거 날짜 조회 중 · 자동 갱신 정지');
+    } else {
+      parts.push(filtered ? ('필터 ' + list.length + '건 / 오늘 ' + fmtNum((LIVE && LIVE.summary) ? LIVE.summary.count : all.length) + '건') : ('오늘 ' + fmtNum(all.length) + '건'));
+      parts.push('합계 ' + fmtWon(sum));
+      if (LIVE) parts.push('갱신 ' + String(LIVE.generatedAt || '').slice(11));
+      parts.push(LIVE_AUTO ? ('자동 갱신 ' + (LIVE_POLL_MS / 1000) + '초') : '자동 갱신 꺼짐');
+    }
     st.textContent = parts.join(' · ');
   }
 
   if (!list.length) {
-    var msg = !LIVE ? '불러오는 중…' : (all.length ? '조건에 맞는 주문이 없습니다.' : '오늘 접수된 주문이 아직 없습니다.');
+    var msg;
+    if (!LIVE) msg = '불러오는 중…';
+    else if (past) msg = ((LIVE.summary || {}).count > 0) ? '상세 주문 행은 600건 정리로 마감 합계만 보관돼 있습니다.' : '이 날짜에는 주문이 없습니다.';
+    else msg = all.length ? '조건에 맞는 주문이 없습니다.' : '오늘 접수된 주문이 아직 없습니다.';
     box.innerHTML = '<div class="empty">' + esc(msg) + '</div>';
     return;
   }
@@ -2772,9 +3138,10 @@ function stopLiveTimer_() { if (LIVE_TIMER) { clearInterval(LIVE_TIMER); LIVE_TI
 function stopTeamTimer_() { if (TEAM_TIMER) { clearInterval(TEAM_TIMER); TEAM_TIMER = null; } }
 function startLiveTimer_() {
   stopLiveTimer_();
+  if (isLivePast_()) return; // 과거 날짜 조회 중에는 자동 갱신 정지
   if (!LIVE_AUTO || ACTIVE !== 'live' || document.hidden) return;
   LIVE_TIMER = setInterval(function () {
-    if (ACTIVE !== 'live' || document.hidden || LIVE_BUSY) return;
+    if (ACTIVE !== 'live' || document.hidden || LIVE_BUSY || isLivePast_()) return;
     loadLive(true);
   }, LIVE_POLL_MS);
 }
