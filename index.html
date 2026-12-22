@@ -220,7 +220,7 @@ button,input,select{font-family:inherit; font-size:14px}
 .company-edit-list{display:flex; flex-direction:column; gap:10px; margin-bottom:4px}
 .company-edit{border:1px solid var(--line); border-radius:11px; padding:12px; background:#FCFDFE}
 .ce-head{display:flex; align-items:center; gap:7px; margin-bottom:8px; font-size:13px}
-.ce-grid{grid-template-columns:1.2fr .9fr 1.4fr}
+.ce-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 .inline-controls{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px}
 .inline-controls input{border:1px solid #CBD5E1; border-radius:9px; padding:9px 10px; font-size:13.5px}
 .stack .card{margin-bottom:10px}
@@ -239,6 +239,35 @@ button,input,select{font-family:inherit; font-size:14px}
 .modal-msg{font-size:13.5px; line-height:1.55; white-space:pre-line; margin-bottom:14px}
 .modal-actions{display:flex; gap:8px; justify-content:flex-end}
 
+/* admin (v4) */
+.tabs button.admin-tab{border-color:#F59E0B; color:#92400E; background:#FFFBEB}
+.tabs button.admin-tab:hover{border-color:#D97706; color:#78350F}
+.tabs button.admin-tab.active{background:#B45309; border-color:#B45309; color:#fff}
+.subtabs{display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:5px; background:#fff; border:1px solid var(--line); border-radius:12px; margin-bottom:10px}
+.subtabs button{flex:0 0 auto; border:1px solid var(--line); background:#F8FAFC; border-radius:9px; padding:8px 13px; font-size:12.5px; font-weight:700; color:#475569; cursor:pointer; white-space:nowrap}
+.subtabs button:hover{border-color:#CBD5E1; color:var(--navy)}
+.subtabs button.active{background:#B45309; border-color:#B45309; color:#fff}
+.target-grid{display:grid; grid-template-columns:1.3fr .8fr 1.5fr; gap:8px}
+.target-calc{display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; margin-top:9px}
+.target-calc .mt-line{font-size:12px; color:#334155; font-weight:600; flex:1 1 190px; min-width:0}
+.target-actions{display:flex; gap:6px; flex-wrap:wrap}
+.tag-monthly{display:inline-block; font-size:10px; font-weight:800; color:#92400E; background:#FEF3C7; border:1px solid #FDE68A; border-radius:999px; padding:1px 6px; margin-left:4px; vertical-align:middle}
+.badge{display:inline-block; font-size:10.5px; font-weight:700; border-radius:999px; padding:2px 8px; border:1px solid var(--line); background:#F1F5F9; color:#475569; white-space:nowrap}
+.badge.ok{background:#ECFDF5; border-color:#A7F3D0; color:#047857}
+.badge.off{background:#FEF2F2; border-color:#FECACA; color:#B91C1C}
+.badge.monthly{background:#FEF3C7; border-color:#FDE68A; color:#92400E}
+.item-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:9px 10px; border:1px solid var(--line); border-radius:10px; background:#FCFDFE; margin-bottom:8px}
+.item-row input[type=text]{flex:1 1 150px; min-width:0; border:1px solid #CBD5E1; border-radius:8px; padding:8px 9px; font-size:13.5px; color:var(--text); background:#fff}
+.item-row .item-ord{width:24px; text-align:center; color:var(--muted); font-size:11.5px; font-weight:700; flex:0 0 auto}
+.item-row .item-btns{display:flex; gap:6px; flex-wrap:wrap}
+.color-fld{display:flex; gap:6px; align-items:center}
+.color-fld input[type=color]{width:42px; height:38px; padding:2px; border:1px solid #CBD5E1; border-radius:9px; background:#fff; cursor:pointer; flex:0 0 auto}
+.color-fld input[type=text]{flex:1 1 auto; min-width:0}
+.sec-status{display:flex; flex-direction:column; gap:6px; margin-top:10px; padding:10px 12px; background:#F8FAFC; border:1px solid var(--line2); border-radius:10px; font-size:12.5px}
+.sec-status .kv{display:flex; gap:10px; justify-content:space-between; align-items:baseline; flex-wrap:wrap}
+.sec-status .kv b{color:#334155; font-weight:700}
+.sec-status .kv span{color:var(--muted); word-break:break-all; text-align:right}
+
 /* responsive */
 @media (max-width: 980px){
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -256,6 +285,8 @@ button,input,select{font-family:inherit; font-size:14px}
   .goal-grid{grid-template-columns:1fr}
   .chart-box{height:240px}
   .tabs{top:53px}
+  .target-grid{grid-template-columns:1fr 1fr}
+  .target-grid .fld:last-child{grid-column:1 / -1}
 }
 </style>
 </head>
@@ -295,7 +326,7 @@ button,input,select{font-family:inherit; font-size:14px}
     <button type="button" data-tab="dashboard" class="active">통합 대시보드</button>
     <button type="button" data-tab="detail">회사별 상세</button>
     <button type="button" data-tab="purchase">매입 비용</button>
-    <button type="button" data-tab="settings">설정</button>
+    <button type="button" data-tab="admin" class="admin-tab">관리자</button>
   </nav>
   <div class="wrap">
     <div id="basisBar" class="basis"></div>
@@ -337,47 +368,128 @@ button,input,select{font-family:inherit; font-size:14px}
       </div>
     </section>
 
-    <!-- 설정 -->
-    <section id="tab-settings" class="tab-view stack" hidden>
+    <!-- 관리자 -->
+    <section id="tab-admin" class="tab-view" hidden>
       <div class="section-head">
-        <div><h2>설정</h2><div class="sub">회사명·월 목표 매출·비고, PC별 매출 재집계, 관리자 PIN을 관리합니다.</div></div>
+        <div><h2>관리자</h2><div class="sub">월별 목표, 회사 정보, 매입 항목, 고정비 템플릿, 데이터·보안 설정을 직접 관리합니다.</div></div>
       </div>
-      <div class="card">
-        <h3>회사 설정</h3>
-        <div class="sub" style="margin-bottom:10px">PC번호·담당계정·색상은 고정이며, 회사명·월 목표 매출·비고를 수정할 수 있습니다.</div>
-        <div id="companyEditList" class="company-edit-list"></div>
-        <div class="form-actions">
-          <button type="button" class="btn" id="saveCompaniesBtn">회사 설정 저장</button>
-        </div>
-        <div id="companyMsg" class="msg"></div>
+      <div class="subtabs" id="adminSubtabs">
+        <button type="button" data-sub="targets" class="active">월별목표</button>
+        <button type="button" data-sub="companies">회사정보</button>
+        <button type="button" data-sub="items">매입항목</button>
+        <button type="button" data-sub="fixed">고정비템플릿</button>
+        <button type="button" data-sub="security">데이터·보안</button>
       </div>
-      <div class="card">
-        <h3>선택 날짜 PC별 매출 재집계</h3>
-        <div class="sub">실시간주문 시트의 해당 날짜 주문을 PC별·플랫폼별로 다시 집계해 PC별일별매출의 같은 날짜 행을 교체합니다.</div>
-        <div class="inline-controls">
-          <input type="date" id="syncDate">
-          <button type="button" class="btn" id="syncBtn">선택 날짜 PC별 매출 재집계</button>
+
+      <!-- 월별목표 -->
+      <div id="admin-targets" class="admin-sub">
+        <div class="card">
+          <div class="filters" style="margin-bottom:8px">
+            <label class="fld fld-inline"><span>대상 월</span><input type="month" id="mtMonth"></label>
+            <span class="sub">별도 월 목표가 없는 회사는 <b>회사정보</b>의 기본 월 목표 매출이 자동 적용됩니다.</span>
+          </div>
+          <div class="kpi-grid kpi-grid-3" id="mtSummary"></div>
+          <div id="mtEditor" class="company-edit-list"></div>
+          <div id="mtMsg" class="msg"></div>
         </div>
-        <div id="syncMsg" class="msg"></div>
       </div>
-      <div class="card">
-        <h3>관리자 PIN 변경</h3>
-        <div class="sub" style="margin-bottom:8px">숫자 4자리 새 PIN을 설정합니다. (1109 사용 불가)</div>
-        <div class="form-grid form-grid-3">
-          <label class="fld"><span>현재 PIN</span><input type="password" id="curPin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-          <label class="fld"><span>새 PIN (4자리)</span><input type="password" id="newPin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-          <label class="fld"><span>새 PIN 확인</span><input type="password" id="newPin2" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+
+      <!-- 회사정보 -->
+      <div id="admin-companies" class="admin-sub" hidden>
+        <div class="card">
+          <h3>회사 정보</h3>
+          <div class="sub" style="margin-bottom:10px">PC번호(1~4번)는 고정이며, 회사명·담당계정 메모·대표 색상·기본 월 목표 매출·비고를 직접 수정합니다.</div>
+          <div id="companyEditList" class="company-edit-list"></div>
+          <div class="form-actions">
+            <button type="button" class="btn" id="saveCompaniesBtn">회사 정보 저장</button>
+          </div>
+          <div id="companyMsg" class="msg"></div>
         </div>
-        <div class="form-actions">
-          <button type="button" class="btn" id="changePinBtn">PIN 변경</button>
-        </div>
-        <div id="pinMsg" class="msg"></div>
       </div>
-      <div class="card">
-        <h3>보안 · 세션</h3>
-        <div class="sub">모든 데이터 조회·변경은 접근 키 + 12시간 세션 토큰으로 보호됩니다. PIN은 5회 연속 실패 시 10분간 잠깁니다.</div>
-        <div class="form-actions">
-          <button type="button" class="btn sec" id="logoutBtn">로그아웃</button>
+
+      <!-- 매입항목 -->
+      <div id="admin-items" class="admin-sub" hidden>
+        <div class="card">
+          <h3>매입 항목 관리</h3>
+          <div class="sub" style="margin-bottom:10px">매입 비용 탭의 등록·필터 항목에 반영됩니다. 이름을 바꾸면 기존 매입 내역·고정비 템플릿의 항목명도 함께 변경됩니다.</div>
+          <div class="inline-controls" style="margin-top:0;margin-bottom:10px">
+            <input type="text" id="newItemName" maxlength="30" placeholder="새 매입 항목 이름 (예: 가스·연료)">
+            <button type="button" class="btn" id="addItemBtn">항목 추가</button>
+          </div>
+          <div id="itemList"></div>
+          <div id="itemMsg" class="msg"></div>
+        </div>
+      </div>
+
+      <!-- 고정비템플릿 -->
+      <div id="admin-fixed" class="admin-sub" hidden>
+        <div class="card">
+          <h3 id="fixedFormTitle">고정비 템플릿 등록</h3>
+          <div class="sub" style="margin-bottom:8px">임대료·인건비·고정 광고비처럼 매달 반복되는 비용을 등록해 두고, 선택한 월에 한 번에 매입비용으로 등록합니다.</div>
+          <form id="fixedForm" autocomplete="off">
+            <div class="form-grid">
+              <label class="fld"><span>회사</span><select id="fxPc"></select></label>
+              <label class="fld"><span>항목</span><select id="fxItem"></select></label>
+              <label class="fld"><span>거래처</span><input type="text" id="fxVendor" maxlength="60" placeholder="예: 건물주"></label>
+              <label class="fld"><span>금액(원)</span><input type="number" id="fxAmount" min="1" step="1" inputmode="numeric" placeholder="0" required></label>
+              <label class="fld"><span>메모</span><input type="text" id="fxMemo" maxlength="100" placeholder="예: 월 임대료"></label>
+              <label class="fld"><span>납부일</span><select id="fxDue"></select></label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn" id="fxSubmit">등록</button>
+              <button type="button" class="btn sec" id="fxCancel" hidden>수정 취소</button>
+            </div>
+            <div id="fxFormMsg" class="msg"></div>
+          </form>
+        </div>
+        <div class="card" style="margin-top:10px">
+          <h3>고정비 템플릿 목록 <span class="sub" id="fixedCount"></span></h3>
+          <div class="table-wrap" id="fixedTableWrap"></div>
+        </div>
+        <div class="card" style="margin-top:10px">
+          <h3>선택한 월에 고정비 일괄 등록</h3>
+          <div class="sub">같은 월에 이미 같은 회사·항목·거래처·메모의 매입이 있으면 중복 등록하지 않고 건너뜁니다.</div>
+          <div class="inline-controls">
+            <input type="month" id="fxApplyMonth">
+            <button type="button" class="btn" id="fxApplyBtn">선택한 월에 고정비 일괄 등록</button>
+          </div>
+          <div id="fxApplyMsg" class="msg"></div>
+        </div>
+      </div>
+
+      <!-- 데이터·보안 -->
+      <div id="admin-security" class="admin-sub" hidden>
+        <div class="card">
+          <h3>선택 날짜 PC별 매출 재집계</h3>
+          <div class="sub">실시간주문 시트의 해당 날짜 주문을 PC별·플랫폼별로 다시 집계해 PC별일별매출의 같은 날짜 행을 교체합니다.</div>
+          <div class="inline-controls">
+            <input type="date" id="syncDate">
+            <button type="button" class="btn" id="syncBtn">선택 날짜 PC별 매출 재집계</button>
+          </div>
+          <div id="syncMsg" class="msg"></div>
+        </div>
+        <div class="card" style="margin-top:10px">
+          <h3>관리자 PIN 변경</h3>
+          <div class="sub" style="margin-bottom:8px">숫자 4자리 새 PIN을 설정합니다. (1109 사용 불가)</div>
+          <div class="form-grid form-grid-3">
+            <label class="fld"><span>현재 PIN</span><input type="password" id="curPin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+            <label class="fld"><span>새 PIN (4자리)</span><input type="password" id="newPin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+            <label class="fld"><span>새 PIN 확인</span><input type="password" id="newPin2" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn" id="changePinBtn">PIN 변경</button>
+          </div>
+          <div id="pinMsg" class="msg"></div>
+        </div>
+        <div class="card" style="margin-top:10px">
+          <h3>연결 · 보안 상태</h3>
+          <div class="sub">모든 데이터 조회·변경은 접근 키 + 12시간 세션 토큰으로 보호됩니다. PIN은 5회 연속 실패 시 10분간 잠깁니다.</div>
+          <div id="securityStatus" class="sec-status"></div>
+          <div class="form-actions">
+            <button type="button" class="btn sec" id="logoutBtn">로그아웃 (세션 종료)</button>
+            <button type="button" class="btn danger" id="clearKeyBtn">저장된 접근 키 초기화</button>
+          </div>
+          <div id="securityMsg" class="msg"></div>
         </div>
       </div>
     </section>
@@ -413,8 +525,15 @@ var lockTimer = null;
 var modalCb = null;
 var LS_KEY = 'cf_erp_session_v1';
 var LS_ACCESS_KEY = 'cf_erp_access_key_v1';
-// Apps Script 웹앱 배포 ID(JSON API 엔드포인트). 접근 키·PIN·데이터는 전부 서버에서 검증한다.
+var API_MODE = true; // GitHub Pages 정적 배포 (fetch JSON API)
 var API_URL = 'https://script.google.com/macros/s/AKfycbxSJsl6Y_8AZgIU1cDXqgs5kfGThgZCAKPsfF88UPYmYRa_ak5wNus9CdzYzJWq78i62Q/exec';
+var ALL_ITEMS = [];
+var MONTH_TARGETS = [];
+var FIXED_TEMPLATES = [];
+var ADMIN_SUB = 'targets';
+var ADMIN_TARGET_MONTH = '';
+var FIXED_EDIT_ID = null;
+var START_ADMIN = false;
 
 var PCS = ['1번', '2번', '3번', '4번'];
 var PLATFORMS = ['배민', '쿠팡이츠', '요기요', '땡겨요', '배달특급'];
@@ -470,6 +589,19 @@ function companyColor(pc) {
 function companyColorSafe(pc) {
   return safeColor(companyColor(pc));
 }
+function getActiveItems() {
+  var act = (DATA && DATA.items) ? DATA.items.slice() : [];
+  if (!act.length && ALL_ITEMS.length) act = ALL_ITEMS.filter(function (it) { return it.active; }).map(function (it) { return it.name; });
+  if (!act.length) act = PURCHASE_ITEMS.slice();
+  return act;
+}
+function getAllItemNames() {
+  var names = ALL_ITEMS.map(function (it) { return it.name; });
+  if (!names.length) names = PURCHASE_ITEMS.slice();
+  var act = getActiveItems();
+  for (var i = 0; i < act.length; i++) if (names.indexOf(act[i]) < 0) names.push(act[i]);
+  return names;
+}
 
 /* ============================== 세션 ============================== */
 function storeSession() {
@@ -489,23 +621,42 @@ function clearSession() {
   EXPIRES_AT = 0;
   try { window.localStorage.removeItem(LS_KEY); } catch (e) {}
 }
+function loadStoredKey() {
+  try { return window.localStorage.getItem(LS_ACCESS_KEY) || ''; } catch (e) { return ''; }
+}
+function saveStoredKey(k) {
+  try { window.localStorage.setItem(LS_ACCESS_KEY, k); } catch (e) {}
+}
 
-/* ============================== API 호출 (Apps Script JSON API) ============================== */
+/* ============================== API 호출 ============================== */
 function apiCall(action, params) {
-  // CORS preflight를 피하려고 Content-Type을 text/plain으로 보내고, 서버 doPost에서 JSON.parse 한다.
-  return fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ action: action, key: ACCESS_KEY, token: TOKEN || '', params: params || [] }),
-    redirect: 'follow',
-    cache: 'no-store'
-  }).then(function (resp) {
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    return resp.text();
-  }).then(function (txt) {
-    var res;
-    try { res = JSON.parse(txt); } catch (e) { throw new Error('서버 응답을 해석할 수 없습니다.'); }
-    return res;
+  params = params || [];
+  if (API_MODE) {
+    // CORS preflight를 피하려고 Content-Type을 text/plain으로 보내고, 서버 doPost에서 JSON.parse 한다.
+    return fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: action, key: ACCESS_KEY, token: TOKEN || '', params: params }),
+      redirect: 'follow',
+      cache: 'no-store'
+    }).then(function (resp) {
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      return resp.text();
+    }).then(function (txt) {
+      var res;
+      try { res = JSON.parse(txt); } catch (e) { throw new Error('서버 응답을 해석할 수 없습니다.'); }
+      return res;
+    });
+  }
+  // Apps Script HTML 앱 내부 실행(백업/폴백 경로)
+  return new Promise(function (resolve, reject) {
+    try {
+      var runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+      var fn = runner[action];
+      if (typeof fn !== 'function') { reject(new Error('알 수 없는 요청: ' + action)); return; }
+      var args = (action === 'verifyPin') ? [ACCESS_KEY].concat(params) : [ACCESS_KEY, TOKEN].concat(params);
+      fn.apply(runner, args);
+    } catch (e) { reject(e); }
   });
 }
 
@@ -608,7 +759,11 @@ function handleData(res) {
   }
   DATA = res.data;
   MONTH = DATA.meta.month;
+  ALL_ITEMS = DATA.allItems || [];
+  MONTH_TARGETS = DATA.monthTargets || [];
+  FIXED_TEMPLATES = DATA.fixedTemplates || [];
   if (!FILTER.month) FILTER.month = MONTH;
+  if (!ADMIN_TARGET_MONTH) ADMIN_TARGET_MONTH = MONTH;
   var fm = document.getElementById('fMonth');
   if (fm) fm.value = FILTER.month;
   var pd = document.getElementById('pDate');
@@ -630,7 +785,7 @@ function renderAll() {
   renderDetail();
   populateSelects();
   renderPurchase();
-  renderSettings();
+  renderAdmin();
 }
 
 /* ============================== 기준 안내 ============================== */
@@ -683,7 +838,7 @@ function renderDashboard() {
     html += '<div class="cc-head"><div class="cc-name"><span class="dot" style="background:' + color + '"></span>' + esc(c.name) + '</div>' +
       '<span class="pc-chip">' + esc(c.pc) + '</span></div>';
     html += '<div class="bar"><span style="width:' + w + '%;background:' + color + '"></span></div>';
-    html += '<div class="cc-pct"><span>목표 달성 <b>' + fmtPct(p.achiev) + '</b></span><span>목표 ' + fmtWon(c.target) + '</span></div>';
+    html += '<div class="cc-pct"><span>목표 달성 <b>' + fmtPct(p.achiev) + '</b></span><span>목표 ' + fmtWon(c.target) + (c.targetSource === 'monthly' ? ' <span class="tag-monthly">월별목표</span>' : '') + '</span></div>';
     html += '<dl class="cc-rows">';
     html += '<div><dt>매출</dt><dd class="num">' + fmtWon(p.sales) + '</dd></div>';
     html += '<div><dt>매입</dt><dd class="num">' + fmtWon(p.purchase) + '</dd></div>';
@@ -881,7 +1036,11 @@ function renderDetail() {
   html += '<div class="card detail-hero" style="border-left:5px solid ' + color + '">';
   html += '<div><div class="dh-title">' + esc(c.name) + ' <span class="pc-chip">' + esc(c.pc) + ' PC</span></div>' +
     '<div class="sub">담당계정 ' + esc(c.account || '—') + (c.note ? ' · ' + esc(c.note) : '') + '</div></div>';
-  html += '<div class="dh-right"><div class="sub">월 목표 매출</div><div class="dh-target num">' + fmtWon(c.target) + '</div></div>';
+  var srcBadge = (c.targetSource === 'monthly') ? ' <span class="tag-monthly">월별목표</span>' : '';
+  var daysOfDetail = m.daysInMonth || 30;
+  var dailyTarget = Math.round((Number(c.target) || 0) / daysOfDetail);
+  html += '<div class="dh-right"><div class="sub">월 목표 매출' + srcBadge + '</div><div class="dh-target num">' + fmtWon(c.target) + '</div>' +
+    '<div class="sub">일 목표 ' + fmtWon(dailyTarget) + (c.targetNet != null ? ' · 목표 순이익 ' + fmtWon(c.targetNet) : '') + '</div></div>';
   html += '</div>';
 
   // KPI 6개
@@ -964,12 +1123,18 @@ function populateSelects() {
   if (curP && comps.some(function (c) { return c.pc === curP; })) pPc.value = curP;
   else pPc.value = '1번';
 
+  var activeItems = getActiveItems();
+  var allNames = getAllItemNames();
   var pItem = document.getElementById('pItem');
   var curI = pItem.value;
-  pItem.innerHTML = PURCHASE_ITEMS.map(function (it) {
+  pItem.innerHTML = activeItems.map(function (it) {
     return '<option value="' + esc(it) + '">' + esc(it) + '</option>';
   }).join('');
-  if (curI && PURCHASE_ITEMS.indexOf(curI) >= 0) pItem.value = curI;
+  if (curI && activeItems.indexOf(curI) >= 0) pItem.value = curI;
+  else if (curI && allNames.indexOf(curI) >= 0) {
+    pItem.innerHTML += '<option value="' + esc(curI) + '">' + esc(curI) + ' (비활성)</option>';
+    pItem.value = curI;
+  }
 
   var fPc = document.getElementById('fPc');
   fPc.innerHTML = '<option value="">전체 회사</option>' + comps.map(function (c) {
@@ -978,8 +1143,9 @@ function populateSelects() {
   fPc.value = FILTER.pc || '';
 
   var fItem = document.getElementById('fItem');
-  fItem.innerHTML = '<option value="">전체 항목</option>' + PURCHASE_ITEMS.map(function (it) {
-    return '<option value="' + esc(it) + '">' + esc(it) + '</option>';
+  fItem.innerHTML = '<option value="">전체 항목</option>' + allNames.map(function (it) {
+    var on = activeItems.indexOf(it) >= 0;
+    return '<option value="' + esc(it) + '">' + esc(it) + (on ? '' : ' (비활성)') + '</option>';
   }).join('');
   fItem.value = FILTER.item || '';
 }
@@ -1058,7 +1224,10 @@ function setPurchaseFormModeEditing(rec) {
   document.getElementById('pDate').value = rec.date;
   document.getElementById('pPc').value = rec.pc;
   var pItem = document.getElementById('pItem');
-  if (PURCHASE_ITEMS.indexOf(rec.item) >= 0) pItem.value = rec.item;
+  if (getActiveItems().indexOf(rec.item) < 0 && getAllItemNames().indexOf(rec.item) >= 0) {
+    pItem.innerHTML += '<option value="' + esc(rec.item) + '">' + esc(rec.item) + ' (비활성)</option>';
+  }
+  pItem.value = rec.item;
   document.getElementById('pVendor').value = rec.vendor || '';
   document.getElementById('pAmount').value = rec.amount;
   document.getElementById('pMemo').value = rec.memo || '';
@@ -1095,9 +1264,7 @@ function submitPurchase(ev) {
   btn.disabled = true;
   msg.textContent = '저장 중...'; msg.className = 'msg';
   var editing = !!EDIT_ID;
-  var req = editing
-    ? apiCall('updatePurchase', [EDIT_ID, rec])
-    : apiCall('addPurchase', [rec]);
+  var req = editing ? apiCall('updatePurchase', [EDIT_ID, rec]) : apiCall('addPurchase', [rec]);
   req.then(function (res) {
       btn.disabled = false;
       if (!res || !res.ok) {
@@ -1143,8 +1310,171 @@ function onPurchaseTableClick(ev) {
   });
 }
 
-/* ============================== 설정 ============================== */
-function renderSettings() {
+/* ============================== 관리자 (v4) ============================== */
+function applyAdminSubVisibility() {
+  var btns = document.querySelectorAll('#adminSubtabs button');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-sub') === ADMIN_SUB);
+  var subs = ['targets', 'companies', 'items', 'fixed', 'security'];
+  for (var j = 0; j < subs.length; j++) {
+    var el = document.getElementById('admin-' + subs[j]);
+    if (el) el.hidden = (subs[j] !== ADMIN_SUB);
+  }
+}
+function switchAdminSub(name) {
+  ADMIN_SUB = name || 'targets';
+  applyAdminSubVisibility();
+  if (DATA) renderAdmin();
+}
+function renderAdmin() {
+  if (!DATA) return;
+  applyAdminSubVisibility();
+  renderAdminTargets();
+  renderAdminCompanies();
+  renderAdminItems();
+  renderAdminFixed();
+  renderAdminSecurity();
+}
+
+/* ----- 월별목표 ----- */
+function daysInMonthOf(ym) {
+  var p = String(ym || '').split('-');
+  if (p.length !== 2) return 30;
+  var y = Number(p[0]), mo = Number(p[1]);
+  if (!y || !mo) return 30;
+  return new Date(y, mo, 0).getDate();
+}
+function targetOverrideFor(month, pc) {
+  for (var i = 0; i < MONTH_TARGETS.length; i++) {
+    var t = MONTH_TARGETS[i];
+    if (t.month === month && t.pc === pc) return t;
+  }
+  return null;
+}
+function numFromInput(v) {
+  var s = String(v == null ? '' : v).replace(/[,\s원%]/g, '');
+  if (s === '') return null;
+  var n = Number(s);
+  return isFinite(n) ? n : null;
+}
+function renderAdminTargets() {
+  var editor = document.getElementById('mtEditor');
+  if (!editor || !DATA) return;
+  if (!ADMIN_TARGET_MONTH) ADMIN_TARGET_MONTH = DATA.meta.month;
+  var mIn = document.getElementById('mtMonth');
+  if (mIn && mIn.value !== ADMIN_TARGET_MONTH) mIn.value = ADMIN_TARGET_MONTH;
+
+  var comps = DATA.companies || [];
+  var html = '';
+  for (var i = 0; i < comps.length; i++) {
+    var c = comps[i];
+    var ov = targetOverrideFor(ADMIN_TARGET_MONTH, c.pc);
+    var color = companyColorSafe(c.pc);
+    var defT = Number(c.defaultTarget != null ? c.defaultTarget : c.target) || 0;
+    html += '<div class="company-edit target-edit" data-pc="' + esc(c.pc) + '">';
+    html += '<div class="ce-head"><span class="dot" style="background:' + color + '"></span><b>' + esc(c.pc) + '</b>' +
+      '<span class="sub">' + esc(c.name) + ' · 기본 목표 ' + fmtWon(defT) + '</span>' +
+      '<span class="badge ' + (ov ? 'monthly' : '') + ' mt-badge">' + (ov ? '월별목표 적용' : '기본값 적용') + '</span></div>';
+    html += '<div class="target-grid">';
+    html += '<label class="fld"><span>월 목표 매출(원)</span><input type="number" class="mt-target" min="0" step="10000" inputmode="numeric" placeholder="기본 ' + fmtNum(defT) + '" value="' + (ov ? esc(String(Math.round(ov.target))) : '') + '"></label>';
+    html += '<label class="fld"><span>목표 원가율(%)</span><input type="number" class="mt-rate" min="0" max="100" step="0.1" inputmode="decimal" placeholder="예: 35" value="' + (ov && ov.costRate != null ? esc(String(ov.costRate)) : '') + '"></label>';
+    html += '<label class="fld"><span>메모</span><input type="text" class="mt-memo" maxlength="100" placeholder="예: 12월 연말 목표" value="' + (ov ? esc(ov.memo || '') : '') + '"></label>';
+    html += '</div>';
+    html += '<div class="target-calc"><span class="mt-line"></span><div class="target-actions">' +
+      '<button type="button" class="btn sm mt-save">저장</button>' +
+      '<button type="button" class="btn sm sec mt-del"' + (ov ? '' : ' hidden') + '>월별목표 삭제</button></div></div>';
+    html += '</div>';
+  }
+  editor.innerHTML = html;
+  updateAdminTargetSummary();
+  var msg = document.getElementById('mtMsg');
+  if (msg) { msg.textContent = ''; msg.className = 'msg'; }
+}
+function updateAdminTargetSummary() {
+  var editor = document.getElementById('mtEditor');
+  var sumEl = document.getElementById('mtSummary');
+  if (!editor || !sumEl || !DATA) return;
+  var rows = editor.querySelectorAll('.target-edit');
+  var days = daysInMonthOf(ADMIN_TARGET_MONTH);
+  var sumTarget = 0, sumNet = 0, rateMissing = 0;
+  for (var i = 0; i < rows.length; i++) {
+    var row = rows[i];
+    var pc = row.getAttribute('data-pc');
+    var c = companyByPc(pc) || {};
+    var defT = Number(c.defaultTarget != null ? c.defaultTarget : c.target) || 0;
+    var tVal = numFromInput(row.querySelector('.mt-target').value);
+    var rVal = numFromInput(row.querySelector('.mt-rate').value);
+    var eff = (tVal != null && tVal > 0) ? tVal : defT;
+    if (rVal != null && (rVal < 0 || rVal > 100)) rVal = null;
+    var net = (rVal != null) ? Math.round(eff * (1 - rVal / 100)) : null;
+    sumTarget += eff;
+    if (net != null) sumNet += net; else rateMissing++;
+    var line = '일 목표 ' + fmtWon(Math.ceil(eff / days));
+    if (net != null) line += ' · 목표 순이익 ' + fmtWon(net);
+    else line += ' · 원가율 입력 시 목표 순이익 계산';
+    var lineEl = row.querySelector('.mt-line');
+    if (lineEl) lineEl.textContent = line;
+  }
+  var daily = Math.ceil(sumTarget / days);
+  sumEl.innerHTML =
+    '<div class="kpi"><div class="k-l">전사 합계 목표 (' + esc(ADMIN_TARGET_MONTH) + ')</div><div class="k-v num">' + fmtWon(sumTarget) + '</div><div class="k-s">' + esc(ADMIN_TARGET_MONTH) + ' · ' + days + '일 기준</div></div>' +
+    '<div class="kpi"><div class="k-l">일 목표</div><div class="k-v num">' + fmtWon(daily) + '</div><div class="k-s">전사 합계 목표 ÷ ' + days + '일</div></div>' +
+    '<div class="kpi"><div class="k-l">목표 순이익</div><div class="k-v num">' + fmtWon(sumNet) + '</div><div class="k-s">목표 매출 × (1 − 목표 원가율)' + (rateMissing ? ' · ' + rateMissing + '개사 원가율 미입력' : '') + '</div></div>';
+}
+function saveAdminTargetRow(row) {
+  var pc = row.getAttribute('data-pc');
+  var msg = document.getElementById('mtMsg');
+  function err(t) { msg.textContent = t; msg.className = 'msg err'; }
+  var tVal = numFromInput(row.querySelector('.mt-target').value);
+  var rRaw = row.querySelector('.mt-rate').value.trim();
+  var rVal = numFromInput(rRaw);
+  var memo = row.querySelector('.mt-memo').value.trim();
+  var ov = targetOverrideFor(ADMIN_TARGET_MONTH, pc);
+  if (tVal == null) {
+    if (ov) { err(pc + ' 월 목표 매출을 비우려면 [월별목표 삭제]를 눌러 기본값으로 되돌려 주세요.'); return; }
+    err(pc + ' 월 목표 매출을 입력해 주세요.');
+    return;
+  }
+  if (!(tVal >= 1)) { err(pc + ' 월 목표 매출은 1원 이상 입력해 주세요.'); return; }
+  if (rRaw !== '' && (rVal == null || rVal < 0 || rVal > 100)) { err(pc + ' 목표 원가율은 0~100 사이 숫자로 입력해 주세요.'); return; }
+  var btn = row.querySelector('.mt-save');
+  btn.disabled = true;
+  msg.textContent = '저장 중...'; msg.className = 'msg';
+  apiCall('saveMonthTarget', [{ month: ADMIN_TARGET_MONTH, pc: pc, target: tVal, costRate: (rVal == null ? '' : rVal), memo: memo }])
+    .then(function (res) {
+      btn.disabled = false;
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { clearSession(); showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false); return; }
+        err((res && res.message) || '월별 목표 저장에 실패했습니다.');
+        return;
+      }
+      toast(ADMIN_TARGET_MONTH + ' ' + pc + ' 월별 목표를 저장했습니다.');
+      loadData(MONTH);
+    })
+    .catch(function (e2) { btn.disabled = false; err('서버 오류: ' + (e2 && e2.message ? e2.message : e2)); });
+}
+function deleteAdminTargetRow(row) {
+  var pc = row.getAttribute('data-pc');
+  var c = companyByPc(pc) || {};
+  var defT = Number(c.defaultTarget != null ? c.defaultTarget : c.target) || 0;
+  askConfirm(ADMIN_TARGET_MONTH + ' ' + pc + ' 월별 목표를 삭제하고\n회사정보 기본 목표(' + fmtWon(defT) + ')로 되돌릴까요?', function () {
+    var msg = document.getElementById('mtMsg');
+    msg.textContent = '삭제 중...'; msg.className = 'msg';
+    apiCall('deleteMonthTarget', [ADMIN_TARGET_MONTH, pc])
+      .then(function (res) {
+        if (!res || !res.ok) {
+          if (res && res.code === 'AUTH') { clearSession(); showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false); return; }
+          msg.textContent = (res && res.message) || '삭제에 실패했습니다.'; msg.className = 'msg err';
+          return;
+        }
+        toast(ADMIN_TARGET_MONTH + ' ' + pc + ' 월별 목표를 삭제했습니다.');
+        loadData(MONTH);
+      })
+      .catch(function (e2) { msg.textContent = '서버 오류: ' + (e2 && e2.message ? e2.message : e2); msg.className = 'msg err'; });
+  });
+}
+
+/* ----- 회사정보 ----- */
+function renderAdminCompanies() {
   var box = document.getElementById('companyEditList');
   if (!box || !DATA) return;
   var comps = DATA.companies || [];
@@ -1152,20 +1482,22 @@ function renderSettings() {
   for (var i = 0; i < comps.length; i++) {
     var c = comps[i];
     var color = companyColorSafe(c.pc);
+    var defT = Number(c.defaultTarget != null ? c.defaultTarget : c.target) || 0;
     html += '<div class="company-edit" data-pc="' + esc(c.pc) + '">';
-    html += '<div class="ce-head"><span class="dot" style="background:' + color + '"></span><b>' + esc(c.pc) + '</b>' +
-      '<span class="sub">담당계정 ' + esc(c.account || '—') + ' · 색상 ' + esc(c.color || '') + '</span></div>';
+    html += '<div class="ce-head"><span class="dot ce-dot" style="background:' + color + '"></span><b>' + esc(c.pc) + '</b>' +
+      '<span class="sub">PC번호 고정 · 담당계정 ' + esc(c.account || '—') + '</span></div>';
     html += '<div class="form-grid ce-grid">';
     html += '<label class="fld"><span>회사명</span><input type="text" class="ce-name" maxlength="40" value="' + esc(c.name) + '"></label>';
-    html += '<label class="fld"><span>월 목표 매출(원)</span><input type="number" class="ce-target" min="0" step="10000" value="' + esc(String(Math.round(c.target || 0))) + '"></label>';
-    html += '<label class="fld"><span>비고</span><input type="text" class="ce-note" maxlength="100" value="' + esc(c.note) + '"></label>';
+    html += '<label class="fld"><span>담당계정 메모</span><input type="text" class="ce-account" maxlength="60" value="' + esc(c.account || '') + '"></label>';
+    html += '<label class="fld"><span>대표 색상 (hex)</span><span class="color-fld"><input type="color" class="ce-color-pick" value="' + color + '" aria-label="' + esc(c.pc) + ' 대표 색상 선택"><input type="text" class="ce-color" maxlength="7" placeholder="#2563EB" value="' + esc(color) + '"></span></label>';
+    html += '<label class="fld"><span>기본 월 목표 매출(원)</span><input type="number" class="ce-target" min="0" step="10000" inputmode="numeric" value="' + esc(String(Math.round(defT))) + '"></label>';
+    html += '<label class="fld"><span>비고</span><input type="text" class="ce-note" maxlength="100" value="' + esc(c.note || '') + '"></label>';
     html += '</div></div>';
   }
   box.innerHTML = html;
   var cm = document.getElementById('companyMsg');
-  if (cm && cm.textContent) { /* keep */ }
+  if (cm) { cm.textContent = ''; cm.className = 'msg'; }
 }
-
 function saveCompaniesClick() {
   var msg = document.getElementById('companyMsg');
   function err(t) { msg.textContent = t; msg.className = 'msg err'; }
@@ -1176,12 +1508,15 @@ function saveCompaniesClick() {
     var n = nodes[i];
     var pc = n.getAttribute('data-pc');
     var name = n.querySelector('.ce-name').value.trim();
+    var account = n.querySelector('.ce-account').value.trim();
+    var color = n.querySelector('.ce-color').value.trim();
     var target = n.querySelector('.ce-target').value;
     var note = n.querySelector('.ce-note').value.trim();
     if (!name) return err(pc + ' 회사명을 입력해 주세요.');
+    if (!/^#[0-9A-Fa-f]{6}$/.test(color)) return err(pc + ' 대표 색상은 #RRGGBB 형식(예: #2563EB)으로 입력해 주세요.');
     var tv = Number(target);
-    if (!(tv >= 0) || isNaN(tv)) return err(pc + ' 월 목표 매출이 올바르지 않습니다.');
-    list.push({ pc: pc, name: name, target: tv, note: note });
+    if (!(tv >= 0) || isNaN(tv)) return err(pc + ' 기본 월 목표 매출이 올바르지 않습니다.');
+    list.push({ pc: pc, name: name, account: account, color: color, target: tv, note: note });
   }
   var btn = document.getElementById('saveCompaniesBtn');
   btn.disabled = true;
@@ -1194,16 +1529,308 @@ function saveCompaniesClick() {
         err((res && res.message) || '저장에 실패했습니다.');
         return;
       }
-      msg.textContent = '회사 설정을 저장했습니다.'; msg.className = 'msg ok';
-      toast('회사 설정을 저장했습니다.');
+      msg.textContent = '회사 정보를 저장했습니다.'; msg.className = 'msg ok';
+      toast('회사 정보를 저장했습니다.');
       loadData(MONTH);
     })
-    .catch(function (e2) {
-      btn.disabled = false;
-      err('서버 오류: ' + (e2 && e2.message ? e2.message : e2));
-    });
+    .catch(function (e2) { btn.disabled = false; err('서버 오류: ' + (e2 && e2.message ? e2.message : e2)); });
 }
 
+/* ----- 매입항목 ----- */
+function renderAdminItems() {
+  var box = document.getElementById('itemList');
+  if (!box || !DATA) return;
+  var items = ALL_ITEMS.length ? ALL_ITEMS : getActiveItems().map(function (nm, idx) { return { name: nm, active: true, order: idx + 1 }; });
+  if (!items.length) { box.innerHTML = '<div class="empty">등록된 매입 항목이 없습니다.</div>'; return; }
+  var html = '';
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    html += '<div class="item-row" data-name="' + esc(it.name) + '">';
+    html += '<span class="item-ord num">' + (i + 1) + '</span>';
+    html += '<input type="text" class="item-name" maxlength="30" value="' + esc(it.name) + '" aria-label="매입 항목 이름">';
+    html += '<span class="badge ' + (it.active ? 'ok' : 'off') + ' item-badge">' + (it.active ? '활성' : '비활성') + '</span>';
+    html += '<span class="item-btns">' +
+      '<button type="button" class="btn sm item-rename">이름 저장</button>' +
+      '<button type="button" class="btn sm sec item-toggle" data-active="' + (it.active ? '1' : '0') + '">' + (it.active ? '비활성' : '활성') + '</button>' +
+      '<button type="button" class="btn sm danger item-del">삭제</button>' +
+      '</span></div>';
+  }
+  box.innerHTML = html;
+  var msg = document.getElementById('itemMsg');
+  if (msg) { msg.textContent = ''; msg.className = 'msg'; }
+}
+function adminItemMsg(t, isErr) {
+  var msg = document.getElementById('itemMsg');
+  if (msg) { msg.textContent = t; msg.className = 'msg' + (isErr ? ' err' : ' ok'); }
+  toast(t, !!isErr);
+}
+function addItemClick() {
+  var input = document.getElementById('newItemName');
+  var nm = (input.value || '').trim();
+  if (!nm) { adminItemMsg('추가할 매입 항목 이름을 입력해 주세요.', true); return; }
+  var btn = document.getElementById('addItemBtn');
+  btn.disabled = true;
+  apiCall('addPurchaseItem', [nm]).then(function (res) {
+    btn.disabled = false;
+    if (!res || !res.ok) {
+      if (res && res.code === 'AUTH') { clearSession(); showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false); return; }
+      adminItemMsg((res && res.message) || '항목 추가에 실패했습니다.', true);
+      return;
+    }
+    input.value = '';
+    toast('매입 항목을 추가했습니다: ' + nm);
+    loadData(MONTH);
+  }).catch(function (e2) { btn.disabled = false; adminItemMsg('서버 오류: ' + (e2 && e2.message ? e2.message : e2), true); });
+}
+function onItemListClick(ev) {
+  var row = ev.target.closest ? ev.target.closest('.item-row') : null;
+  if (!row) return;
+  var oldName = row.getAttribute('data-name');
+  var btn = ev.target.closest('button');
+  if (!btn) return;
+  if (btn.classList.contains('item-rename')) {
+    var newName = row.querySelector('.item-name').value.trim();
+    if (!newName) { adminItemMsg('항목 이름을 입력해 주세요.', true); return; }
+    if (newName === oldName) { adminItemMsg('변경된 이름이 없습니다.', false); return; }
+    btn.disabled = true;
+    apiCall('renamePurchaseItem', [oldName, newName]).then(function (res) {
+      btn.disabled = false;
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { clearSession(); showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false); return; }
+        adminItemMsg((res && res.message) || '이름 변경에 실패했습니다.', true);
+        return;
+      }
+      toast('항목 이름을 변경했습니다: ' + oldName + ' → ' + newName + ' (매입 ' + fmtNum(res.renamedPurchases || 0) + '건 · 고정비 템플릿 ' + fmtNum(res.renamedTemplates || 0) + '건 반영)');
+      if (FILTER.item === oldName) FILTER.item = newName;
+      loadData(MONTH);
+    }).catch(function (e2) { btn.disabled = false; adminItemMsg('서버 오류: ' + (e2 && e2.message ? e2.message : e2), true); });
+    return;
+  }
+  if (btn.classList.contains('item-toggle')) {
+    var isActive = btn.getAttribute('data-active') === '1';
+    btn.disabled = true;
+    apiCall('setPurchaseItemActive', [oldName, !isActive]).then(function (res) {
+      btn.disabled = false;
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { clearSession(); showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false); return; }
+        adminItemMsg((res && res.message) || '상태 변경에 실패했습니다.', true);
+        return;
+      }
+      toast(oldName + ' 항목을 ' + (!isActive ? '활성' : '비활성') + '으로 변경했습니다.');
+      loadData(MONTH);
+    }).catch(function (e2) { btn.disabled = false; adminItemMsg('서버 오류: ' + (e2 && e2.message ? e2.message : e2), true); });
+    return;
+  }
+  if (btn.classList.contains('item-del')) {
+    askConfirm('매입 항목「' + oldName + '」을(를) 삭제할까요?\n이미 매입 내역이나 고정비 템플릿에서 사용 중이면 삭제 대신 비활성으로 전환해 주세요.', function () {
+      apiCall('deletePurchaseItem', [oldName]).then(function (res) {
+        if (!res || !res.ok) {
+          if (res && res.code === 'AUTH') { clearSession(); showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false); return; }
+          adminItemMsg((res && res.message) || '삭제에 실패했습니다.', true);
+          return;
+        }
+        toast('매입 항목을 삭제했습니다: ' + oldName);
+        if (FILTER.item === oldName) FILTER.item = '';
+        loadData(MONTH);
+      }).catch(function (e2) { adminItemMsg('서버 오류: ' + (e2 && e2.message ? e2.message : e2), true); });
+    });
+  }
+}
+
+/* ----- 고정비 템플릿 ----- */
+function populateFixedSelects() {
+  if (!DATA) return;
+  var comps = DATA.companies || [];
+  var pcSel = document.getElementById('fxPc');
+  if (pcSel) {
+    var curP = pcSel.value;
+    pcSel.innerHTML = comps.map(function (c) {
+      return '<option value="' + esc(c.pc) + '">' + esc(c.name) + ' (' + esc(c.pc) + ')</option>';
+    }).join('');
+    if (curP && comps.some(function (c) { return c.pc === curP; })) pcSel.value = curP;
+    else pcSel.value = '1번';
+  }
+  var itemSel = document.getElementById('fxItem');
+  if (itemSel) {
+    var curI = itemSel.value;
+    var names = getActiveItems().slice();
+    var ed = null;
+    if (FIXED_EDIT_ID) {
+      for (var i = 0; i < FIXED_TEMPLATES.length; i++) if (FIXED_TEMPLATES[i].id === FIXED_EDIT_ID) ed = FIXED_TEMPLATES[i];
+      if (ed && names.indexOf(ed.item) < 0) names.push(ed.item);
+    }
+    itemSel.innerHTML = names.map(function (nm) { return '<option value="' + esc(nm) + '">' + esc(nm) + '</option>'; }).join('');
+    if (curI && names.indexOf(curI) >= 0) itemSel.value = curI;
+    else if (ed && ed.item) itemSel.value = ed.item;
+  }
+  var dueSel = document.getElementById('fxDue');
+  if (dueSel && !dueSel.options.length) {
+    var opts = '';
+    for (var d = 1; d <= 31; d++) opts += '<option value="' + d + '">' + d + '일</option>';
+    dueSel.innerHTML = opts;
+    dueSel.value = '1';
+  }
+}
+function renderAdminFixed() {
+  if (!DATA) return;
+  populateFixedSelects();
+  var wrap = document.getElementById('fixedTableWrap');
+  var cnt = document.getElementById('fixedCount');
+  if (cnt) cnt.textContent = '(' + FIXED_TEMPLATES.length + '건)';
+  if (!wrap) return;
+  if (!FIXED_TEMPLATES.length) {
+    wrap.innerHTML = '<div class="empty">등록된 고정비 템플릿이 없습니다.<br>위 입력 폼에서 임대료·인건비·고정 광고비 등을 등록해 보세요.</div>';
+  } else {
+    var html = '<table class="tbl"><thead><tr><th>회사</th><th>항목</th><th>거래처</th><th class="r">금액</th><th>메모</th><th class="r">납부일</th><th class="r">관리</th></tr></thead><tbody>';
+    for (var i = 0; i < FIXED_TEMPLATES.length; i++) {
+      var t = FIXED_TEMPLATES[i];
+      var cname = companyByPc(t.pc) ? companyByPc(t.pc).name : t.pc;
+      html += '<tr>' +
+        '<td style="white-space:nowrap"><span class="dot" style="background:' + companyColorSafe(t.pc) + ';margin-right:5px"></span>' + esc(cname) + '</td>' +
+        '<td style="white-space:nowrap">' + esc(t.item) + '</td>' +
+        '<td>' + esc(t.vendor || '—') + '</td>' +
+        '<td class="r num t-amt">' + fmtWon(t.amount) + '</td>' +
+        '<td class="t-memo">' + esc(t.memo || '') + '</td>' +
+        '<td class="r num">' + esc(String(t.dueDay)) + '일</td>' +
+        '<td class="t-actions"><button type="button" class="btn sm sec fx-edit" data-id="' + esc(t.id) + '">수정</button> ' +
+        '<button type="button" class="btn sm danger fx-del" data-id="' + esc(t.id) + '">삭제</button></td></tr>';
+    }
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+  }
+  var am = document.getElementById('fxApplyMonth');
+  if (am && !am.value) am.value = ADMIN_TARGET_MONTH || DATA.meta.month;
+}
+function resetFixedForm() {
+  FIXED_EDIT_ID = null;
+  var t = document.getElementById('fixedFormTitle'); if (t) t.textContent = '고정비 템플릿 등록';
+  var s = document.getElementById('fxSubmit'); if (s) { s.textContent = '등록'; s.disabled = false; }
+  var c = document.getElementById('fxCancel'); if (c) c.hidden = true;
+  var v = document.getElementById('fxVendor'); if (v) v.value = '';
+  var a = document.getElementById('fxAmount'); if (a) a.value = '';
+  var m = document.getElementById('fxMemo'); if (m) m.value = '';
+  var d = document.getElementById('fxDue'); if (d) d.value = '1';
+  var msg = document.getElementById('fxFormMsg'); if (msg) { msg.textContent = ''; msg.className = 'msg'; }
+}
+function submitFixedTemplate(ev) {
+  if (ev) ev.preventDefault();
+  var msg = document.getElementById('fxFormMsg');
+  function err(t) { msg.textContent = t; msg.className = 'msg err'; }
+  var rec = {
+    pc: document.getElementById('fxPc').value,
+    item: document.getElementById('fxItem').value,
+    vendor: document.getElementById('fxVendor').value.trim(),
+    amount: document.getElementById('fxAmount').value,
+    memo: document.getElementById('fxMemo').value.trim(),
+    dueDay: document.getElementById('fxDue').value
+  };
+  if (PCS.indexOf(rec.pc) < 0) return err('회사를 선택해 주세요.');
+  if (!rec.item) return err('항목을 선택해 주세요.');
+  if (!(Number(rec.amount) >= 1)) return err('금액은 1원 이상 입력해 주세요.');
+  var btn = document.getElementById('fxSubmit');
+  btn.disabled = true;
+  msg.textContent = '저장 중...'; msg.className = 'msg';
+  var editing = !!FIXED_EDIT_ID;
+  var req = editing ? apiCall('updateFixedTemplate', [FIXED_EDIT_ID, rec]) : apiCall('addFixedTemplate', [rec]);
+  req.then(function (res) {
+    btn.disabled = false;
+    if (!res || !res.ok) {
+      if (res && res.code === 'AUTH') { clearSession(); showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false); return; }
+      err((res && res.message) || '저장에 실패했습니다.');
+      return;
+    }
+    toast(editing ? '고정비 템플릿을 수정했습니다.' : '고정비 템플릿을 등록했습니다.');
+    resetFixedForm();
+    loadData(MONTH);
+  }).catch(function (e2) { btn.disabled = false; err('서버 오류: ' + (e2 && e2.message ? e2.message : e2)); });
+}
+function editFixedTemplate(id) {
+  var t = null;
+  for (var i = 0; i < FIXED_TEMPLATES.length; i++) if (FIXED_TEMPLATES[i].id === id) t = FIXED_TEMPLATES[i];
+  if (!t) { toast('템플릿을 찾을 수 없습니다.', true); return; }
+  FIXED_EDIT_ID = id;
+  populateFixedSelects();
+  document.getElementById('fixedFormTitle').textContent = '고정비 템플릿 수정';
+  document.getElementById('fxSubmit').textContent = '수정 저장';
+  document.getElementById('fxCancel').hidden = false;
+  document.getElementById('fxPc').value = t.pc;
+  var itemSel = document.getElementById('fxItem');
+  var has = false;
+  for (var j = 0; j < itemSel.options.length; j++) if (itemSel.options[j].value === t.item) has = true;
+  if (!has) itemSel.innerHTML += '<option value="' + esc(t.item) + '">' + esc(t.item) + '</option>';
+  itemSel.value = t.item;
+  document.getElementById('fxVendor').value = t.vendor || '';
+  document.getElementById('fxAmount').value = t.amount;
+  document.getElementById('fxMemo').value = t.memo || '';
+  document.getElementById('fxDue').value = String(t.dueDay || 1);
+  try { document.getElementById('fixedForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+}
+function deleteFixedTemplate(id) {
+  var t = null;
+  for (var i = 0; i < FIXED_TEMPLATES.length; i++) if (FIXED_TEMPLATES[i].id === id) t = FIXED_TEMPLATES[i];
+  if (!t) return;
+  askConfirm('이 고정비 템플릿을 삭제할까요?\n\n' + t.pc + ' · ' + t.item + ' · ' + (t.vendor || '—') + ' · ' + fmtWon(t.amount), function () {
+    apiCall('deleteFixedTemplate', [id]).then(function (res) {
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { clearSession(); showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false); return; }
+        toast((res && res.message) || '삭제에 실패했습니다.', true);
+        return;
+      }
+      if (FIXED_EDIT_ID === id) resetFixedForm();
+      toast('고정비 템플릿을 삭제했습니다.');
+      loadData(MONTH);
+    }).catch(function (e2) { toast('서버 오류: ' + (e2 && e2.message ? e2.message : e2), true); });
+  });
+}
+function applyFixedTemplatesClick() {
+  var msg = document.getElementById('fxApplyMsg');
+  function err(t) { msg.textContent = t; msg.className = 'msg err'; }
+  var m = document.getElementById('fxApplyMonth').value;
+  if (!m) return err('고정비를 등록할 월을 선택해 주세요.');
+  if (!FIXED_TEMPLATES.length) return err('먼저 고정비 템플릿을 등록해 주세요.');
+  askConfirm(m + ' 월에 고정비 템플릿 ' + FIXED_TEMPLATES.length + '건을 매입비용으로 일괄 등록합니다.\n같은 월에 이미 등록된 항목은 중복 등록하지 않고 건너뜁니다.', function () {
+    var btn = document.getElementById('fxApplyBtn');
+    btn.disabled = true;
+    msg.textContent = '일괄 등록 중...'; msg.className = 'msg';
+    apiCall('applyFixedTemplates', [m]).then(function (res) {
+      btn.disabled = false;
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { clearSession(); showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false); return; }
+        err((res && res.message) || '일괄 등록에 실패했습니다.');
+        return;
+      }
+      var txt = res.month + ' · 신규 ' + fmtNum(res.createdCount) + '건 등록(' + fmtWon(res.totalAmount) + ')' + (res.skippedCount ? ' · 중복 ' + fmtNum(res.skippedCount) + '건 건너뜀' : '');
+      msg.textContent = txt; msg.className = 'msg ok';
+      toast(txt);
+      loadData(MONTH);
+    }).catch(function (e2) { btn.disabled = false; err('서버 오류: ' + (e2 && e2.message ? e2.message : e2)); });
+  });
+}
+
+/* ----- 데이터·보안 ----- */
+function maskAccessKey(k) {
+  k = String(k || '');
+  if (!k) return '없음';
+  if (k.length <= 8) return k.slice(0, 2) + '••••';
+  var mid = '';
+  for (var i = 0; i < Math.max(4, k.length - 8); i++) mid += '•';
+  return k.slice(0, 4) + mid + k.slice(-4);
+}
+function renderAdminSecurity() {
+  var box = document.getElementById('securityStatus');
+  if (!box) return;
+  var expTxt = '—';
+  if (EXPIRES_AT) {
+    var d = new Date(EXPIRES_AT);
+    try { expTxt = d.toLocaleString('ko-KR', { hour12: false }); } catch (e) { expTxt = d.toISOString(); }
+    expTxt += ' (약 ' + Math.max(0, Math.ceil((EXPIRES_AT - Date.now()) / 3600000)) + '시간 남음)';
+  }
+  box.innerHTML =
+    '<div class="kv"><b>로그인 세션 만료 시각</b><span class="num">' + esc(expTxt) + '</span></div>' +
+    '<div class="kv"><b>현재 접근 키</b><span class="num">' + esc(maskAccessKey(ACCESS_KEY)) + ' <span class="badge">마스킹</span></span></div>' +
+    '<div class="kv"><b>저장된 접근 키</b><span>' + (loadStoredKey() ? '브라우저에 저장됨' : '저장 안 됨') + ' · <span class="badge ' + (API_MODE ? 'ok' : '') + '">' + (API_MODE ? 'GitHub Pages 연결' : 'Apps Script 직접 실행') + '</span></span></div>' +
+    '<div class="kv"><b>보안 정책</b><span>접근 키 + 12시간 세션 · PIN 5회 연속 실패 시 10분 잠금</span></div>';
+}
 function syncClick() {
   var msg = document.getElementById('syncMsg');
   function err(t) { msg.textContent = t; msg.className = 'msg err'; }
@@ -1233,7 +1860,6 @@ function syncClick() {
       });
   });
 }
-
 function changePinClick() {
   var msg = document.getElementById('pinMsg');
   function err(t) { msg.textContent = t; msg.className = 'msg err'; }
@@ -1274,7 +1900,7 @@ function switchTab(name, skipRender) {
   for (var i = 0; i < btns.length; i++) {
     btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === name);
   }
-  var tabs = ['dashboard', 'detail', 'purchase', 'settings'];
+  var tabs = ['dashboard', 'detail', 'purchase', 'admin'];
   for (var j = 0; j < tabs.length; j++) {
     var sec = document.getElementById('tab-' + tabs[j]);
     if (sec) sec.hidden = (tabs[j] !== name);
@@ -1283,8 +1909,9 @@ function switchTab(name, skipRender) {
     if (name === 'dashboard') renderDashboard();
     if (name === 'detail') renderDetail();
     if (name === 'purchase') renderPurchase();
-    if (name === 'settings') renderSettings();
+    if (name === 'admin') renderAdmin();
   }
+  if (skipRender && name === 'admin' && DATA) applyAdminSubVisibility();
   if (DATA && DATA.meta && ACTIVE === 'dashboard') {
     requestAnimationFrame(function () { buildDailyChart(); buildPlatformChart(); });
   }
@@ -1383,6 +2010,91 @@ function bindEvents() {
     if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
     showLogin('로그아웃되었습니다.', false);
   });
+  document.getElementById('clearKeyBtn').addEventListener('click', function () {
+    askConfirm('저장된 접근 키와 세션을 초기화할까요?\n초기화 후에는 발급받은 전체 주소(?key= 포함)로 다시 접속해야 합니다.', function () {
+      clearSession();
+      try { window.localStorage.removeItem(LS_ACCESS_KEY); } catch (e) {}
+      ACCESS_KEY = '';
+      DATA = null;
+      EDIT_ID = null;
+      FILTER = { month: '', pc: '', item: '' };
+      showLogin('저장된 접근 키를 초기화했습니다. 발급받은 전체 주소로 다시 접속해 주세요.', true);
+    });
+  });
+
+  /* 관리자 — 하위 탭 */
+  document.getElementById('adminSubtabs').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button[data-sub]') : null;
+    if (!b) return;
+    switchAdminSub(b.getAttribute('data-sub'));
+  });
+
+  /* 관리자 — 월별목표 */
+  document.getElementById('mtMonth').addEventListener('change', function () {
+    if (!this.value) return;
+    ADMIN_TARGET_MONTH = this.value;
+    renderAdminTargets();
+  });
+  document.getElementById('mtEditor').addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t && (t.classList.contains('mt-target') || t.classList.contains('mt-rate'))) updateAdminTargetSummary();
+    if (t && t.classList.contains('mt-target')) {
+      var row = t.closest('.target-edit');
+      var badge = row ? row.querySelector('.mt-badge') : null;
+      if (badge) {
+        var hasVal = numFromInput(t.value) != null;
+        badge.className = 'badge mt-badge ' + (hasVal ? 'monthly' : '');
+        badge.textContent = hasVal ? (targetOverrideFor(ADMIN_TARGET_MONTH, row.getAttribute('data-pc')) ? '월별목표 적용' : '저장 전 (새 월별목표)') : '기본값 적용';
+      }
+    }
+  });
+  document.getElementById('mtEditor').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('button') : null;
+    if (!btn) return;
+    var row = btn.closest('.target-edit');
+    if (!row) return;
+    if (btn.classList.contains('mt-save')) saveAdminTargetRow(row);
+    else if (btn.classList.contains('mt-del')) deleteAdminTargetRow(row);
+  });
+
+  /* 관리자 — 회사정보 색상 피커 동기화 */
+  document.getElementById('companyEditList').addEventListener('input', function (ev) {
+    var t = ev.target;
+    var row = t && t.closest ? t.closest('.company-edit') : null;
+    if (!row) return;
+    var pick = row.querySelector('.ce-color-pick');
+    var txt = row.querySelector('.ce-color');
+    var dot = row.querySelector('.ce-dot');
+    if (t.classList.contains('ce-color-pick')) {
+      if (txt) txt.value = t.value.toUpperCase();
+      if (dot) dot.style.background = t.value;
+    } else if (t.classList.contains('ce-color')) {
+      var v = (t.value || '').trim();
+      if (/^#[0-9A-Fa-f]{6}$/.test(v)) {
+        if (pick) pick.value = v;
+        if (dot) dot.style.background = v;
+      }
+    }
+  });
+
+  /* 관리자 — 매입항목 */
+  document.getElementById('addItemBtn').addEventListener('click', addItemClick);
+  document.getElementById('newItemName').addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); addItemClick(); }
+  });
+  document.getElementById('itemList').addEventListener('click', onItemListClick);
+
+  /* 관리자 — 고정비 템플릿 */
+  document.getElementById('fixedForm').addEventListener('submit', submitFixedTemplate);
+  document.getElementById('fxCancel').addEventListener('click', function () { resetFixedForm(); });
+  document.getElementById('fixedTableWrap').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('button') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    if (btn.classList.contains('fx-edit')) editFixedTemplate(id);
+    else if (btn.classList.contains('fx-del')) deleteFixedTemplate(id);
+  });
+  document.getElementById('fxApplyBtn').addEventListener('click', applyFixedTemplatesClick);
 
   document.getElementById('modalCancel').addEventListener('click', closeModal);
   document.getElementById('modalOk').addEventListener('click', function () {
@@ -1398,7 +2110,8 @@ function bindEvents() {
   });
 }
 
-function readKeyFromUrl() {
+/* KEY_INIT_START */
+function readKeyFromUrl_() {
   try {
     var sp = new URLSearchParams(window.location.search);
     var k = sp.get('key') || '';
@@ -1409,11 +2122,8 @@ function readKeyFromUrl() {
     return String(k || '').trim();
   } catch (e) { return ''; }
 }
-function loadStoredKey() {
-  try { return window.localStorage.getItem(LS_ACCESS_KEY) || ''; } catch (e) { return ''; }
-}
-function saveKeyAndCleanUrl(k) {
-  try { window.localStorage.setItem(LS_ACCESS_KEY, k); } catch (e) {}
+function saveKeyAndCleanUrl_(k) {
+  saveStoredKey(k);
   try {
     var sp = new URLSearchParams(window.location.search);
     sp.delete('key');
@@ -1426,15 +2136,33 @@ function saveKeyAndCleanUrl(k) {
     window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + hash);
   } catch (e) {}
 }
+function resolveInitialKey_() {
+  var urlKey = readKeyFromUrl_();
+  if (urlKey) {
+    saveKeyAndCleanUrl_(urlKey);
+    return urlKey;
+  }
+  return loadStoredKey();
+}
+/* KEY_INIT_END */
+
+function detectAdminMode_() {
+  try {
+    var h = String(window.location.hash || '');
+    if (/admin/i.test(h)) return true;
+    if (API_MODE) {
+      var sp = new URLSearchParams(window.location.search);
+      if (String(sp.get('mode') || '').toLowerCase() === 'admin') return true;
+      if (sp.get('admin') === '1') return true;
+    }
+  } catch (e) {}
+  return false;
+}
 
 document.addEventListener('DOMContentLoaded', function () {
-  var urlKey = readKeyFromUrl();
-  if (urlKey) {
-    ACCESS_KEY = urlKey;
-    saveKeyAndCleanUrl(urlKey);
-  } else {
-    ACCESS_KEY = loadStoredKey();
-  }
+  ACCESS_KEY = resolveInitialKey_();
+  START_ADMIN = detectAdminMode_();
+  if (START_ADMIN) ACTIVE = 'admin';
   populateStaticItemSelect();
   bindEvents();
   if (!ACCESS_KEY) {
