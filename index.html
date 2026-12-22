@@ -268,6 +268,70 @@ button,input,select{font-family:inherit; font-size:14px}
 .sec-status .kv b{color:#334155; font-weight:700}
 .sec-status .kv span{color:var(--muted); word-break:break-all; text-align:right}
 
+/* live & team (v5) */
+.auto-toggle{font-size:12px; color:#334155; font-weight:700; gap:5px; cursor:pointer}
+.auto-toggle input{width:15px; height:15px; accent-color:var(--navy); margin:0}
+.pc-bar{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:10px}
+.pc-pill{display:flex; align-items:center; gap:6px; flex-wrap:wrap; background:#fff; border:1px solid var(--line); border-radius:11px; padding:8px 10px; font-size:12px; min-width:0; box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.pc-pill b{font-size:12.5px; white-space:nowrap}
+.pc-pill .pc-dot{width:8px; height:8px; border-radius:50%; background:#94A3B8; flex:0 0 auto}
+.pc-pill.online .pc-dot{background:#10B981}
+.pc-pill.offline .pc-dot{background:#94A3B8}
+.pc-pill.warn .pc-dot{background:#F59E0B}
+.pc-pill .pc-state{font-weight:700; color:#334155; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.pc-pill.online .pc-state{color:#047857}
+.pc-pill.warn .pc-state{color:#B45309}
+.pc-pill.offline .pc-state{color:#64748B}
+.pc-pill .pc-sub{font-size:11px; color:var(--muted); width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.live-filters{margin-bottom:8px}
+.live-filters .live-search{flex:1 1 180px}
+.live-filters .live-search input{flex:1 1 auto; min-width:0; width:100%}
+.live-list{display:flex; flex-direction:column; gap:8px}
+.live-item{border:1px solid var(--line); border-radius:11px; padding:9px 11px; background:#FCFDFE}
+.li-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.li-time{font-weight:800; font-size:13.5px}
+.li-store{font-size:12px; color:#334155; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:160px}
+.li-amt{margin-left:auto; font-weight:800; font-size:13.5px; white-space:nowrap}
+.plat-badge{display:inline-block; font-size:10.5px; font-weight:800; border-radius:999px; padding:2px 8px; color:#fff; white-space:nowrap}
+.li-no{font-size:11.5px; color:var(--muted); font-weight:600; margin-top:3px; word-break:break-all}
+.li-menu{margin-top:5px; font-size:12.5px; color:#334155; line-height:1.5}
+.li-menu-text{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-wrap; word-break:break-word}
+.live-item.open .li-menu-text{display:block; -webkit-line-clamp:unset; overflow:visible}
+.li-toggle{margin-top:3px; border:0; background:none; color:var(--blue); font-size:11.5px; font-weight:700; cursor:pointer; padding:2px 0}
+.small-links{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; font-size:11.5px; color:var(--muted); padding:2px 4px}
+.small-links a{color:#334155; text-decoration:underline; font-weight:600}
+.team-timeline{max-height:56vh; min-height:180px; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:6px; display:flex; flex-direction:column; gap:6px; background:#F8FAFC; border:1px solid var(--line2); border-radius:11px}
+.tm{display:flex; gap:7px; max-width:100%}
+.tm-av{width:26px; height:26px; border-radius:50%; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; background:#E2E8F0; color:#475569}
+.tm-body{min-width:0; max-width:calc(100% - 36px); background:#fff; border:1px solid var(--line); border-radius:11px; padding:7px 9px}
+.tm-meta{display:flex; align-items:center; gap:5px; flex-wrap:wrap; font-size:11px; color:var(--muted); margin-bottom:2px}
+.tm-who{font-weight:800; font-size:11.5px; color:#334155}
+.tm-tag{font-size:10px; font-weight:800; border-radius:999px; padding:1px 6px; border:1px solid var(--line); background:#F1F5F9; color:#475569; white-space:nowrap}
+.tm-tag.type-notice{background:#FEF3C7; border-color:#FDE68A; color:#92400E}
+.tm-tag.type-report{background:#ECFDF5; border-color:#A7F3D0; color:#047857}
+.tm-tag.type-alert{background:#FEF2F2; border-color:#FECACA; color:#B91C1C}
+.tm-tag.type-unrec{background:#FFF7ED; border-color:#FDBA74; color:#9A3412}
+.tm-target{font-size:10px; font-weight:700; color:#334155; background:#EEF2F7; border-radius:999px; padding:1px 6px; white-space:nowrap}
+.tm-cmd{font-size:10px; font-weight:700; color:#1D4ED8; white-space:nowrap}
+.tm-content{font-size:12.5px; line-height:1.5; white-space:pre-wrap; word-break:break-word; color:#1E293B}
+.tm-content.clamp{display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden}
+.tm.mine{flex-direction:row-reverse}
+.tm.mine .tm-body{background:#FFFBEB; border-color:#FDE68A}
+.tm.mine .tm-av{background:#B45309; color:#fff}
+.tm.mine .tm-meta{justify-content:flex-end}
+.tm.type-alert .tm-body{border-color:#FECACA; background:#FFF7F7}
+.tm.type-unrec .tm-body{border-color:#FDBA74; background:#FFF8F1}
+.tm.from-leader .tm-av{background:#DBEAFE; color:#1D4ED8}
+.tm-more{margin-top:3px; border:0; background:none; color:var(--blue); font-size:11.5px; font-weight:700; cursor:pointer; padding:0}
+.team-write{margin-top:10px}
+.team-write-row{display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap; margin-top:8px}
+.team-write-row select{border:1px solid #CBD5E1; border-radius:9px; padding:9px 8px; background:#fff; font-size:13px}
+.team-write-row textarea{flex:1 1 200px; min-width:0; min-height:44px; border:1px solid #CBD5E1; border-radius:9px; padding:9px 10px; font-family:inherit; font-size:13.5px; resize:vertical; outline:none}
+.team-write-row textarea:focus{border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.team-write-row .btn{flex:0 0 auto}
+.team-empty{text-align:center; color:var(--muted); font-size:12.5px; padding:22px 10px}
+.team-filters{margin:0 0 8px}
+
 /* responsive */
 @media (max-width: 980px){
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -287,6 +351,12 @@ button,input,select{font-family:inherit; font-size:14px}
   .tabs{top:53px}
   .target-grid{grid-template-columns:1fr 1fr}
   .target-grid .fld:last-child{grid-column:1 / -1}
+  .pc-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team-timeline{max-height:52vh}
+  .live-filters .fld-inline{flex:1 1 38%}
+  .live-filters .live-search{flex:1 1 100%}
+  .live-filters .live-search input{width:100%}
+  .li-store{max-width:110px}
 }
 </style>
 </head>
@@ -325,6 +395,8 @@ button,input,select{font-family:inherit; font-size:14px}
   <nav class="tabs" id="tabNav">
     <button type="button" data-tab="dashboard" class="active">통합 대시보드</button>
     <button type="button" data-tab="detail">회사별 상세</button>
+    <button type="button" data-tab="live">실시간 주문</button>
+    <button type="button" data-tab="team">소통방</button>
     <button type="button" data-tab="purchase">매입 비용</button>
     <button type="button" data-tab="admin" class="admin-tab">관리자</button>
   </nav>
@@ -333,6 +405,73 @@ button,input,select{font-family:inherit; font-size:14px}
 
     <section id="tab-dashboard" class="tab-view"></section>
     <section id="tab-detail" class="tab-view" hidden></section>
+
+    <!-- 실시간 주문 (v5, 읽기 전용) -->
+    <section id="tab-live" class="tab-view" hidden>
+      <div class="section-head">
+        <div><h2>실시간 주문</h2><div class="sub">오늘 실시간주문 시트 기준 · 읽기 전용 (주문수집 서버·매장 PC는 건드리지 않습니다)</div></div>
+        <div class="head-tools">
+          <label class="mini auto-toggle"><input type="checkbox" id="liveAuto" checked> 자동 갱신 <span class="sub">10초</span></label>
+          <button type="button" class="btn sec sm" id="liveRefreshBtn">새로고침</button>
+        </div>
+      </div>
+      <div class="kpi-grid kpi-grid-3" id="liveSummary"></div>
+      <div class="pc-bar" id="livePcs"></div>
+      <div class="card">
+        <div class="filters live-filters">
+          <label class="fld fld-inline"><span>PC</span><select id="livePc"><option value="">전체 PC</option></select></label>
+          <label class="fld fld-inline"><span>플랫폼</span><select id="livePlatform"><option value="">전체 플랫폼</option></select></label>
+          <label class="fld fld-inline live-search"><span>검색</span><input type="search" id="liveSearch" placeholder="주문번호 · 매장명 · 메뉴" maxlength="40"></label>
+        </div>
+        <div class="summary" id="liveStatus">불러오는 중…</div>
+        <div class="live-list" id="liveList"></div>
+      </div>
+      <div class="small-links" style="margin-top:8px">
+        <span>원본 화면(별도 탭):</span>
+        <a data-v44="tv" href="#" target="_blank" rel="noopener noreferrer">TV 모니터</a>
+        <a data-v44="rider" href="#" target="_blank" rel="noopener noreferrer">라이더</a>
+        <a data-v44="check" href="#" target="_blank" rel="noopener noreferrer">포장 검수</a>
+        <a data-v44="team" href="#" target="_blank" rel="noopener noreferrer">소통방 원본</a>
+      </div>
+    </section>
+
+    <!-- 소통방 (v5, 읽기 + 대표 메시지 전송) -->
+    <section id="tab-team" class="tab-view" hidden>
+      <div class="section-head">
+        <div><h2>소통방</h2><div class="sub">PC상태 · 팀소통 시트 조회 (대표 · 팀장 · 1~4번 PC · 시스템)</div></div>
+        <div class="head-tools">
+          <label class="mini auto-toggle"><input type="checkbox" id="teamAuto" checked> 자동 갱신 <span class="sub">15초</span></label>
+          <button type="button" class="btn sec sm" id="teamRefreshBtn">새로고침</button>
+        </div>
+      </div>
+      <div class="pc-bar" id="teamPcs"></div>
+      <div class="card">
+        <div class="chips team-filters" id="teamFilters">
+          <button type="button" class="chip active" data-filter="all">전체</button>
+          <button type="button" class="chip" data-filter="notice">공지·지시</button>
+          <button type="button" class="chip" data-filter="report">PC 보고</button>
+          <button type="button" class="chip" data-filter="alert">경고·오류</button>
+        </div>
+        <div class="summary" id="teamStatus">불러오는 중…</div>
+        <div class="team-timeline" id="teamTimeline"></div>
+      </div>
+      <div class="card team-write" id="teamWriteCard">
+        <h3>대표 메시지 보내기</h3>
+        <div class="sub">대표 명의로 기존 소통방(팀소통)에 글이 등록됩니다. PC에 내려가는 명령(RESCAN 등)은 이 화면이 아니라 원본 소통방에서 보냅니다.</div>
+        <div class="team-write-row">
+          <select id="teamTarget" aria-label="대상">
+            <option value="전체">전체</option>
+            <option value="1번">1번</option>
+            <option value="2번">2번</option>
+            <option value="3번">3번</option>
+            <option value="4번">4번</option>
+          </select>
+          <textarea id="teamMsg" rows="2" maxlength="2000" placeholder="보낼 내용을 입력하세요 (Ctrl+Enter 전송)"></textarea>
+          <button type="button" class="btn" id="teamSendBtn">보내기</button>
+        </div>
+        <div class="msg" id="teamWriteMsg"></div>
+      </div>
+    </section>
 
     <!-- 매입 비용 -->
     <section id="tab-purchase" class="tab-view" hidden>
@@ -489,6 +628,7 @@ button,input,select{font-family:inherit; font-size:14px}
             <button type="button" class="btn sec" id="logoutBtn">로그아웃 (세션 종료)</button>
             <button type="button" class="btn danger" id="clearKeyBtn">저장된 접근 키 초기화</button>
           </div>
+          <div class="sub" style="margin-top:2px">실시간 주문·소통방 탭은 <b>실시간주문 · PC상태 · 팀소통</b> 시트를 읽기 전용으로 조회하며, 대표 메시지만 기존 소통방 서버로 전달합니다.</div>
           <div id="securityMsg" class="msg"></div>
         </div>
       </div>
@@ -534,6 +674,7 @@ var ADMIN_SUB = 'targets';
 var ADMIN_TARGET_MONTH = '';
 var FIXED_EDIT_ID = null;
 var START_ADMIN = false;
+var START_TAB = '';
 
 var PCS = ['1번', '2번', '3번', '4번'];
 var PLATFORMS = ['배민', '쿠팡이츠', '요기요', '땡겨요', '배달특급'];
@@ -1900,21 +2041,28 @@ function switchTab(name, skipRender) {
   for (var i = 0; i < btns.length; i++) {
     btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === name);
   }
-  var tabs = ['dashboard', 'detail', 'purchase', 'admin'];
+  var tabs = ['dashboard', 'detail', 'purchase', 'admin', 'live', 'team'];
   for (var j = 0; j < tabs.length; j++) {
     var sec = document.getElementById('tab-' + tabs[j]);
     if (sec) sec.hidden = (tabs[j] !== name);
   }
+  // 다른 탭으로 이동하면 실시간 주문·소통방 자동 갱신을 멈춘다(과도한 호출 방지)
+  stopLiveTimer_();
+  stopTeamTimer_();
   if (!skipRender && DATA) {
     if (name === 'dashboard') renderDashboard();
     if (name === 'detail') renderDetail();
     if (name === 'purchase') renderPurchase();
     if (name === 'admin') renderAdmin();
+    if (name === 'live') renderLive();
+    if (name === 'team') renderTeam();
   }
   if (skipRender && name === 'admin' && DATA) applyAdminSubVisibility();
   if (DATA && DATA.meta && ACTIVE === 'dashboard') {
     requestAnimationFrame(function () { buildDailyChart(); buildPlatformChart(); });
   }
+  if (DATA && name === 'live') { loadLive(false); startLiveTimer_(); }
+  if (DATA && name === 'team') { loadTeam(false); startTeamTimer_(); }
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 
@@ -2096,6 +2244,44 @@ function bindEvents() {
   });
   document.getElementById('fxApplyBtn').addEventListener('click', applyFixedTemplatesClick);
 
+  /* v5: 실시간 주문 */
+  document.getElementById('liveRefreshBtn').addEventListener('click', function () { loadLive(false); });
+  document.getElementById('liveAuto').addEventListener('change', function () {
+    LIVE_AUTO = !!this.checked;
+    if (LIVE_AUTO) { if (ACTIVE === 'live') { loadLive(true); startLiveTimer_(); } }
+    else stopLiveTimer_();
+    renderLiveList();
+  });
+  document.getElementById('livePc').addEventListener('change', function () { LIVE_FILTER.pc = this.value || ''; renderLiveList(); });
+  document.getElementById('livePlatform').addEventListener('change', function () { LIVE_FILTER.platform = this.value || ''; renderLiveList(); });
+  document.getElementById('liveSearch').addEventListener('input', function () { LIVE_FILTER.q = this.value || ''; renderLiveList(); });
+  document.getElementById('liveList').addEventListener('click', onLiveListClick_);
+
+  /* v5: 소통방 */
+  document.getElementById('teamRefreshBtn').addEventListener('click', function () { loadTeam(false); });
+  document.getElementById('teamAuto').addEventListener('change', function () {
+    TEAM_AUTO = !!this.checked;
+    if (TEAM_AUTO) { if (ACTIVE === 'team') { loadTeam(true); startTeamTimer_(); } }
+    else stopTeamTimer_();
+    renderTeamTimeline();
+  });
+  document.getElementById('teamFilters').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.chip[data-filter]') : null;
+    if (!b) return;
+    TEAM_FILTER = b.getAttribute('data-filter') || 'all';
+    renderTeam();
+  });
+  document.getElementById('teamTimeline').addEventListener('click', onTeamTimelineClick_);
+  document.getElementById('teamSendBtn').addEventListener('click', sendTeamMessage_);
+  document.getElementById('teamMsg').addEventListener('keydown', function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); sendTeamMessage_(); }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { stopLiveTimer_(); stopTeamTimer_(); return; }
+    if (DATA && ACTIVE === 'live') { loadLive(true); startLiveTimer_(); }
+    if (DATA && ACTIVE === 'team') { loadTeam(true); startTeamTimer_(); }
+  });
+
   document.getElementById('modalCancel').addEventListener('click', closeModal);
   document.getElementById('modalOk').addEventListener('click', function () {
     var cb = modalCb;
@@ -2146,6 +2332,23 @@ function resolveInitialKey_() {
 }
 /* KEY_INIT_END */
 
+function detectStartTab_() {
+  try {
+    var h = String(window.location.hash || '').toLowerCase();
+    if (/team/.test(h)) return 'team';
+    if (/live/.test(h)) return 'live';
+    if (/admin/i.test(h)) return 'admin';
+    if (API_MODE) {
+      var sp = new URLSearchParams(window.location.search);
+      var m = String(sp.get('mode') || '').toLowerCase();
+      if (m === 'admin' || sp.get('admin') === '1') return 'admin';
+      if (m === 'live') return 'live';
+      if (m === 'team') return 'team';
+    }
+  } catch (e) {}
+  return '';
+}
+
 function detectAdminMode_() {
   try {
     var h = String(window.location.hash || '');
@@ -2162,7 +2365,8 @@ function detectAdminMode_() {
 document.addEventListener('DOMContentLoaded', function () {
   ACCESS_KEY = resolveInitialKey_();
   START_ADMIN = detectAdminMode_();
-  if (START_ADMIN) ACTIVE = 'admin';
+  START_TAB = detectStartTab_();
+  if (START_TAB) ACTIVE = START_TAB;
   populateStaticItemSelect();
   bindEvents();
   if (!ACCESS_KEY) {
@@ -2179,6 +2383,410 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
+/* ============================== v5: 실시간 주문 · 소통방 ============================== */
+var LIVE = null;
+var LIVE_FILTER = { pc: '', platform: '', q: '' };
+var LIVE_OPEN = {};
+var LIVE_TIMER = null;
+var LIVE_AUTO = true;
+var LIVE_BUSY = false;
+
+var TEAM = null;
+var TEAM_FILTER = 'all';
+var TEAM_OPEN = {};
+var TEAM_TIMER = null;
+var TEAM_AUTO = true;
+var TEAM_BUSY = false;
+
+var LIVE_POLL_MS = 10000;
+var TEAM_POLL_MS = 15000;
+var V44_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxbvA9q1hCapS0hgdGKupvmmqQLvv1b8CvSkVFKXV_VK9riVZcPK3bWTwc7H4bcqjigAQ/exec';
+
+function padNum2_(n) {
+  n = Number(n) || 0;
+  return n < 10 ? '0' + n : String(n);
+}
+function agoText_(sec) {
+  if (sec == null || isNaN(sec)) return '보고 없음';
+  sec = Math.max(0, Math.round(Number(sec)));
+  if (sec < 60) return sec + '초 전';
+  if (sec < 3600) return Math.floor(sec / 60) + '분 전';
+  if (sec < 86400) return Math.floor(sec / 3600) + '시간 전';
+  return Math.floor(sec / 86400) + '일 전';
+}
+function contrastText_(hex) {
+  var c = String(hex || '').replace('#', '');
+  if (c.length !== 6) return '#FFFFFF';
+  var r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 170 ? '#0F172A' : '#FFFFFF';
+}
+
+/* ---------- PC 상태 배지 (실시간 주문 · 소통방 공용) ---------- */
+function pcPillsHtml_(pcs) {
+  var list = (pcs && pcs.length) ? pcs : PCS.map(function (p) {
+    return { pc: p, status: '모름', online: false, staleSec: null, warn: false, comPort: '', lastReport: '', lastOrderAt: '', errorMsg: '' };
+  });
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var p = list[i];
+    var cls, label;
+    if (p.warn) {
+      cls = p.online ? 'warn' : 'offline';
+      label = (p.status || '경고') + (p.online ? '' : ' · 오프라인');
+    } else if (p.online) {
+      cls = 'online';
+      label = '온라인 · 정상';
+    } else {
+      cls = 'offline';
+      label = '오프라인';
+    }
+    var sub = [];
+    if (p.lastReport) {
+      sub.push('보고 ' + (p.online ? agoText_(p.staleSec) : (String(p.lastReport).slice(11, 16) + ' · ' + agoText_(p.staleSec))));
+    } else {
+      sub.push('보고 기록 없음');
+    }
+    if (p.comPort) sub.push(p.comPort);
+    var tip = [];
+    if (p.lastReport) tip.push('마지막 보고 ' + p.lastReport);
+    if (p.lastOrderAt) tip.push('최근 주문 ' + p.lastOrderAt);
+    if (p.errorMsg) tip.push('오류: ' + p.errorMsg);
+    html += '<div class="pc-pill ' + cls + '" title="' + esc(tip.join(' / ')) + '">' +
+      '<span class="pc-dot"></span><b>' + esc(p.pc) + '</b>' +
+      '<span class="pc-state">' + esc(label) + '</span>' +
+      '<span class="pc-sub">' + esc(sub.join(' · ')) + '</span></div>';
+  }
+  return html;
+}
+
+/* ---------- 실시간 주문 ---------- */
+function loadLive(silent) {
+  if (!TOKEN || LIVE_BUSY) return;
+  LIVE_BUSY = true;
+  var st = document.getElementById('liveStatus');
+  if (!silent && !LIVE && st) st.textContent = '불러오는 중…';
+  apiCall('getLiveOrders', [''])
+    .then(function (res) {
+      LIVE_BUSY = false;
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { authExpired_(); return; }
+        if (st) st.textContent = '불러오기 실패: ' + ((res && res.message) || '서버 오류');
+        return;
+      }
+      LIVE = res;
+      if (ACTIVE === 'live') renderLive();
+    })
+    .catch(function (err) {
+      LIVE_BUSY = false;
+      if (st) st.textContent = '서버 오류: ' + (err && err.message ? err.message : err);
+    });
+}
+
+function renderLive() {
+  if (!LIVE) return;
+  var sm = LIVE.summary || { count: 0, amount: 0, lastAt: '' };
+  var byPlat = LIVE.byPlatform || {};
+  var platTxt = PLATFORMS.filter(function (pl) { return byPlat[pl]; }).map(function (pl) { return pl + ' ' + byPlat[pl]; }).join(' · ');
+  var lastTime = sm.lastAt ? String(sm.lastAt).slice(11) : '—';
+  var html = '';
+  html += '<div class="kpi"><div class="k-l">오늘 주문 건수</div><div class="k-v num">' + fmtNum(sm.count) + '건</div><div class="k-s">' + esc(LIVE.date || '') + ' 기준</div></div>';
+  html += '<div class="kpi"><div class="k-l">오늘 매출</div><div class="k-v num">' + fmtWon(sm.amount) + '</div><div class="k-s">' + esc(platTxt || '주문 없음') + '</div></div>';
+  html += '<div class="kpi"><div class="k-l">마지막 주문 시각</div><div class="k-v num">' + esc(lastTime) + '</div><div class="k-s">' + (sm.count ? '오늘 최신 주문 기준' : '오늘 접수된 주문 없음') + '</div></div>';
+  document.getElementById('liveSummary').innerHTML = html;
+  document.getElementById('livePcs').innerHTML = pcPillsHtml_(LIVE.pcs);
+  renderLiveList();
+}
+
+function liveOrderKey_(o) {
+  return String(o.orderNo || '') + '@' + String(o.at || '') + '@' + String(o.pc || '');
+}
+function filteredLiveOrders_() {
+  var orders = (LIVE && LIVE.orders) ? LIVE.orders : [];
+  var f = LIVE_FILTER;
+  var q = String(f.q || '').trim().toLowerCase();
+  var out = [];
+  for (var i = 0; i < orders.length; i++) {
+    var o = orders[i];
+    if (f.pc && o.pc !== f.pc) continue;
+    if (f.platform && o.platform !== f.platform) continue;
+    if (q) {
+      var hay = (String(o.orderNo || '') + ' ' + String(o.store || '') + ' ' + String(o.menu || '')).toLowerCase();
+      if (hay.indexOf(q) < 0) continue;
+    }
+    out.push(o);
+  }
+  return out;
+}
+
+function renderLiveList() {
+  var box = document.getElementById('liveList');
+  if (!box) return;
+  var all = (LIVE && LIVE.orders) ? LIVE.orders : [];
+  var list = filteredLiveOrders_();
+  var sum = 0;
+  for (var a = 0; a < list.length; a++) sum += Number(list[a].amount) || 0;
+
+  var st = document.getElementById('liveStatus');
+  if (st) {
+    var parts = [];
+    var filtered = !!(LIVE_FILTER.pc || LIVE_FILTER.platform || LIVE_FILTER.q);
+    parts.push(filtered ? ('필터 ' + list.length + '건 / 오늘 ' + fmtNum((LIVE && LIVE.summary) ? LIVE.summary.count : all.length) + '건') : ('오늘 ' + fmtNum(all.length) + '건'));
+    parts.push('합계 ' + fmtWon(sum));
+    if (LIVE) parts.push('갱신 ' + String(LIVE.generatedAt || '').slice(11));
+    parts.push(LIVE_AUTO ? ('자동 갱신 ' + (LIVE_POLL_MS / 1000) + '초') : '자동 갱신 꺼짐');
+    st.textContent = parts.join(' · ');
+  }
+
+  if (!list.length) {
+    var msg = !LIVE ? '불러오는 중…' : (all.length ? '조건에 맞는 주문이 없습니다.' : '오늘 접수된 주문이 아직 없습니다.');
+    box.innerHTML = '<div class="empty">' + esc(msg) + '</div>';
+    return;
+  }
+
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var o = list[i];
+    var key = liveOrderKey_(o);
+    var open = !!LIVE_OPEN[key];
+    var menu = String(o.menu || '');
+    var lines = menu.split('\n').filter(function (s) { return s.trim(); });
+    var canToggle = lines.length > 2 || menu.length > 90;
+    var color = PLATFORM_COLORS[o.platform] || '#64748B';
+    html += '<div class="live-item' + (open ? ' open' : '') + '" data-key="' + esc(key) + '">';
+    html += '<div class="li-top">';
+    html += '<span class="li-time num">' + esc(String(o.at || '').slice(11, 16)) + '</span>';
+    html += '<span class="pc-chip">' + esc(o.pc) + '</span>';
+    html += '<span class="plat-badge" style="background:' + esc(color) + ';color:' + contrastText_(color) + '">' + esc(o.platform) + '</span>';
+    if (o.store) html += '<span class="li-store">' + esc(o.store) + '</span>';
+    html += '<span class="li-amt num">' + fmtWon(o.amount) + '</span>';
+    html += '</div>';
+    if (o.orderNo) html += '<div class="li-no num">주문번호 ' + esc(o.orderNo) + '</div>';
+    if (menu.trim()) {
+      html += '<div class="li-menu"><div class="li-menu-text">' + esc(menu) + '</div>';
+      if (canToggle) html += '<button type="button" class="li-toggle">' + (open ? '접기' : '메뉴·옵션 펼치기') + '</button>';
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+  box.innerHTML = html;
+}
+
+function onLiveListClick_(ev) {
+  var b = ev.target.closest ? ev.target.closest('.li-toggle') : null;
+  if (!b) return;
+  var item = b.closest('.live-item');
+  if (!item) return;
+  var key = item.getAttribute('data-key') || '';
+  LIVE_OPEN[key] = !LIVE_OPEN[key];
+  item.classList.toggle('open', !!LIVE_OPEN[key]);
+  b.textContent = LIVE_OPEN[key] ? '접기' : '메뉴·옵션 펼치기';
+}
+
+/* ---------- 소통방 ---------- */
+function loadTeam(silent) {
+  if (!TOKEN || TEAM_BUSY) return;
+  TEAM_BUSY = true;
+  var st = document.getElementById('teamStatus');
+  if (!silent && !TEAM && st) st.textContent = '불러오는 중…';
+  apiCall('getTeamRoom', [''])
+    .then(function (res) {
+      TEAM_BUSY = false;
+      if (!res || !res.ok) {
+        if (res && res.code === 'AUTH') { authExpired_(); return; }
+        if (st) st.textContent = '불러오기 실패: ' + ((res && res.message) || '서버 오류');
+        return;
+      }
+      TEAM = res;
+      if (ACTIVE === 'team') renderTeam();
+    })
+    .catch(function (err) {
+      TEAM_BUSY = false;
+      if (st) st.textContent = '서버 오류: ' + (err && err.message ? err.message : err);
+    });
+}
+
+function teamTypeClass_(t) {
+  if (t === '지시') return 'notice';
+  if (t === '보고') return 'report';
+  if (t === '장애') return 'alert';
+  if (t === '미인식영수증') return 'unrec';
+  return 'chat';
+}
+function teamSenderRole_(s) {
+  if (s === '대표') return 'ceo';
+  if (s === '팀장') return 'leader';
+  if (PCS.indexOf(s) >= 0) return 'pc';
+  return 'system';
+}
+function teamSenderLabel_(s) {
+  if (s === '대표' || s === '팀장') return s;
+  if (PCS.indexOf(s) >= 0) return s + ' PC';
+  return '시스템';
+}
+function teamSenderAv_(s) {
+  if (s === '대표') return '대';
+  if (s === '팀장') return '팀';
+  if (PCS.indexOf(s) >= 0) return String(s).charAt(0);
+  return '시';
+}
+function teamFilterMatch_(m, f) {
+  if (f === 'notice') return m.type === '지시';
+  if (f === 'report') return m.type === '보고';
+  if (f === 'alert') return m.type === '장애' || m.type === '미인식영수증' || teamSenderRole_(m.sender) === 'system';
+  return true;
+}
+
+function renderTeam() {
+  if (!TEAM) return;
+  document.getElementById('teamPcs').innerHTML = pcPillsHtml_(TEAM.pcs);
+  var msgs = TEAM.messages || [];
+  var counts = { all: msgs.length, notice: 0, report: 0, alert: 0 };
+  for (var i = 0; i < msgs.length; i++) {
+    if (teamFilterMatch_(msgs[i], 'notice')) counts.notice++;
+    if (teamFilterMatch_(msgs[i], 'report')) counts.report++;
+    if (teamFilterMatch_(msgs[i], 'alert')) counts.alert++;
+  }
+  var labels = { all: '전체', notice: '공지·지시', report: 'PC 보고', alert: '경고·오류' };
+  var chips = document.querySelectorAll('#teamFilters .chip');
+  for (var c = 0; c < chips.length; c++) {
+    var f = chips[c].getAttribute('data-filter') || 'all';
+    chips[c].classList.toggle('active', f === TEAM_FILTER);
+    chips[c].textContent = labels[f] + ' ' + fmtNum(counts[f] || 0);
+  }
+  var card = document.getElementById('teamWriteCard');
+  if (card) card.hidden = (TEAM.canPost === false);
+  renderTeamTimeline();
+}
+
+function renderTeamTimeline() {
+  var box = document.getElementById('teamTimeline');
+  if (!box) return;
+  var msgs = (TEAM && TEAM.messages) ? TEAM.messages : [];
+  var list = [];
+  for (var i = 0; i < msgs.length; i++) { if (teamFilterMatch_(msgs[i], TEAM_FILTER)) list.push(msgs[i]); }
+
+  var st = document.getElementById('teamStatus');
+  if (st) {
+    var parts = [];
+    parts.push('최근 메시지 ' + fmtNum(msgs.length) + '건' + (TEAM_FILTER !== 'all' ? (' · 필터 ' + fmtNum(list.length) + '건') : ''));
+    if (TEAM) parts.push('갱신 ' + String(TEAM.generatedAt || '').slice(11));
+    parts.push(TEAM_AUTO ? ('자동 갱신 ' + (TEAM_POLL_MS / 1000) + '초') : '자동 갱신 꺼짐');
+    st.textContent = parts.join(' · ');
+  }
+
+  if (!list.length) {
+    var msg = !TEAM ? '불러오는 중…' : (msgs.length ? '선택한 필터에 해당하는 메시지가 없습니다.' : '소통방 메시지가 없습니다.');
+    box.innerHTML = '<div class="team-empty">' + esc(msg) + '</div>';
+    return;
+  }
+
+  var stick = true;
+  if (box.getAttribute('data-rendered') === '1') {
+    stick = (box.scrollHeight - box.scrollTop - box.clientHeight) < 80;
+  }
+
+  var html = '';
+  for (var k = 0; k < list.length; k++) {
+    var m = list[k];
+    var role = teamSenderRole_(m.sender);
+    var tc = teamTypeClass_(m.type);
+    var key = String(m.id || ('m' + k + '_' + String(m.at || '')));
+    var content = String(m.content || '');
+    var open = !!TEAM_OPEN[key];
+    var long = content.length > 150 || content.split('\n').length > 5;
+    var at = String(m.at || '');
+    html += '<div class="tm' + (role === 'ceo' ? ' mine' : '') + (role === 'leader' ? ' from-leader' : '') + ' type-' + tc + '" data-id="' + esc(key) + '">';
+    html += '<span class="tm-av">' + esc(teamSenderAv_(m.sender)) + '</span>';
+    html += '<div class="tm-body">';
+    html += '<div class="tm-meta">';
+    html += '<span class="tm-who">' + esc(teamSenderLabel_(m.sender)) + '</span>';
+    html += '<span class="num">' + esc(at.length >= 16 ? at.slice(5, 16) : at) + '</span>';
+    if (m.type) html += '<span class="tm-tag type-' + tc + '">' + esc(m.type) + '</span>';
+    if (m.target && m.target !== '전체') html += '<span class="tm-target">→ ' + esc(m.target) + '</span>';
+    if (m.cmdCode) html += '<span class="tm-cmd">⚙ ' + esc(m.cmdCode) + (m.state ? ' · ' + esc(m.state) : '') + '</span>';
+    html += '</div>';
+    html += '<div class="tm-content' + (long && !open ? ' clamp' : '') + '">' + esc(content) + '</div>';
+    if (long) html += '<button type="button" class="tm-more" data-toggle="' + esc(key) + '">' + (open ? '접기' : ('자세히 보기 · ' + content.length + '자')) + '</button>';
+    html += '</div></div>';
+  }
+  box.innerHTML = html;
+  box.setAttribute('data-rendered', '1');
+  if (stick) box.scrollTop = box.scrollHeight;
+}
+
+function onTeamTimelineClick_(ev) {
+  var b = ev.target.closest ? ev.target.closest('.tm-more') : null;
+  if (!b) return;
+  var key = b.getAttribute('data-toggle') || '';
+  var body = b.closest('.tm-body');
+  var content = body ? body.querySelector('.tm-content') : null;
+  if (!content) return;
+  TEAM_OPEN[key] = !TEAM_OPEN[key];
+  content.classList.toggle('clamp', !TEAM_OPEN[key]);
+  b.textContent = TEAM_OPEN[key] ? '접기' : ('자세히 보기 · ' + content.textContent.length + '자');
+}
+
+function sendTeamMessage_() {
+  var ta = document.getElementById('teamMsg');
+  var btn = document.getElementById('teamSendBtn');
+  var msgEl = document.getElementById('teamWriteMsg');
+  if (!ta || !btn || !msgEl) return;
+  var content = String(ta.value || '').trim();
+  var target = (document.getElementById('teamTarget') || {}).value || '전체';
+  if (!content) { msgEl.textContent = '보낼 내용을 입력해 주세요.'; msgEl.className = 'msg err'; try { ta.focus(); } catch (e) {} return; }
+  if (btn.disabled) return;
+  btn.disabled = true;
+  msgEl.textContent = '보내는 중…';
+  msgEl.className = 'msg';
+  apiCall('postTeamMessage', [{ content: content, target: target, msgType: '지시' }])
+    .then(function (res) {
+      btn.disabled = false;
+      if (res && res.ok) {
+        ta.value = '';
+        msgEl.textContent = '전송 완료 · ' + String(res.at || '').slice(11, 19);
+        msgEl.className = 'msg ok';
+        toast('대표 메시지를 보냈습니다.');
+        loadTeam(true);
+      } else if (res && res.code === 'AUTH') {
+        authExpired_();
+      } else {
+        msgEl.textContent = '전송 실패: ' + ((res && res.message) || '서버 오류');
+        msgEl.className = 'msg err';
+      }
+    })
+    .catch(function (err) {
+      btn.disabled = false;
+      msgEl.textContent = '서버 오류: ' + (err && err.message ? err.message : err);
+      msgEl.className = 'msg err';
+    });
+}
+
+/* ---------- 자동 갱신 / 세션 만료 ---------- */
+function stopLiveTimer_() { if (LIVE_TIMER) { clearInterval(LIVE_TIMER); LIVE_TIMER = null; } }
+function stopTeamTimer_() { if (TEAM_TIMER) { clearInterval(TEAM_TIMER); TEAM_TIMER = null; } }
+function startLiveTimer_() {
+  stopLiveTimer_();
+  if (!LIVE_AUTO || ACTIVE !== 'live' || document.hidden) return;
+  LIVE_TIMER = setInterval(function () {
+    if (ACTIVE !== 'live' || document.hidden || LIVE_BUSY) return;
+    loadLive(true);
+  }, LIVE_POLL_MS);
+}
+function startTeamTimer_() {
+  stopTeamTimer_();
+  if (!TEAM_AUTO || ACTIVE !== 'team' || document.hidden) return;
+  TEAM_TIMER = setInterval(function () {
+    if (ACTIVE !== 'team' || document.hidden || TEAM_BUSY) return;
+    loadTeam(true);
+  }, TEAM_POLL_MS);
+}
+function authExpired_() {
+  clearSession();
+  stopLiveTimer_();
+  stopTeamTimer_();
+  showLogin('세션이 만료되었습니다. PIN을 다시 입력해 주세요.', false);
+}
+
 function populateStaticItemSelect() {
   // 데이터 로드 전에도 항목 선택지를 채워 둔다.
   var pItem = document.getElementById('pItem');
@@ -2189,6 +2797,16 @@ function populateStaticItemSelect() {
   if (pPc) pPc.innerHTML = PCS.map(function (pc) { return '<option value="' + pc + '">' + pc + ' 회사</option>'; }).join('');
   var fPc = document.getElementById('fPc');
   if (fPc) fPc.innerHTML = '<option value="">전체 회사</option>' + PCS.map(function (pc) { return '<option value="' + pc + '">' + pc + '</option>'; }).join('');
+  /* v5: 실시간 주문 필터 · 원본 화면 링크 */
+  var lp = document.getElementById('livePc');
+  if (lp) lp.innerHTML = '<option value="">전체 PC</option>' + PCS.map(function (pc) { return '<option value="' + pc + '">' + pc + '</option>'; }).join('');
+  var lpf = document.getElementById('livePlatform');
+  if (lpf) lpf.innerHTML = '<option value="">전체 플랫폼</option>' + PLATFORMS.map(function (pl) { return '<option value="' + pl + '">' + pl + '</option>'; }).join('');
+  var links = document.querySelectorAll('a[data-v44]');
+  for (var li = 0; li < links.length; li++) {
+    var kind = links[li].getAttribute('data-v44');
+    links[li].setAttribute('href', V44_WEBAPP_URL + (kind === 'tv' ? '' : ('?mode=' + kind)));
+  }
 }
 </script>
 </body>
