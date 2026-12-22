@@ -2767,7 +2767,7 @@ function renderCommonPoolCard_(cp) {
 function renderRecoveryBlock_(r, compact) {
   if (!r || !r.baemin) return '';
   var b = r.baemin;
-  var h = '<div class="card ana-card" id="recoveryCard">';
+  var h = '<div class="card ana-card" id="' + (compact ? 'recoveryCardDash' : 'recoveryCard') + '">';
   h += '<div class="ana-head"><div><h3>💳 배민 공제 상세 &amp; 만나서결제 포함 실회수율 <span class="sub">12/1~21 · 정산기간(주문일) 기준</span></h3><div class="sub">통장입금 + 만나서결제(현장수령) = 실제 회수</div></div><span class="badge">배민 4계정</span></div>';
   h += '<div class="ana-kpi">';
   h += '<div><div class="k-l">주문금액</div><div class="v num">' + fmtWon(b.sales) + '</div><div class="k-s">12/1~21 주문 합계</div></div>';
@@ -2819,7 +2819,7 @@ function renderRecoveryBlock_(r, compact) {
 function renderForecastBlock_(f, compact) {
   if (!f) return '';
   var bep = f.bep || {};
-  var h = '<div class="card ana-card" id="forecastCard">';
+  var h = '<div class="card ana-card" id="' + (compact ? 'forecastCardDash' : 'forecastCard') + '">';
   h += '<div class="ana-head"><div><h3>🔮 12월 월말(31일) 손익 예측 &amp; 손익분기점(BEP) <span class="sub">' + esc(f.asOf || '') + ' 기준 · ' + f.confirmedDays + '일 확정 + ' + f.periodDays + '일 바로고</span></h3><div class="sub">음료·주류상사 미정 제외</div></div><span class="badge warn">예상치</span></div>';
   h += '<div class="ana-kpi">';
   h += '<div><div class="k-l">4사 예상 매출</div><div class="v num">' + fmtWon(f.sales.total) + '</div><div class="k-s">31일 연장 추정</div></div>';
@@ -2867,7 +2867,7 @@ function renderForecastBlock_(f, compact) {
 function renderWooriclickBlock_(w, compact) {
   if (!w || !w.total) return '';
   var t = w.total;
-  var h = '<div class="card ana-card" id="wooriclickCard">';
+  var h = '<div class="card ana-card" id="' + (compact ? 'wooriclickCardDash' : 'wooriclickCard') + '">';
   h += '<div class="ana-head"><div><h3>📣 12월 배민 우가클 20매장 효율 분석 <span class="sub">12/1~21 · 11매장 집행 / 9매장 미집행</span></h3><div class="sub">' + esc(t.reconcileNote || '') + '</div></div><span class="badge">읽기 전용 분석</span></div>';
   h += '<div class="ana-kpi k5">';
   h += '<div><div class="k-l">광고비</div><div class="v num">' + fmtWon(t.spend) + '</div><div class="k-s">일평균 ' + fmtWon(t.dailySpend) + '</div></div>';
@@ -2944,7 +2944,7 @@ function renderDiscountBlock_(d, compact) {
   var ts = d.timesale || {};
   var tsTotal = ts.total || {};
   var cp = d.coupang || {};
-  var h = '<div class="card ana-card" id="discountCard">';
+  var h = '<div class="card ana-card" id="' + (compact ? 'discountCardDash' : 'discountCard') + '">';
   h += '<div class="ana-head"><div><h3>🎟️ 배민·쿠팡 활성 할인·쿠폰 현황 <span class="sub">2026-12-22 조회 · 읽기 전용</span></h3><div class="sub">가게 100% 부담 할인 구조</div></div><span class="badge warn">변경 없음</span></div>';
   h += '<div class="ana-kpi">';
   h += '<div><div class="k-l">배민 가게부담 할인 (3개월)</div><div class="v num">' + fmtWon((d.baeminTypesTotal || {}).discount3m) + '</div><div class="k-s">월 환산 ' + fmtWon((d.baeminTypesTotal || {}).monthly) + '</div></div>';
@@ -2995,7 +2995,7 @@ function renderDiscountBlock_(d, compact) {
 /* ---------- E. CFO 실행안 체크리스트 ---------- */
 function renderCfoBlock_(cfo, compact) {
   if (!cfo || !cfo.length) return '';
-  var h = '<div class="card ana-card" id="cfoCard">';
+  var h = '<div class="card ana-card" id="' + (compact ? 'cfoCardDash' : 'cfoCard') + '">';
   h += '<div class="ana-head"><div><h3>✅ CFO 실행안 체크리스트 <span class="sub">전 항목 검토 중 · 아직 아무것도 변경하지 않음</span></h3></div><span class="badge plan">검토 중(미실행)</span></div>';
   for (var i = 0; i < cfo.length; i++) {
     var c = cfo[i];
