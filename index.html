@@ -3183,10 +3183,10 @@ function renderCompanyDetailBlock_(pc) {
 
   // platform table (v9: 확정 · 오늘 실시간 · 누적 · 정산·실회수 · 회수율)
   var cbp = cb ? cb.platforms : null;
-  function cdRow_(key, label, confirmed, settlement, ratioPct, note) {
-    var tAmt = (cbp && cbp[key]) ? cbp[key].today : 0;
-    var totAmt = (cbp && cbp[key]) ? cbp[key].total : confirmed;
-    return '<tr data-cd-plat="' + key + '"><td><b>' + label + '</b></td>' +
+  function cdRow_(plName, label, confirmed, settlement, ratioPct, note) {
+    var tAmt = (cbp && cbp[plName]) ? Number(cbp[plName].today) || 0 : 0;
+    var totAmt = (cbp && cbp[plName]) ? Number(cbp[plName].total) || confirmed : confirmed;
+    return '<tr data-cd-plat="' + esc(plName) + '"><td><b>' + label + '</b></td>' +
       '<td class="r num">' + fmtWon(confirmed) + '</td>' +
       '<td class="r num">' + fmtWon(tAmt) + '</td>' +
       '<td class="r num t-amt">' + fmtWon(totAmt) + '</td>' +
@@ -3195,11 +3195,11 @@ function renderCompanyDetailBlock_(pc) {
       '<td class="t-memo">' + note + '</td></tr>';
   }
   h += '<div class="ana-block"><h4>플랫폼별 매출·정산 <span class="sub">확정(12/1~21) + 오늘 실시간 = 12월 누적</span></h4><div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:720px"><thead><tr><th>플랫폼</th><th class="r">12/1~21 확정</th><th class="r">오늘 실시간</th><th class="r">12월 누적</th><th class="r">정산·실회수 (12/1~21)</th><th class="r">회수율</th><th>비고</th></tr></thead><tbody>';
-  h += cdRow_('baemin', '배민', c.baemin.sales, c.baemin.real, c.baemin.realRatioPct, '통장입금 ' + fmtWon(c.baemin.payout) + ' (' + c.baemin.payoutRatioPct + '%) + 만나서결제 ' + fmtWon(c.baemin.meet));
-  h += cdRow_('coupang', '쿠팡이츠', c.coupangEats.sales, c.coupangEats.settlement, c.coupangEats.ratioPct, fmtNum(c.coupangEats.orders) + '건 · 정산일 기준');
-  h += cdRow_('yogiyo', '요기요', c.yogiyo.sales, c.yogiyo.settlement, c.yogiyo.ratioPct, fmtNum(c.yogiyo.orders) + '건 · 입금일 기준');
-  h += cdRow_('ddangyo', '땡겨요', c.ddangyo.sales, null, null, esc(c.ddangyo.note || ''));
-  h += cdRow_('teukgeup', '배달특급', 0, null, null, '12/1~7 미입력');
+  h += cdRow_('배민', '배민', c.baemin.sales, c.baemin.real, c.baemin.realRatioPct, '통장입금 ' + fmtWon(c.baemin.payout) + ' (' + c.baemin.payoutRatioPct + '%) + 만나서결제 ' + fmtWon(c.baemin.meet));
+  h += cdRow_('쿠팡이츠', '쿠팡이츠', c.coupangEats.sales, c.coupangEats.settlement, c.coupangEats.ratioPct, fmtNum(c.coupangEats.orders) + '건 · 정산일 기준');
+  h += cdRow_('요기요', '요기요', c.yogiyo.sales, c.yogiyo.settlement, c.yogiyo.ratioPct, fmtNum(c.yogiyo.orders) + '건 · 입금일 기준');
+  h += cdRow_('땡겨요', '땡겨요', c.ddangyo.sales, null, null, esc(c.ddangyo.note || ''));
+  h += cdRow_('배달특급', '배달특급', 0, null, null, '12/1~7 미입력');
   h += '</tbody><tfoot><tr><td>합계</td><td class="r num">' + fmtWon(c.sales.total) + '</td><td class="r num">' + fmtWon(cb ? cb.todaySales : 0) + '</td><td class="r num">' + fmtWon(cumS) + '</td><td class="r num">' + fmtWon(c.settlement.total) + '</td><td class="r num">' + c.settlement.recoveryPct + '%</td><td></td></tr></tfoot></table></div></div>';
 
   h += '<div class="ana-block"><h4>소속 브랜드</h4><div class="pill-list">' + (c.brands || []).map(function (b) { return '<span class="pill">' + esc(b) + '</span>'; }).join('') + '</div></div>';
