@@ -538,6 +538,7 @@ button,input,select{font-family:inherit; font-size:14px}
 .co-hero{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px}
 .co-hero h3{margin:0; font-size:15px}
 .recipe-layout{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:10px}
+.recipe-layout > div{min-width:0}
 .recipe-list{max-height:420px; overflow-y:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:12px; background:#fff; padding:6px}
 .recipe-item{display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; text-align:left; border:1px solid transparent; background:transparent; border-radius:9px; padding:8px 9px; font-size:12.5px; font-weight:700; color:#334155; cursor:pointer}
 .recipe-item:hover{background:#F8FAFC}
@@ -564,7 +565,7 @@ button,input,select{font-family:inherit; font-size:14px}
   .grid-4c{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ana-kpi,.ana-kpi.k5{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ana-kpi.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .recipe-layout{grid-template-columns:1fr}
+  .recipe-layout{grid-template-columns:minmax(0,1fr)}
   .recipe-list{max-height:230px}
 }
 @media (max-width: 640px){
@@ -579,6 +580,9 @@ button,input,select{font-family:inherit; font-size:14px}
   .bom-input{width:70px}
   .recipe-layout{gap:8px}
 }
+
+.ps-fit-btn{border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 11px; font-size:11.5px; font-weight:800; color:var(--navy); cursor:pointer; white-space:nowrap}
+.ps-fit-btn.on{background:var(--navy); color:#fff; border-color:var(--navy)}
 
 /* responsive */
 @media (max-width: 980px){
@@ -793,7 +797,7 @@ button,input,select{font-family:inherit; font-size:14px}
           <div class="table-wrap" id="psListWrap"></div>
         </div>
         <div class="card ps-preview-card">
-          <div class="ps-preview-head"><h3 id="psPreviewTitle">지급명세서 미리보기</h3><span class="sub">A4 인쇄 / PDF용 · 원본 HWP 양식</span></div>
+          <div class="ps-preview-head"><h3 id="psPreviewTitle">지급명세서 미리보기</h3><span class="sub">A4 인쇄 / PDF용 · 원본 HWP 양식</span> <button type="button" class="ps-fit-btn on" id="psFitBtn" title="모바일 전체 양식 맞춤 보기 ↔ 원본 크기">화면에 맞추기</button></div>
           <div class="ps-sheet-wrap" id="psSheetWrap">
             <div id="psExport"></div>
           </div>
@@ -2703,11 +2707,11 @@ function renderBriefBar_(b) {
 }
 
 /* ---------- 4사 독립 회사 카드 (공통비 배분 토글) ---------- */
-function renderCompanyCardsV8_(A) {
+function renderCompanyCardsV8_(A, ctx) {
   if (!A || !A.companies) return '<div class="card"><div class="empty small">4사 독립 회사 손익을 불러오는 중…</div></div>';
   var h = '';
   h += '<div class="ana-head-row"><div><h3>4사 독립 회사 손익 <span class="sub">12/1~21 확정 · PC 1~4번 = 각각 독립 회사</span></h3></div>' + allocToggleHtml_() + '</div>';
-  h += '<div class="grid-4c" id="companyCardsV8">';
+  h += '<div class="grid-4c" id="' + (ctx === 'ana' ? 'companyCardsV8Ana' : 'companyCardsV8') + '">';
   var cs = A.companies || [];
   for (var i = 0; i < cs.length; i++) {
     var c = cs[i];
@@ -3046,7 +3050,7 @@ function renderAnalysis() {
   }
   var A = ANALYSIS;
   h += renderBriefBar_(A.briefing);
-  h += '<div style="margin-bottom:10px">' + renderCompanyCardsV8_(A) + '</div>';
+  h += '<div style="margin-bottom:10px">' + renderCompanyCardsV8_(A, 'ana') + '</div>';
   h += renderCompanyCompareTable_(A);
   h += renderCommonPoolCard_(A.commonPool);
   h += renderRecoveryBlock_(A.recovery, false);
@@ -3566,6 +3570,7 @@ function bomSaveConfig_() {
 }
 
 /* ---------- 급여명세서 모바일 맞춤(전체 양식 한눈에) ---------- */
+var PS_FIT = true;
 function fitPayslipPreview_() {
   var wrap = document.getElementById('psSheetWrap');
   var inner = document.getElementById('psExport');
@@ -3582,6 +3587,7 @@ function fitPayslipPreview_() {
   inner.style.height = '';
   var avail = wrap.clientWidth - 16;
   if (avail <= 0) return;
+  if (!PS_FIT) { inner.style.width = W + 'px'; return; }
   var k = Math.min(1, avail / W);
   if (k >= 0.985) {
     inner.style.width = '100%';
@@ -3892,6 +3898,7 @@ function bindEvents() {
   /* v7: 급여명세서 */
   document.getElementById('psRefreshBtn').addEventListener('click', function () { loadPayslips(false); });
   document.getElementById('psPrintBtn').addEventListener('click', function () { try { window.print(); } catch (e) {} });
+  document.getElementById('psFitBtn').addEventListener('click', function () { PS_FIT = !PS_FIT; this.classList.toggle('on', PS_FIT); this.textContent = PS_FIT ? '화면에 맞추기' : '원본 크기'; fitPayslipPreview_(); });
   document.getElementById('psChips').addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('[data-ps-name]') : null;
     if (!b) return;
