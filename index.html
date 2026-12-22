@@ -592,6 +592,7 @@ button,input,select{font-family:inherit; font-size:14px}
 .period-pill{display:inline-flex; align-items:center; gap:5px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px 10px; font-size:11.5px; color:var(--muted); line-height:1.35; white-space:nowrap}
 .period-pill b{color:var(--text)}
 .period-pill.conf{background:#F0FDF4; border-color:#BBF7D0}
+.period-pill.mid{background:#F5F3FF; border-color:#DDD6FE}
 .period-pill.live{background:#EFF6FF; border-color:#BFDBFE}
 .period-pill.proj{background:#FFFBEB; border-color:#FDE68A}
 .calc-note{font-size:11px; color:var(--muted); line-height:1.55}
@@ -1029,6 +1030,17 @@ function periods_() {
   if (ANALYSIS && ANALYSIS.periods) return ANALYSIS.periods;
   return null;
 }
+/* v15: 12/22~어제 PC별일별매출 자동 반영 구간 표시 헬퍼 */
+function periodMidSpan_(P) {
+  if (!P || !P.sheet || !P.sheet.days) return '';
+  var s = fmtDateShort(P.sheet.start);
+  if (P.sheet.end && P.sheet.end !== P.sheet.start) s += '~' + fmtDateShort(P.sheet.end);
+  return s;
+}
+function periodMidOnly_(P) {
+  if (!periodMidSpan_(P)) return '';
+  return periodMidSpan_(P) + ' 시트 ' + fmtWon(P.sheet.total) + ' + ';
+}
 function cumOfPc_(pc, fallback) {
   var P = periods_();
   if (P && P.cumulative && P.cumulative.byPc && P.cumulative.byPc[pc]) return Number(P.cumulative.byPc[pc].sales) || 0;
@@ -1039,6 +1051,7 @@ function renderPeriodStrip_(P, suf) {
   var todayStr = (P.today && P.today.date) || (DATA && DATA.meta && DATA.meta.today) || '';
   var h = '<div class="period-strip" id="periodStrip_' + esc(suf || 'dash') + '">';
   h += '<span class="period-pill conf">12/1~21 확정 <b class="num">' + fmtWon(P.confirmed.total) + '</b></span>';
+  if (P.sheet && P.sheet.days) h += '<span class="period-pill mid">+' + esc(periodMidSpan_(P)) + ' 시트 <b class="num">' + fmtWon(P.sheet.total) + '</b></span>';
   h += '<span class="period-pill live">+' + esc(fmtDateShort(todayStr)) + ' 오늘 실시간 <b class="num">' + fmtWon(P.today.total) + '</b> <span class="sub">' + fmtNum(P.today.count) + '건</span></span>';
   h += '<span class="period-pill">= 12월 누적 <b class="num">' + fmtWon(P.cumulative.total) + '</b></span>';
   h += '<span class="period-pill proj">31일 월말 예상 <b class="num">' + fmtWon(P.projected.total) + '</b></span>';
@@ -1283,7 +1296,7 @@ function renderBasis() {
   parts.push('<span><b>기준일</b> <span class="num">' + esc(m.today) + '</span></span>');
   parts.push('<span>조회 <span class="num">' + esc((m.now || '').slice(11)) + '</span></span>');
   if (P && P.cumulative) {
-    parts.push('<span><b>12월 누적</b> <b class="num">' + fmtWon(P.cumulative.total) + '</b> <span class="sub">(12/1~21 확정 ' + fmtWon(P.confirmed.total) + ' + ' + esc(fmtDateShort(m.today)) + ' 실시간 ' + fmtWon(P.today.total) + ')</span></span>');
+    parts.push('<span><b>12월 누적</b> <b class="num">' + fmtWon(P.cumulative.total) + '</b> <span class="sub">(12/1~21 확정 ' + fmtWon(P.confirmed.total) + ' + ' + esc(periodMidOnly_(P)) + esc(fmtDateShort(m.today)) + ' 실시간 ' + fmtWon(P.today.total) + ')</span></span>');
     if (P.projected && P.projected.total) parts.push('<span><b>31일 월말 예상</b> <span class="num">' + fmtWon(P.projected.total) + '</span></span>');
   } else {
     var range = sheetRangeLabel(m.sheetMin, m.sheetMax);
@@ -1323,7 +1336,7 @@ function renderDashboard() {
   html += '<div class="kpi-grid" style="margin-top:12px">';
   if (P && P.cumulative) {
     html += '<div class="kpi"><div class="k-l">12월 누적 전사 매출</div><div class="k-v num">' + fmtWon(t.sales) + '</div>' +
-      '<div class="k-s">12/1~21 확정 ' + fmtWon(t.confirmedSales != null ? t.confirmedSales : P.confirmed.total) + ' + 오늘(' + fmtDateShort(m.today) + ') 실시간 ' + fmtWon(t.todaySales) + ' (' + fmtNum(t.todayCount) + '건)</div></div>';
+      '<div class="k-s">12/1~21 확정 ' + fmtWon(t.confirmedSales != null ? t.confirmedSales : P.confirmed.total) + ' + ' + esc(periodMidOnly_(P)) + '오늘(' + fmtDateShort(m.today) + ') 실시간 ' + fmtWon(t.todaySales) + ' (' + fmtNum(t.todayCount) + '건)</div></div>';
   } else {
     html += '<div class="kpi"><div class="k-l">전사 매출</div><div class="k-v num">' + fmtWon(t.sales) + '</div>' +
       '<div class="k-s">' + fmtNum(t.count) + '건 · 오늘 실시간 ' + fmtWon(t.todaySales) + ' (' + fmtNum(t.todayCount) + '건)</div></div>';
@@ -1347,7 +1360,7 @@ function renderDashboard() {
     html += '<div class="calc-note" style="margin:-4px 0 6px">' + esc(fmtDateShort(dmeta.from)) + '~' + esc(fmtDateShort(dmeta.to)) + ' 일별 상세(매출 ' + fmtWon(dmeta.sales) + ') · ' + esc(dmeta.preLabel || '12/1~7') + ' 확정 ' + fmtWon(dmeta.preSales) + '원은 일별 상세 없음(12월 누적 ' + fmtWon(P.cumulative.total) + ') · 매입은 등록일 기준' + (dmeta.todayPurchase ? ' (오늘 ' + fmtWon(dmeta.todayPurchase) + ')' : '') + (dmeta.futurePurchase ? ' · ' + fmtWon(dmeta.futurePurchase) + '은 월말 예정으로 차트 미표시' : '') + '</div>';
   }
   html += '<div class="chart-box" id="dailyChartBox"><canvas id="dailyChart"></canvas></div></div>';
-  html += '<div class="card"><h3>플랫폼별 매출 비중 <span class="sub">' + (P ? '12월 누적 (12/1~21 확정 + ' + fmtDateShort(m.today) + ' 실시간)' : '') + '</span></h3>';
+  html += '<div class="card"><h3>플랫폼별 매출 비중 <span class="sub">' + (P ? '12월 누적 (12/1~21 확정 + ' + (periodMidSpan_(P) ? esc(periodMidSpan_(P)) + ' 시트 + ' : '') + fmtDateShort(m.today) + ' 실시간)' : '') + '</span></h3>';
   html += '<div class="chart-box" id="platformChartBox"><canvas id="platformChart"></canvas></div>';
   html += '<div class="plat-list" id="platformLegend"></div></div>';
   html += '</div>';
@@ -1541,7 +1554,7 @@ function renderSettlementSection(s) {
   h += '<div class="settle-note">' + esc(s.basisNote || '') + '</div>';
   var P_ = periods_();
   if (P_ && P_.cumulative) {
-    h += '<div class="bom-note" style="margin:0 0 8px">✔ 이 표의 플랫폼 매출 합계 <b class="num">' + fmtWon(tt.sales) + '</b>는 <b>12/1~21 확정</b>과 같은 값입니다. 오늘(' + esc(fmtDateShort(P_.today.date || (DATA && DATA.meta.today))) + ') 실시간 <b class="num">' + fmtWon(P_.today.total) + '</b>을 더하면 12월 누적 <b class="num">' + fmtWon(P_.cumulative.total) + '</b>입니다.</div>';
+    h += '<div class="bom-note" style="margin:0 0 8px">✔ 이 표의 플랫폼 매출 합계 <b class="num">' + fmtWon(tt.sales) + '</b>는 <b>12/1~21 확정</b>과 같은 값입니다. ' + (P_.sheet && P_.sheet.days ? esc(periodMidSpan_(P_)) + ' 시트 자동 <b class="num">' + fmtWon(P_.sheet.total) + '</b> + ' : '') + '오늘(' + esc(fmtDateShort(P_.today.date || (DATA && DATA.meta.today))) + ') 실시간 <b class="num">' + fmtWon(P_.today.total) + '</b>을 더하면 12월 누적 <b class="num">' + fmtWon(P_.cumulative.total) + '</b>입니다.</div>';
   }
 
   h += '<div class="settle-kpi">' +
@@ -1805,12 +1818,13 @@ function renderDetail() {
 
   // v9: 목표 달성 현황 (단일 기준: 12월 누적 매출)
   html += '<div class="card" style="margin-bottom:10px" id="detailGoalCard">';
-  html += '<div class="goal-head"><div><h3 style="margin-bottom:2px">목표 달성 현황 <span class="sub">12월 누적 매출 기준 (12/1~21 확정 + 오늘 실시간)</span></h3><div class="sub">' + esc(remainingLabel(m, p)) + '</div></div>' +
+  html += '<div class="goal-head"><div><h3 style="margin-bottom:2px">목표 달성 현황 <span class="sub">12월 누적 매출 기준 (12/1~21 확정 + ' + (periodMidSpan_(periods_()) ? esc(periodMidSpan_(periods_())) + ' 시트 + ' : '') + '오늘 실시간)</span></h3><div class="sub">' + esc(remainingLabel(m, p)) + '</div></div>' +
     '<div class="goal-pct num" style="color:' + color + '">' + fmtPct(p.achiev) + '</div></div>';
   html += '<div class="bar big"><span style="width:' + w + '%;background:' + color + '"></span></div>';
   html += '<div class="goal-grid">';
   html += '<div><div class="k-l">12월 누적 매출</div><div class="v num">' + fmtWon(p.sales) + '</div></div>';
   html += '<div><div class="k-l">12/1~21 확정</div><div class="v num">' + fmtWon(p.confirmedSales != null ? p.confirmedSales : p.tabSales) + '</div></div>';
+  if (periodMidSpan_(periods_()) && p.sheetSales != null) html += '<div><div class="k-l">' + esc(periodMidSpan_(periods_())) + ' 시트</div><div class="v num">' + fmtWon(p.sheetSales) + '</div></div>';
   html += '<div><div class="k-l">오늘 실시간 (' + esc(fmtDateShort(m.today)) + ')</div><div class="v num">' + (m.isCurrentMonth ? fmtWon(p.todaySales) + ' <span class="sub">' + fmtNum(p.todayCount) + '건</span>' : '—') + '</div></div>';
   html += '<div><div class="k-l">월 목표</div><div class="v num">' + fmtWon(c.target) + '</div></div>';
   html += '<div><div class="k-l">목표까지 부족</div><div class="v num">' + fmtWon(p.gap) + '</div></div>';
@@ -2737,7 +2751,7 @@ function renderBriefBar_(b) {
   }
   h += '</div>';
   if (P && P.cumulative) {
-    h += '<div class="brief-foot" id="briefFoot">12/1~21 확정 <b class="num">' + fmtWon(P.confirmed.total) + '</b> + ' + esc(fmtDateShort(P.today.date || (DATA && DATA.meta.today))) + ' 실시간 <b class="num">' + fmtWon(P.today.total) + '</b> = <b class="num">12월 누적 ' + fmtWon(P.cumulative.total) + '</b> · 오늘 진행분 반영 단순 연장 31일 <b class="num">' + fmtWon(P.projected.liveReflectedTotal) + '</b> (' + esc(P.projected.liveReflectedNote || '') + ')</div>';
+    h += '<div class="brief-foot" id="briefFoot">12/1~21 확정 <b class="num">' + fmtWon(P.confirmed.total) + '</b> + ' + (P.sheet && P.sheet.days ? esc(periodMidSpan_(P)) + ' 시트 <b class="num">' + fmtWon(P.sheet.total) + '</b> + ' : '') + esc(fmtDateShort(P.today.date || (DATA && DATA.meta.today))) + ' 실시간 <b class="num">' + fmtWon(P.today.total) + '</b> = <b class="num">12월 누적 ' + fmtWon(P.cumulative.total) + '</b> · 오늘 진행분 반영 단순 연장 31일 <b class="num">' + fmtWon(P.projected.liveReflectedTotal) + '</b> (' + esc(P.projected.liveReflectedNote || '') + ')</div>';
   }
   h += '</div>';
   return h;
@@ -2749,7 +2763,7 @@ function renderCompanyCardsV8_(A, ctx) {
   var P = periods_();
   var todayTxt = P ? fmtDateShort(P.today.date || (DATA && DATA.meta.today)) : '';
   var h = '';
-  h += '<div class="ana-head-row"><div><h3>4사 독립 회사 손익 <span class="sub">' + (P ? '12월 누적 매출 (12/1~21 확정 + ' + todayTxt + ' 실시간) · 정산·손익은 12/1~21 확정' : '12/1~21 확정 · PC 1~4번 = 각각 독립 회사') + '</span></h3></div>' + allocToggleHtml_() + '</div>';
+  h += '<div class="ana-head-row"><div><h3>4사 독립 회사 손익 <span class="sub">' + (P ? '12월 누적 매출 (12/1~21 확정 + ' + (periodMidSpan_(P) ? esc(periodMidSpan_(P)) + ' 시트 + ' : '') + todayTxt + ' 실시간) · 정산·손익은 12/1~21 확정' : '12/1~21 확정 · PC 1~4번 = 각각 독립 회사') + '</span></h3></div>' + allocToggleHtml_() + '</div>';
   h += '<div class="grid-4c" id="' + (ctx === 'ana' ? 'companyCardsV8Ana' : 'companyCardsV8') + '">';
   var cs = A.companies || [];
   for (var i = 0; i < cs.length; i++) {
@@ -2769,7 +2783,7 @@ function renderCompanyCardsV8_(A, ctx) {
     h += '<div class="cc-pct"><span>목표 달성 <b>' + (achiev * 100).toFixed(1) + '%</b></span><span>목표 ' + fmtWon(target) + '</span></div>';
     h += '<dl class="cc-rows">';
     h += '<div><dt>매출 (12월 누적)</dt><dd class="num">' + fmtWon(cumS) + '</dd></div>';
-    if (P) h += '<div class="cc-subrow">확정 ' + fmtWon(confS) + ' + 오늘 실시간 <b class="num">' + fmtWon(todayS) + '</b></div>';
+    if (P) h += '<div class="cc-subrow">확정 ' + fmtWon(confS) + (cb && cb.sheetSales && P.sheet && P.sheet.days ? ' + 시트 ' + fmtWon(Number(cb.sheetSales) || 0) : '') + ' + 오늘 실시간 <b class="num">' + fmtWon(todayS) + '</b></div>';
     h += '<div><dt>실회수 <span class="sub">12/1~21</span></dt><dd class="num">' + fmtWon(c.settlement.total) + ' <span class="sub">' + c.settlement.recoveryPct + '%</span></dd></div>';
     h += '<div><dt>바로고 배달료 <span class="sub">12/1~21</span></dt><dd class="num">' + fmtWon(c.barogo.fee) + '</dd></div>';
     h += '<div><dt>직접 공헌이익 <span class="sub">12/1~21</span></dt><dd class="num">' + fmtWon(c.contribution) + '</dd></div>';
@@ -2786,7 +2800,7 @@ function renderCompanyCardsV8_(A, ctx) {
   } else {
     h += '<div class="alloc-note">공통비 <b class="num">' + fmtWon(A.commonPool.total) + '</b>을 12/1~21 4사 매출 비중대로 배분했습니다. 매출·실회수·바로고·우가클은 실측값 그대로입니다.</div>';
   }
-  if (P) h += '<div class="calc-note" style="margin-top:6px">※ 12월 누적 매출 = 12/1~21 확정(플랫폼 정산·매출 기준) + 오늘 실시간(실시간주문). 실회수·바로고·직접 공헌이익·공통비 배분·추정 순손익·우가클은 12/1~21 확정 기준입니다.</div>';
+  if (P) h += '<div class="calc-note" style="margin-top:6px">※ 12월 누적 매출 = 12/1~21 확정(플랫폼 정산·매출 기준)' + (periodMidSpan_(P) ? ' + ' + esc(periodMidSpan_(P)) + ' 시트 자동(PC별일별매출) ' + fmtWon(P.sheet.total) : '') + ' + 오늘 실시간(실시간주문). 실회수·바로고·직접 공헌이익·공통비 배분·추정 순손익·우가클은 12/1~21 확정 기준입니다.</div>';
   return h;
 }
 
@@ -2868,7 +2882,7 @@ function renderForecastBlock_(f, compact) {
   h += '<div class="ana-head"><div><h3>🔮 12월 월말(31일) 손익 예측 &amp; 손익분기점(BEP) <span class="sub">' + esc(f.asOf || '') + ' 기준 · 12/1~21 확정 실적 연장</span></h3><div class="sub">음료·주류상사 미정 제외 · 예상치는 31일 연장 추정</div></div><span class="badge warn">예상치</span></div>';
   var Pf_ = periods_();
   if (Pf_ && Pf_.cumulative) {
-    h += '<div class="bom-note" id="forecastLiveNote" style="margin-bottom:8px">📈 <b>오늘 실시간 진행분 반영</b> — 12/1~21 확정 <b class="num">' + fmtWon(Pf_.confirmed.total) + '</b> + 오늘(' + esc(fmtDateShort(Pf_.today.date || (DATA && DATA.meta.today))) + ') 실시간 <b class="num">' + fmtWon(Pf_.today.total) + '</b> = 12월 누적 <b class="num">' + fmtWon(Pf_.cumulative.total) + '</b>. 이 누적을 31일로 단순 연장하면 <b class="num">' + fmtWon(Pf_.projected.liveReflectedTotal) + '</b>원(일평균 ' + fmtWon(Math.round(Pf_.cumulative.total / Pf_.cumulative.days)) + ' × 31 · ' + esc(Pf_.projected.liveReflectedNote || '') + ').</div>';
+    h += '<div class="bom-note" id="forecastLiveNote" style="margin-bottom:8px">📈 <b>오늘 실시간 진행분 반영</b> — 12/1~21 확정 <b class="num">' + fmtWon(Pf_.confirmed.total) + '</b> + ' + (Pf_.sheet && Pf_.sheet.days ? esc(periodMidSpan_(Pf_)) + ' 시트 <b class="num">' + fmtWon(Pf_.sheet.total) + '</b> + ' : '') + '오늘(' + esc(fmtDateShort(Pf_.today.date || (DATA && DATA.meta.today))) + ') 실시간 <b class="num">' + fmtWon(Pf_.today.total) + '</b> = 12월 누적 <b class="num">' + fmtWon(Pf_.cumulative.total) + '</b>. 이 누적을 31일로 단순 연장하면 <b class="num">' + fmtWon(Pf_.projected.liveReflectedTotal) + '</b>원(일평균 ' + fmtWon(Math.round(Pf_.cumulative.total / Pf_.cumulative.days)) + ' × 31 · ' + esc(Pf_.projected.liveReflectedNote || '') + ').</div>';
   }
   h += '<div class="ana-kpi">';
   h += '<div><div class="k-l">4사 예상 매출</div><div class="v num">' + fmtWon(f.sales.total) + '</div><div class="k-s">31일 연장 추정</div></div>';
@@ -3095,7 +3109,7 @@ function renderCompanyCompareTable_(A) {
   var P = periods_();
   var cs = A.companies;
   var h = '<div class="card ana-card" id="companyCompareCard">';
-  h += '<div class="ana-head"><div><h3>4사 독립 회사 손익 비교 <span class="sub">' + (P ? '12월 누적 매출 (12/1~21 확정 + 오늘 실시간) · 손익·정산은 12/1~21 확정' : '12/1~21 확정') + ' · 공통비 배분: ' + (ALLOC_ON ? '매출 비중 자동 배분' : '미배분') + '</span></h3></div>' + allocToggleHtml_() + '</div>';
+  h += '<div class="ana-head"><div><h3>4사 독립 회사 손익 비교 <span class="sub">' + (P ? '12월 누적 매출 (12/1~21 확정 + ' + (periodMidSpan_(P) ? esc(periodMidSpan_(P)) + ' 시트 + ' : '') + '오늘 실시간) · 손익·정산은 12/1~21 확정' : '12/1~21 확정') + ' · 공통비 배분: ' + (ALLOC_ON ? '매출 비중 자동 배분' : '미배분') + '</span></h3></div>' + allocToggleHtml_() + '</div>';
   h += '<div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:980px"><thead><tr>' +
     '<th>회사</th><th>계정</th><th class="r">12월 누적 매출</th><th class="r">오늘 실시간</th><th class="r">실정산(만나서 포함)</th><th class="r">실회수율</th><th class="r">바로고</th><th class="r">직접 공헌이익</th><th class="r">배분 공통비</th><th class="r">추정 순손익</th><th class="r">영업이익률</th><th class="r">목표 달성률</th><th class="r">우가클 ROAS</th></tr></thead><tbody>';
   for (var i = 0; i < cs.length; i++) {
@@ -3106,7 +3120,7 @@ function renderCompanyCompareTable_(A) {
     var todayS = cb ? Number(cb.todaySales) || 0 : 0;
     var achiev = target > 0 ? (cumS / target * 100).toFixed(1) + '%' : '—';
     h += '<tr data-cmp-pc="' + esc(c.pc) + '"><td><b>' + esc(companyName_(c.pc, c.name)) + '</b> <span class="pc-chip">' + esc(c.pc) + '</span></td><td class="num">' + esc(c.accountId) + '</td>' +
-      '<td class="r num">' + fmtWon(cumS) + '<div class="st-sub">확정 ' + fmtWon(cb ? cb.confirmedSales : c.sales.total) + ' · 배민 ' + fmtMan(c.sales.baemin) + ' · 쿠팡 ' + fmtMan(c.sales.coupangEats) + ' · 요기요 ' + fmtMan(c.sales.yogiyo) + ' · 땡겨요 ' + fmtMan(c.sales.ddangyo) + '</div></td>' +
+      '<td class="r num">' + fmtWon(cumS) + '<div class="st-sub">확정 ' + fmtWon(cb ? cb.confirmedSales : c.sales.total) + (cb && cb.sheetSales ? ' · 시트 ' + fmtMan(cb.sheetSales) + '만' : '') + ' · 배민 ' + fmtMan(c.sales.baemin) + ' · 쿠팡 ' + fmtMan(c.sales.coupangEats) + ' · 요기요 ' + fmtMan(c.sales.yogiyo) + ' · 땡겨요 ' + fmtMan(c.sales.ddangyo) + '</div></td>' +
       '<td class="r num">' + (P ? fmtWon(todayS) : '—') + '</td>' +
       '<td class="r num">' + fmtWon(c.settlement.total) + '</td><td class="r num">' + c.settlement.recoveryPct + '%</td>' +
       '<td class="r num">' + fmtWon(c.barogo.fee) + '</td><td class="r num">' + fmtWon(c.contribution) + '</td>' +
@@ -3166,10 +3180,10 @@ function renderCompanyDetailBlock_(pc) {
   var cumS = cb ? Number(cb.sales) || 0 : Number(c.sales.total) || 0;
   var achiev = target > 0 ? (cumS / target * 100).toFixed(1) : '—';
   var h = '<div class="card ana-card" id="coDetailV8">';
-  h += '<div class="co-hero"><div><h3>' + esc(companyName_(c.pc, c.name)) + ' · 12월 누적·확정 손익 <span class="sub">12월 누적 매출 = 12/1~21 확정 + ' + esc(todayTxt) + ' 실시간 · 정산·손익은 12/1~21 확정 · 계정 ' + esc(c.accountId) + '</span></h3>' +
+  h += '<div class="co-hero"><div><h3>' + esc(companyName_(c.pc, c.name)) + ' · 12월 누적·확정 손익 <span class="sub">12월 누적 매출 = 12/1~21 확정 + ' + (P && P.sheet && P.sheet.days ? esc(periodMidSpan_(P)) + ' 시트 + ' : '') + esc(todayTxt) + ' 실시간 · 정산·손익은 12/1~21 확정 · 계정 ' + esc(c.accountId) + '</span></h3>' +
     '<div class="bom-note">독립 회사 손익: 매출 → 실정산 → 바로고 → 직접 공헌이익' + (ALLOC_ON ? ' → 공통비 배분 → 추정 순손익' : '') + '</div></div>' + allocToggleHtml_() + '</div>';
   h += '<div class="ana-kpi">';
-  h += '<div><div class="k-l">12월 누적 매출</div><div class="v num">' + fmtWon(cumS) + '</div><div class="k-s">12/1~21 확정 ' + fmtWon(cb ? cb.confirmedSales : c.sales.total) + ' + 오늘 실시간 ' + fmtWon(cb ? cb.todaySales : 0) + '</div></div>';
+  h += '<div><div class="k-l">12월 누적 매출</div><div class="v num">' + fmtWon(cumS) + '</div><div class="k-s">12/1~21 확정 ' + fmtWon(cb ? cb.confirmedSales : c.sales.total) + (cb && cb.sheetSales ? ' + ' + esc(periodMidSpan_(P)) + ' 시트 ' + fmtWon(cb.sheetSales) : '') + ' + 오늘 실시간 ' + fmtWon(cb ? cb.todaySales : 0) + '</div></div>';
   h += '<div><div class="k-l">실정산 (만나서결제 포함)</div><div class="v num ok">' + fmtWon(c.settlement.total) + '</div><div class="k-s">실회수율 ' + c.settlement.recoveryPct + '%</div></div>';
   h += '<div><div class="k-l">바로고 배달료</div><div class="v num">' + fmtWon(c.barogo.fee) + '</div><div class="k-s">' + esc(c.barogo.store) + ' · ' + fmtNum(c.barogo.count) + '건</div></div>';
   h += '<div><div class="k-l">직접 공헌이익</div><div class="v num">' + fmtWon(c.contribution) + '</div><div class="k-s">실정산 − 바로고</div></div>';
@@ -3185,22 +3199,24 @@ function renderCompanyDetailBlock_(pc) {
   var cbp = cb ? cb.platforms : null;
   function cdRow_(plName, label, confirmed, settlement, ratioPct, note) {
     var tAmt = (cbp && cbp[plName]) ? Number(cbp[plName].today) || 0 : 0;
-    var totAmt = (cbp && cbp[plName]) ? Number(cbp[plName].total) || confirmed : confirmed;
+    var sAmt2 = (cbp && cbp[plName]) ? Number(cbp[plName].sheet) || 0 : 0;
+    var totAmt = (cbp && cbp[plName]) ? Number(cbp[plName].total) || (confirmed + sAmt2 + tAmt) : confirmed;
     return '<tr data-cd-plat="' + esc(plName) + '"><td><b>' + label + '</b></td>' +
       '<td class="r num">' + fmtWon(confirmed) + '</td>' +
+      '<td class="r num">' + fmtWon(sAmt2) + '</td>' +
       '<td class="r num">' + fmtWon(tAmt) + '</td>' +
       '<td class="r num t-amt">' + fmtWon(totAmt) + '</td>' +
       '<td class="r num">' + (settlement != null ? fmtWon(settlement) : '—') + '</td>' +
       '<td class="r num">' + (ratioPct != null ? ratioPct + '%' : '—') + '</td>' +
       '<td class="t-memo">' + note + '</td></tr>';
   }
-  h += '<div class="ana-block"><h4>플랫폼별 매출·정산 <span class="sub">확정(12/1~21) + 오늘 실시간 = 12월 누적</span></h4><div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:720px"><thead><tr><th>플랫폼</th><th class="r">12/1~21 확정</th><th class="r">오늘 실시간</th><th class="r">12월 누적</th><th class="r">정산·실회수 (12/1~21)</th><th class="r">회수율</th><th>비고</th></tr></thead><tbody>';
+  h += '<div class="ana-block"><h4>플랫폼별 매출·정산 <span class="sub">확정(12/1~21) + 시트(12/22~) + 오늘 실시간 = 12월 누적</span></h4><div class="scroll-hint">← 좌우로 밀어서 보세요 →</div><div class="table-wrap"><table class="tbl compact sticky1" style="min-width:780px"><thead><tr><th>플랫폼</th><th class="r">12/1~21 확정</th><th class="r">시트 반영</th><th class="r">오늘 실시간</th><th class="r">12월 누적</th><th class="r">정산·실회수 (12/1~21)</th><th class="r">회수율</th><th>비고</th></tr></thead><tbody>';
   h += cdRow_('배민', '배민', c.baemin.sales, c.baemin.real, c.baemin.realRatioPct, '통장입금 ' + fmtWon(c.baemin.payout) + ' (' + c.baemin.payoutRatioPct + '%) + 만나서결제 ' + fmtWon(c.baemin.meet));
   h += cdRow_('쿠팡이츠', '쿠팡이츠', c.coupangEats.sales, c.coupangEats.settlement, c.coupangEats.ratioPct, fmtNum(c.coupangEats.orders) + '건 · 정산일 기준');
   h += cdRow_('요기요', '요기요', c.yogiyo.sales, c.yogiyo.settlement, c.yogiyo.ratioPct, fmtNum(c.yogiyo.orders) + '건 · 입금일 기준');
   h += cdRow_('땡겨요', '땡겨요', c.ddangyo.sales, null, null, esc(c.ddangyo.note || ''));
   h += cdRow_('배달특급', '배달특급', 0, null, null, '12/1~7 미입력');
-  h += '</tbody><tfoot><tr><td>합계</td><td class="r num">' + fmtWon(c.sales.total) + '</td><td class="r num">' + fmtWon(cb ? cb.todaySales : 0) + '</td><td class="r num">' + fmtWon(cumS) + '</td><td class="r num">' + fmtWon(c.settlement.total) + '</td><td class="r num">' + c.settlement.recoveryPct + '%</td><td></td></tr></tfoot></table></div></div>';
+  h += '</tbody><tfoot><tr><td>합계</td><td class="r num">' + fmtWon(c.sales.total) + '</td><td class="r num">' + fmtWon(cb ? cb.sheetSales : 0) + '</td><td class="r num">' + fmtWon(cb ? cb.todaySales : 0) + '</td><td class="r num">' + fmtWon(cumS) + '</td><td class="r num">' + fmtWon(c.settlement.total) + '</td><td class="r num">' + c.settlement.recoveryPct + '%</td><td></td></tr></tfoot></table></div></div>';
 
   h += '<div class="ana-block"><h4>소속 브랜드</h4><div class="pill-list">' + (c.brands || []).map(function (b) { return '<span class="pill">' + esc(b) + '</span>'; }).join('') + '</div></div>';
 
@@ -3429,7 +3445,7 @@ function renderBom() {
   h += '<div id="bomOrders"></div></div>';
 
   // ④ ideas
-  h += '<div class="card ana-card" id="bomIdeasCard"><div class="ana-head"><div><h3>④ 회사별 개선 아이디어·목표 매출 제안 <span class="sub">12월 누적 매출(12/1~21 확정 + 오늘 실시간) · 손익 지표는 12/1~21 확정 기준</span></h3></div><span class="badge">자동 제안</span></div><div id="bomIdeas"></div></div>';
+  h += '<div class="card ana-card" id="bomIdeasCard"><div class="ana-head"><div><h3>④ 회사별 개선 아이디어·목표 매출 제안 <span class="sub">12월 누적 매출(12/1~21 확정 + ' + (periodMidSpan_(periods_()) ? esc(periodMidSpan_(periods_())) + ' 시트 + ' : '') + '오늘 실시간) · 손익 지표는 12/1~21 확정 기준</span></h3></div><span class="badge">자동 제안</span></div><div id="bomIdeas"></div></div>';
 
   el.innerHTML = h;
 
